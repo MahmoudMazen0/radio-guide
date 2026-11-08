@@ -100,6 +100,7 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
+  white-space: nowrap;
 }
 .nav__brand span { color: var(--accent); }
 .nav__links {
@@ -428,7 +429,11 @@ a.milestone:hover {
 }
 .milestone h3 { margin: 0.3rem 0 0.25rem; }
 .milestone p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.milestone.is-locked { opacity: 0.65; }
+.milestone.is-locked {
+  background: var(--surface-2);
+  border-style: dashed;
+  box-shadow: none;
+}
 
 /* ---------- page header ---------- */
 .page-head { margin-bottom: 1.5rem; }
@@ -891,6 +896,18 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
   .sim__actions .ghost { flex: 1 1 auto; text-align: center; }
   .stat--hero span { font-size: 1.05rem; }
   figure img { border-radius: 8px; }
+}
+@media (max-width: 460px) {
+  /* the wordmark cannot share a 360 px row with four links: drop the brand
+     (Home is still there) and let the links take the full width */
+  .nav__brand { display: none; }
+  .nav__links {
+    flex: 1 1 auto;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+  }
 }
 @media (min-width: 621px) and (max-width: 760px) {
   .sim__controls { grid-template-columns: repeat(2, 1fr); }
