@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
+<title>M4 · The signal meter — Our Medium-Wave Radio</title>
+<meta name="description" content="Milestone 4 of our medium-wave AM radio: board 1′ detector DC (LEVEL) smoothed, zeroed, amplified ×11 and compared against four ladder thresholds, so four LEDs climb as we tune into a station. Predictions, build steps, measurements and challenges.">
+<meta property="og:title" content="M4 · The signal meter — Our Medium-Wave Radio">
+<meta property="og:description" content="LEVEL rests ~1.06 V; a station lifts it tens–hundreds mV. LM358 gain of 11 above an LED-derived zero, LM339 ×4, thresholds T1..T4.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/m4.html">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="style" href="css/style.css">
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">Our Radio <span>·</span> DIY guide</a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="m1.html">M1 · Tuner</a>
+      <a href="m2.html">M2 · Amplifier</a>
+      <a href="m3.html">M3 · Speaker</a>
+      <a href="m4.html" class="is-active" aria-current="page">M4 · Meter</a>
+      <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="page-head">
+    <span class="badge badge--done">Milestone 4 · Signal meter</span>
+    <h1>The signal meter</h1>
+    <p class="lead">
+      <b>LEVEL</b> is board 1′’s detector DC: it rests near <b>1.06&nbsp;V</b> by design and a station lifts it by
+      tens to hundreds of millivolts. M4 smooths it (100&nbsp;kΩ + 1&nbsp;µF, τ&nbsp;=&nbsp;0.1&nbsp;s), amplifies it with an
+      LM358 at a gain of 11 above a zero <i>V<sub>Z</sub></i> — <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i> — where the zero is
+      divided from a <b>red LED’s drop, not from the cells</b>, then compares <i>v<sub>M</sub></i> in an LM339’s four comparators
+      against ladder thresholds <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub>. LED <i>k</i> lights when <i>v<sub>M</sub></i> &gt; <i>T<sub>k</sub></i>, so the LEDs climb as we tune into a station.
+    </p>
+    <div class="meta-row">
+      <span><b>Lab</b> LAB5 · Part B</span>
+      <span><b>Team</b> Jana Gamal · Kareem Fareed · Mahmoud Mazen</span>
+      <span><b>Checkpoint 2</b> · Wed 16 December 2026</span>
+      <span><b>Grader</b> Dr. Asem Alaa (all groups)</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc" id="toc" aria-label="On this page">
+    <a href="#overview" data-toc="overview">1 · What M4 does</a>
+    <a href="#parts" data-toc="parts">2 · Parts</a>
+    <a href="#predict" data-toc="predict">3 · Predict — Tables 4 &amp; 5</a>
+    <a href="#board" data-toc="board">4 · The meter, drawn</a>
+    <a href="#build" data-toc="build">5 · Build</a>
+    <a href="#measure" data-toc="measure">6 · Measure — Tables 4 to 6</a>
+    <a href="#results" data-toc="results">7 · Results &amp; error</a>
+    <a href="#challenges" data-toc="challenges">8 · Challenges</a>
+    <a href="#checkpoint" data-toc="checkpoint">9 · Checkpoint 2 — the sign-off</a>
+    <a href="#reading" data-toc="reading">10 · M4 in context</a>
+  </nav>
+
+  <!-- ================= 1. OVERVIEW ================= -->
+  <h2 id="overview">1 · What M4 does</h2>
+  <p>
+    Board 1′’s fifth output, <b>LEVEL</b>, is the detector’s DC before OUT’s 1&nbsp;µF — the slow strength of
+    whatever we are tuned to, with the sound still riding on it. M4 turns that one voltage into four lights:
+    smooth it, subtract where it rests, amplify the small rise above rest, and compare it against four steps.
+  </p>
+
+  <div class="pipeline">
+    <div class="pipeline__item"><strong>LEVEL DC</strong>from board 1′ detector</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>100 kΩ + 1 µF smooth</strong>τ = 0.1 s</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>LM358 A2</strong>gain 11 above <i>V<sub>Z</sub></i></div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>LM339 ×4</strong>compare to <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub></div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item"><strong>4 LEDs</strong>climb into a station</div>
+  </div>
+
+  <p>
+    This is LAB5 Part A’s pattern again — a zero, a gain, and a comparison — reused at audio and DC rates
+    instead of on Wi-Fi bursts: there an LM324 follower made the zero, a gain of 101 amplified the rise, and
+    one comparator lit one LED. Here an LM358 makes the zero and a gain of 11, and an LM339 compares four
+    times. The red reference LED does double duty: it sets the zero <i>and</i> is the meter’s power light.
+  </p>
+
+  <div class="grid grid--2">
+    <div class="card">
+      <h3>Why a zero at all</h3>
+      <p>
+        LEVEL rests near a whole volt, and a station only lifts it by tens of millivolts. The interesting
+        signal is that small rise above rest — so we subtract the rest level first (<i>V<sub>Z</sub></i>, set so
+        <i>v<sub>M</sub></i> ≈ 0.2&nbsp;V at rest), then amplify the rise ×11 where it can be compared with thresholds
+        of a few tenths of a volt to a few volts.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Why an LED reference</h3>
+      <p>
+        Cells fall as they age. If <i>V<sub>Z</sub></i> were divided from the cells it would fall with them, and — because
+        <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i> — every volt of fall in <i>V<sub>Z</sub></i> would move <i>v<sub>M</sub></i> by ten volts.
+        A red LED’s drop barely moves when its current changes a little, so a zero divided from the LED
+        stays put while the cells age (§3e puts numbers on it).
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">In one sentence</div>
+    <p>
+      M4 subtracts LEVEL’s rest voltage, multiplies the station’s small rise by eleven, and lights one more
+      LED each time the result crosses the next rung of a resistor ladder.
+    </p>
+  </div>
+
+  <!-- ================= 2. PARTS ================= -->
+  <h2 id="parts">2 · Parts</h2>
+  <p>
+    The LAB5 Part B kit for the meter. The statement’s board is dot board about 5&nbsp;×&nbsp;7&nbsp;cm; ours is the
+    larger orange board in the photo of Figure 3 (§4) — the circuit is the same, only the board is bigger.
+    Each row names the role, so the three different 10&nbsp;kΩ resistors and the five 1&nbsp;kΩ resistors are not
+    miscounted.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table P — the M4 meter kit (LAB5 Part B), with each value’s role.</caption>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">Value</th><th scope="col">Qty</th><th scope="col">Role in the meter</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dot board</td><td class="num">~5 × 7 cm (ours larger)</td><td class="num">1</td><td>the meter is soldered on it; five-pin header at one edge</td></tr>
+        <tr><td>Pin header + jumper wires</td><td class="num">5-pin header; F–F jumpers ×3</td><td class="num">1; 3</td><td>links to board 1′ (LEVEL, GND) and to the audio board (V+)</td></tr>
+        <tr><td>IC + socket</td><td>LM358 dual op amp + 8-pin socket</td><td class="num">1 each</td><td>A1 copies the zero-pot wiper to <i>V<sub>Z</sub></i>; A2 is the gain-of-11 amplifier</td></tr>
+        <tr><td>IC + socket</td><td>LM339 quad comparator + 14-pin socket</td><td class="num">1 each</td><td>four comparators, outputs on pins 2, 1, 14, 13; V+ pin 3, GND pin 12 (§5)</td></tr>
+        <tr><td>LED</td><td class="num">red — reference</td><td class="num">1</td><td>clamps node A ≈ 1.8 V; the zero is divided from its drop; also the power light</td></tr>
+        <tr><td>LEDs</td><td class="num">any colours — meter</td><td class="num">4</td><td>LED<sub>1</sub>..LED<sub>4</sub>, lit in threshold order, not colour order</td></tr>
+        <tr><td>Potentiometer</td><td class="num">10 kΩ — zero</td><td class="num">1</td><td>between 6.8 kΩ and 15 kΩ off node A; wiper sets <i>V<sub>Z</sub></i> (0.85–1.42 V)</td></tr>
+        <tr><td>Resistors</td><td class="num">100 kΩ ×2</td><td class="num">2</td><td>LEVEL smoothing (with 1 µF) + A2 feedback (sets gain 11 with 10 kΩ)</td></tr>
+        <tr><td>Resistors</td><td class="num">68 kΩ, 39 kΩ, 22 kΩ</td><td class="num">1 ea</td><td>ladder top three segments: V+ → <i>T</i><sub>4</sub> → <i>T</i><sub>3</sub> → <i>T</i><sub>2</sub></td></tr>
+        <tr><td>Resistors</td><td class="num">15 kΩ; 6.8 kΩ</td><td class="num">1 ea</td><td>reference branch: 6.8 kΩ below node A, 15 kΩ below the zero pot to GND</td></tr>
+        <tr><td>Resistors</td><td class="num">10 kΩ ×3</td><td class="num">3</td><td>ladder <i>T</i><sub>2</sub>→<i>T</i><sub>1</sub> segment + ladder bottom (<i>T</i><sub>1</sub>→GND), and A2’s gain-set resistor to <i>V<sub>Z</sub></i></td></tr>
+        <tr><td>Resistors</td><td class="num">1 kΩ ×5</td><td class="num">5</td><td>1 × reference branch (V+ → node A); 4 × meter-LED series resistors</td></tr>
+        <tr><td>Capacitor</td><td class="num">1 µF</td><td class="num">1</td><td>LEVEL smoothing with 100 kΩ: τ = 0.1 s</td></tr>
+        <tr><td>Capacitors</td><td class="num">0.1 µF ×2</td><td class="num">2</td><td>decoupling, one across each socket’s supply pins</td></tr>
+        <tr><td>Stand-in parts</td><td class="num">39 kΩ + 10 kΩ + 10 kΩ pot</td><td class="num">1 ea</td><td>breadboard LEVEL stand-in for measurement only (§6), not soldered on the meter</td></tr>
+        <tr><td>Hook-up wire</td><td class="num">1 m</td><td class="num">1</td><td>links on the meter and the audio-board V+ link (§5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">Where the meter’s 6 V comes from</div>
+    <p>
+      The meter runs on the <b>audio board’s four cells (6&nbsp;V)</b>, reached through the header’s V+ pin — in M4’s
+      build step we link the audio board’s header V+ to its own cells (§5, step 3). <b>Board 1′’s V+ is never
+      jumpered</b>: its header V+ joins nothing, because jumpering it would tie board 1′’s three cells to the
+      audio board’s four cells (LAB5 Figure 4, §5).
+    </p>
+  </div>
+
+  <!-- ================= 3. PREDICT ================= -->
+  <h2 id="predict">3 · Predict — Tables 4 &amp; 5</h2>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">Before we touch anything</div>
+    <p>
+      Four short calculations, all by hand: the LED reference branch and the range of the zero <i>V<sub>Z</sub></i>;
+      the <i>V<sub>Z</sub></i> that puts <i>v<sub>M</sub></i> at 0.2&nbsp;V when LEVEL rests at 1.06&nbsp;V; the ladder taps
+      <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub>; and the rise of LEVEL that lights each LED. Take the red LED’s drop as 1.8&nbsp;V and the
+      supply as 6&nbsp;V throughout, as LAB5 asks.
+    </p>
+  </div>
+
+  <h3>(a) The reference branch — and the range of <i>V<sub>Z</sub></i></h3>
+  <p>
+    Figure 3 (§4) draws it: V+ — 1&nbsp;kΩ — node A, with the red LED from A to GND clamping A ≈ 1.8&nbsp;V.
+    A second branch runs A — 6.8&nbsp;kΩ — zero pot (10&nbsp;kΩ) — 15&nbsp;kΩ — GND, and the pot’s wiper is the zero,
+    copied to <i>V<sub>Z</sub></i> by A1, an op-amp follower.
+  </p>
+  <div class="eq">current through 1 kΩ = (6 − 1.8) / 1 kΩ = <b>4.20 mA</b></div>
+  <div class="eq">current through 6.8 + 10 + 15 = 31.8 kΩ at 1.8 V = <b>56.6 µA</b></div>
+  <p>
+    The LED itself takes the difference, ≈ 4.20&nbsp;mA − 0.057&nbsp;mA = <b>4.14&nbsp;mA</b> — which is why the reference
+    LED also serves as the meter’s power light: if it is dark, node A is not at 1.8&nbsp;V and there is no zero.
+  </p>
+  <p>Turning the pot from end to end only moves the wiper between the ends of its 10&nbsp;kΩ track, at 56.6&nbsp;µA:</p>
+  <div class="eq">top of pot: 1.8 − 56.6 µA × 6.8 kΩ = <b>1.415 V</b> &nbsp;·&nbsp; bottom: 56.6 µA × 15 kΩ = <b>0.849 V</b></div>
+  <p>So <b><i>V<sub>Z</sub></i> ranges over 0.85–1.42&nbsp;V</b> (Table 4, Hand row).</p>
+
+  <h3>(b) The zero that matches LEVEL at rest</h3>
+  <p>
+    A1 is a follower, so it copies the pot wiper to <i>V<sub>Z</sub></i> unchanged. A2 is non-inverting with feedback
+    100&nbsp;kΩ over a 10&nbsp;kΩ returned to <i>V<sub>Z</sub></i> instead of to ground: gain 1 + 100/10 = <b>11 above <i>V<sub>Z</sub></i></b>,
+    which by superposition is:
+  </p>
+  <div class="eq"><i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i></div>
+  <p>
+    LAB5’s design rest value is LEVEL<sub>rest</sub> = 1.06&nbsp;V, and the bench target is <i>v<sub>M</sub></i> = 0.2&nbsp;V at rest
+    (below <i>T</i><sub>1</sub> = 0.403&nbsp;V, so no LED is lit, but close enough that LED<sub>1</sub> needs only a small rise):
+  </p>
+  <div class="eq"><i>V<sub>Z</sub></i> = (11 × 1.06 − 0.2) / 10 = <b>1.146 V</b></div>
+  <p>
+    That sits inside the pot’s span — about <b>52% of the way up</b> from its bottom end (0.849&nbsp;V toward
+    1.415&nbsp;V) — with headroom both ways.
+  </p>
+
+  <h3>(c) The ladder — thresholds <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub></h3>
+  <p>
+    Five resistors — 68 + 39 + 22 + 10 + 10 = <b>149&nbsp;kΩ</b> — run from V+ (6&nbsp;V) to GND, with taps
+    <i>T</i><sub>4</sub>, <i>T</i><sub>3</sub>, <i>T</i><sub>2</sub>, <i>T</i><sub>1</sub> between them from the top. The ladder current is set by the whole chain:
+  </p>
+  <div class="eq">I<sub>ladder</sub> = 6 V / 149 kΩ = <b>40.3 µA</b></div>
+  <p>Each tap is the resistance below it to GND, times that current:</p>
+  <div class="eq"><i>T</i><sub>1</sub> = 10 kΩ × 40.3 µA = <b>0.403 V</b> &nbsp;·&nbsp; <i>T</i><sub>2</sub> = 20 kΩ → <b>0.805 V</b></div>
+  <div class="eq"><i>T</i><sub>3</sub> = 42 kΩ → <b>1.691 V</b> &nbsp;·&nbsp; <i>T</i><sub>4</sub> = 81 kΩ → <b>3.262 V</b></div>
+  <p>Each tap is roughly twice the one below — the steps get wider as the signal gets stronger, which suits a rise that grows fast near a station.</p>
+
+  <h3>(d) The rise of LEVEL that lights each LED</h3>
+  <p>
+    LED <i>k</i> lights when <i>v<sub>M</sub></i> crosses <i>T<sub>k</sub></i>. With <i>v<sub>M</sub></i> resting at 0.2&nbsp;V, the extra <i>v<sub>M</sub></i> needed is
+    (<i>T<sub>k</sub></i> − 0.2), and since <i>v<sub>M</sub></i> moves 11 times any rise in LEVEL:
+  </p>
+  <div class="eq">rise = (<i>T<sub>k</sub></i> − 0.2) / 11 &nbsp;⇒&nbsp; LED<sub>1</sub> <b>18.4 mV</b> · LED<sub>2</sub> <b>55.0 mV</b> · LED<sub>3</sub> <b>135.6 mV</b> · LED<sub>4</sub> <b>278.3 mV</b></div>
+  <p>
+    Those are the Hand row of Table 5: a weak station (tens of millivolts) lights LED<sub>1</sub>–LED<sub>2</sub>; a strong
+    one (hundreds) lights all four. A lit meter LED carries (6 − 1.8)/1&nbsp;kΩ = <b>4.2&nbsp;mA</b>, like the reference.
+  </p>
+  <div class="eq">smoothing: τ = 100 kΩ × 1 µF = <b>0.1 s</b> — the sound riding on LEVEL is averaged out before it can flicker the LEDs</div>
+
+  <h3>(e) Why the zero must <i>not</i> be divided from the cells</h3>
+  <p>
+    Suppose instead <i>V<sub>Z</sub></i> were divided straight from the 6&nbsp;V cells, in the same proportion (1.146/6).
+    As the cells fall from 6&nbsp;V to 5&nbsp;V, <i>V<sub>Z</sub></i> falls ×5/6 with them:
+  </p>
+  <div class="eq"><i>V<sub>Z</sub></i>: 1.146 V → 0.955 V &nbsp;⇒&nbsp; Δ<i>v<sub>M</sub></i> = −10 × (−0.191) = <b>+1.91 V</b></div>
+  <p>
+    A +1.91&nbsp;V creep at <i>v<sub>M</sub></i> would sweep the meter past <i>T</i><sub>1</sub>, <i>T</i><sub>2</sub> and <i>T</i><sub>3</sub> on its own — all LEDs lit
+    with no station at all. With the LED reference, node A moves only ~10&nbsp;mV when the cells fall 6&nbsp;V → 5&nbsp;V
+    (the LED current falls 4.2&nbsp;mA → ~3.2&nbsp;mA through its 1&nbsp;kΩ, and a diode’s drop moves only ~25&nbsp;mV × ln of
+    the current ratio), so <i>V<sub>Z</sub></i> moves ~6&nbsp;mV and <i>v<sub>M</sub></i> only ~60&nbsp;mV. LAB5 asks for the cells-divided number;
+    by hand it is <b>+1.91&nbsp;V</b> — the ×10 in <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i> is exactly the danger.
+  </p>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">The number to remember</div>
+    <p>
+      Any wobble in the zero is multiplied by ten at <i>v<sub>M</sub></i>. That is why the zero comes from a red LED’s
+      nearly-constant drop — and why, if the LEDs drift as the cells age, the first suspect is the reference
+      branch, not the radio (§8).
+    </p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 4 — the meter at rest (LAB5). Hand row computed above; Measured row to fill from §6.</caption>
+      <thead>
+        <tr>
+          <th scope="col"></th><th scope="col">Red LED (V)</th><th scope="col"><i>V<sub>Z</sub></i> lowest (V)</th><th scope="col"><i>V<sub>Z</sub></i> highest (V)</th>
+          <th scope="col"><i>T</i><sub>1</sub> (V)</th><th scope="col"><i>T</i><sub>2</sub> (V)</th><th scope="col"><i>T</i><sub>3</sub> (V)</th><th scope="col"><i>T</i><sub>4</sub> (V)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Hand</b></td><td class="num">1.80</td><td class="num">0.85</td><td class="num">1.42</td><td class="num">0.40 (0.403)</td><td class="num">0.81 (0.805)</td><td class="num">1.69</td><td class="num">3.26</td></tr>
+        <tr><td><b>Measured</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB5). Hand row from (d); Measured row to fill from §6.</caption>
+      <thead>
+        <tr><th scope="col"></th><th scope="col">LED<sub>1</sub> (mV)</th><th scope="col">LED<sub>2</sub> (mV)</th><th scope="col">LED<sub>3</sub> (mV)</th><th scope="col">LED<sub>4</sub> (mV)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Hand</b></td><td class="num">18.4</td><td class="num">55.0</td><td class="num">135.6</td><td class="num">278.3</td></tr>
+        <tr><td><b>Measured</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- meter widget -->
+  <div class="sim" id="meter-widget">
+    <div class="sim__head">
+      <h3>Meter, live — LEVEL and the zero</h3>
+      <span class="sim__status" id="m4_status">—</span>
+    </div>
+
+    <div class="sim__controls">
+      <label class="ctrl">
+        <span class="ctrl__label">LEVEL (V) <output id="m4_level_out">1.06 V</output></span>
+        <input type="range" id="m4_level" min="0.70" max="1.60" step="0.01" value="1.06">
+        <span class="ctrl__hint">Board 1′ detector DC: rests ~1.06 V (design), a station lifts it.</span>
+      </label>
+      <label class="ctrl">
+        <span class="ctrl__label">Zero VZ (V) <output id="m4_vz_out">1.146 V</output></span>
+        <input type="range" id="m4_vz" min="0.85" max="1.42" step="0.001" value="1.146">
+        <span class="ctrl__hint">Zero-pot wiper via A1 follower; range set by the red-LED reference branch.</span>
+      </label>
+    </div>
+
+    <p class="sim__story" id="m4_story">—</p>
+
+    <div class="sim__readout">
+      <div class="stat stat--hero"><b>LEDs lit</b><span id="m4_leds">—</span></div>
+      <div class="stat"><b>LEVEL rise from rest</b><span id="m4_rise">—</span></div>
+      <div class="stat"><b>v<sub>M</sub> = 11·LEVEL − 10·V<sub>Z</sub></b><span id="m4_vm">—</span></div>
+      <div class="stat"><b>Next LED at rise</b><span id="m4_next">—</span></div>
+    </div>
+
+    <div class="sim__foot">
+      <div class="sim__actions">
+        <button type="button" class="ghost" id="m4_rest">At rest · LEVEL 1.06 V, VZ 1.146 V</button>
+        <button type="button" class="ghost" id="m4_weak">Weak station · LEVEL 1.09 V</button>
+        <button type="button" class="ghost" id="m4_strong">Strong station · LEVEL 1.36 V</button>
+      </div>
+    </div>
+    <p class="ctrl__hint">
+      Thresholds <i>T</i><sub>1</sub> = 0.403 V, <i>T</i><sub>2</sub> = 0.805 V, <i>T</i><sub>3</sub> = 1.691 V, <i>T</i><sub>4</sub> = 3.262 V; LED<sub><i>k</i></sub> is on when <i>v<sub>M</sub></i> &gt; <i>T<sub>k</sub></i>.
+      The zero slider’s range (0.85–1.42 V) is the span the pot can reach off the red-LED reference branch (§3a).
+    </p>
+  </div>
+
+  <!-- ================= 4. THE METER, DRAWN ================= -->
+  <h2 id="board">4 · The meter, drawn</h2>
+  <p>
+    Figure 1 redraws LAB5 Figure 3 in simplified form: the LED reference branch on the left, LEVEL smoothing
+    and the LM358 zero/gain stage in the middle, the threshold ladder on the right, and one of the LM339’s
+    four comparators worked out in full.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 760 400" role="img" aria-label="Simplified schematic of the M4 signal meter: red LED reference branch setting the zero pot, LEVEL smoothed by 100 kΩ and 1 µF into LM358 A2 with gain of 11 above the zero, a five-resistor ladder setting thresholds T1 to T4, and one LM339 comparator whose output pulls down to light its LED from V+ through 1 kΩ.">
+      <rect x="1" y="1" width="758" height="398" fill="#fbfcfd" stroke="#dde3ea"/>
+      <g stroke="#1a2029" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- rails -->
+        <line x1="45" y1="38" x2="712" y2="38"/>
+        <line x1="60" y1="342" x2="630" y2="342"/>
+        <!-- reference branch -->
+        <polyline points="70,38 70,48 62,54 78,62 62,70 78,78 70,86 70,100"/>
+        <line x1="70" y1="100" x2="150" y2="100"/>
+        <polyline points="58,118 82,118 70,140" fill="#fbfcfd"/>
+        <line x1="57" y1="146" x2="83" y2="146"/>
+        <line x1="70" y1="146" x2="70" y2="342"/>
+        <line x1="70" y1="100" x2="70" y2="118"/>
+        <polyline points="150,100 150,112 142,120 158,128 142,136 158,144 150,152 150,162"/>
+        <polyline points="150,162 150,172 142,180 158,188 142,196 158,204 150,212 150,222"/>
+        <line x1="150" y1="222" x2="150" y2="234"/>
+        <polyline points="150,234 150,244 142,252 158,260 142,268 158,276 150,284 150,342"/>
+        <path d="M150,192 H215 V205 H243"/>
+        <polygon points="158,192 168,187 168,197" fill="#1a2029" stroke="none"/>
+        <!-- A1 follower -->
+        <polygon points="243,178 243,250 318,214" fill="#fbfcfd"/>
+        <line x1="318" y1="214" x2="345" y2="214"/>
+        <path d="M318,214 H332 V238 H243"/>
+        <line x1="243" y1="205" x2="243" y2="205"/>
+        <!-- VZ to A2 gain-set resistor -->
+        <polyline points="345,214 352,214 352,222 360,214 368,230 376,214 384,230 392,222 398,222"/>
+        <line x1="345" y1="222" x2="398" y2="222"/>
+        <!-- LEVEL smoothing -->
+        <line x1="62" y1="290" x2="78" y2="290"/>
+        <polyline points="78,290 86,282 94,298 102,282 110,298 118,282 126,290 138,290"/>
+        <line x1="138" y1="290" x2="185" y2="290"/>
+        <line x1="185" y1="290" x2="390" y2="290"/>
+        <line x1="390" y1="290" x2="390" y2="262"/>
+        <line x1="172" y1="308" x2="198" y2="308"/>
+        <line x1="172" y1="318" x2="198" y2="318"/>
+        <line x1="185" y1="290" x2="185" y2="308"/>
+        <line x1="185" y1="318" x2="185" y2="342"/>
+        <!-- A2 gain stage -->
+        <polygon points="398,195 398,285 472,240" fill="#fbfcfd"/>
+        <line x1="390" y1="262" x2="398" y2="262"/>
+        <line x1="472" y1="240" x2="492" y2="240"/>
+        <path d="M472,240 V182 H462"/>
+        <polyline points="462,182 454,174 446,190 438,174 430,190 422,174 414,182 406,182"/>
+        <line x1="406" y1="182" x2="375" y2="182"/>
+        <line x1="375" y1="182" x2="375" y2="222"/>
+        <!-- ladder -->
+        <polyline points="545,38 545,52 537,60 553,68 537,76 553,84 545,92 545,100"/>
+        <polyline points="545,100 545,116 537,124 553,132 537,140 553,148 545,156 545,166"/>
+        <polyline points="545,166 545,182 537,190 553,198 537,206 553,214 545,222 545,232"/>
+        <polyline points="545,232 545,248 537,256 553,264 537,272 553,280 545,288 545,298"/>
+        <polyline points="545,298 545,314 537,320 553,328 537,336 545,342"/>
+        <!-- comparator example -->
+        <rect x="598" y="68" width="148" height="262" fill="none" stroke="#5b6675" stroke-dasharray="5 4" stroke-width="1.5"/>
+        <line x1="712" y1="38" x2="712" y2="58"/>
+        <polyline points="712,58 712,66 704,74 720,82 704,90 720,98 712,106"/>
+        <polygon points="700,118 724,118 712,140" fill="#fbfcfd"/>
+        <line x1="699" y1="146" x2="725" y2="146"/>
+        <line x1="712" y1="106" x2="712" y2="118"/>
+        <line x1="712" y1="146" x2="712" y2="218"/>
+        <line x1="712" y1="218" x2="690" y2="218"/>
+        <polygon points="628,192 628,258 690,225" fill="#fbfcfd"/>
+        <line x1="690" y1="218" x2="690" y2="225"/>
+        <line x1="608" y1="208" x2="628" y2="208"/>
+        <line x1="608" y1="242" x2="628" y2="242"/>
+      </g>
+      <g fill="#1a2029" font-family="inherit">
+        <circle cx="40" cy="38" r="4" fill="#fbfcfd" stroke="#1a2029" stroke-width="2"/>
+        <circle cx="70" cy="100" r="4"/>
+        <circle cx="185" cy="290" r="4"/>
+        <circle cx="375" cy="222" r="4"/>
+        <circle cx="332" cy="214" r="4"/>
+        <circle cx="57" cy="290" r="4" fill="#fbfcfd" stroke="#1a2029" stroke-width="2"/>
+        <text x="8" y="30" font-size="14" font-weight="700">V+, 6 V</text>
+        <text x="86" y="96" font-size="13" font-weight="700">A ≈ 1.8 V</text>
+        <text x="82" y="52" font-size="12">1 kΩ</text>
+        <text x="30" y="135" font-size="12">red</text>
+        <text x="160" y="128" font-size="12">6.8 kΩ</text>
+        <text x="160" y="192" font-size="12">zero pot</text>
+        <text x="160" y="262" font-size="12">15 kΩ</text>
+        <text x="14" y="338" font-size="13" font-weight="700">GND</text>
+        <text x="257" y="196" font-size="12">+ A1</text>
+        <text x="257" y="232" font-size="12">−</text>
+        <text x="330" y="206" font-size="13" font-weight="700">VZ</text>
+        <text x="352" y="208" font-size="11">10 kΩ</text>
+        <text x="8" y="282" font-size="13" font-weight="700">LEVEL</text>
+        <text x="78" y="274" font-size="12">100 kΩ</text>
+        <text x="204" y="314" font-size="12">1 µF</text>
+        <text x="408" y="222" font-size="12">− A2</text>
+        <text x="408" y="266" font-size="12">+</text>
+        <text x="420" y="168" font-size="12">100 kΩ fb</text>
+        <text x="496" y="236" font-size="13" font-weight="700">vM</text>
+        <text x="555" y="72" font-size="12">68 kΩ</text>
+        <text x="555" y="140" font-size="12">39 kΩ</text>
+        <text x="555" y="206" font-size="12">22 kΩ</text>
+        <text x="555" y="272" font-size="12">10 kΩ</text>
+        <text x="555" y="318" font-size="12">10 kΩ</text>
+        <text x="510" y="104" font-size="13" font-weight="700">T4</text>
+        <text x="510" y="168" font-size="13" font-weight="700">T3</text>
+        <text x="510" y="232" font-size="13" font-weight="700">T2</text>
+        <text x="510" y="298" font-size="13" font-weight="700">T1</text>
+        <circle cx="545" cy="100" r="4"/><circle cx="545" cy="166" r="4"/><circle cx="545" cy="232" r="4"/><circle cx="545" cy="298" r="4"/>
+        <text x="634" y="196" font-size="12">+</text>
+        <text x="634" y="238" font-size="12">−</text>
+        <text x="612" y="204" font-size="12" font-weight="700">Tk</text>
+        <text x="612" y="256" font-size="12" font-weight="700">vM</text>
+        <text x="728" y="134" font-size="13" font-weight="700">LEDk</text>
+        <text x="722" y="86" font-size="12">1 kΩ</text>
+        <text x="612" y="84" font-size="11" fill="#5b6675">one LM339</text>
+        <text x="612" y="98" font-size="11" fill="#5b6675">comparator</text>
+        <text x="612" y="306" font-size="11" fill="#b45309">output pulls down,</text>
+        <text x="612" y="320" font-size="11" fill="#b45309">LED from V+</text>
+      </g>
+    </svg>
+    <figcaption>
+      <b>Figure 1 — the meter, drawn</b> (after LAB5 Figure 3). Left: the red-LED reference branch —
+      V+ — 1&nbsp;kΩ — node A ≈&nbsp;1.8&nbsp;V, red LED A→GND — and below A the 6.8&nbsp;kΩ — zero pot — 15&nbsp;kΩ branch
+      whose wiper (arrow) feeds A1’s + input; A1 is a follower copying the wiper to <i>V<sub>Z</sub></i>. Centre-bottom:
+      LEVEL → 100&nbsp;kΩ → smoothed node (1&nbsp;µF to GND) → A2’s + input; A2’s − input sees <i>V<sub>Z</sub></i> through 10&nbsp;kΩ
+      with 100&nbsp;kΩ feedback, so <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i>. Right: the 68/39/22/10/10&nbsp;kΩ ladder with taps
+      <i>T</i><sub>4</sub>..<i>T</i><sub>1</sub>, and one LM339 comparator worked out: + = <i>T<sub>k</sub></i>, − = <i>v<sub>M</sub></i>, output → 1&nbsp;kΩ → LED<sub><i>k</i></sub> → V+ —
+      the output only pulls down, so the LED is wired from V+ and lights on a logic low, when <i>v<sub>M</sub></i> &gt; <i>T<sub>k</sub></i>.
+      LM358: A1 pins 1–3, A2 pins 5–7, V+ pin 8, GND pin 4.
+    </figcaption>
+  </figure>
+
+  <p>
+    Figure 2 puts the Hand rises of Table 5 on one axis. The steps widen quickly — LED<sub>1</sub> needs only
+    18&nbsp;mV of LEVEL rise, LED<sub>4</sub> needs 278&nbsp;mV — because the ladder taps roughly double each time and
+    A2’s gain divides them all by eleven.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 760 260" role="img" aria-label="Horizontal bar chart of the hand-predicted LEVEL rise that lights each meter LED: LED1 18.4 millivolts, LED2 55.0, LED3 135.6, LED4 278.3 millivolts.">
+      <rect x="1" y="1" width="758" height="258" fill="#fbfcfd" stroke="#dde3ea"/>
+      <g stroke="#eef1f5" stroke-width="1">
+        <line x1="210" y1="30" x2="210" y2="200"/><line x1="310" y1="30" x2="310" y2="200"/>
+        <line x1="410" y1="30" x2="410" y2="200"/><line x1="510" y1="30" x2="510" y2="200"/>
+        <line x1="610" y1="30" x2="610" y2="200"/><line x1="710" y1="30" x2="710" y2="200"/>
+      </g>
+      <g fill="#0b6e6e">
+        <rect x="210" y="42" width="18" height="26"/>
+        <rect x="210" y="82" width="55" height="26"/>
+        <rect x="210" y="122" width="136" height="26"/>
+        <rect x="210" y="162" width="278" height="26"/>
+      </g>
+      <line x1="210" y1="200" x2="710" y2="200" stroke="#9aa4b1" stroke-width="2"/>
+      <g fill="#1a2029" font-family="inherit" font-size="14">
+        <text x="130" y="60" font-weight="700">LED1</text>
+        <text x="130" y="100" font-weight="700">LED2</text>
+        <text x="130" y="140" font-weight="700">LED3</text>
+        <text x="130" y="180" font-weight="700">LED4</text>
+        <text x="236" y="60">18.4 mV</text>
+        <text x="273" y="100">55.0 mV</text>
+        <text x="354" y="140">135.6 mV</text>
+        <text x="496" y="180">278.3 mV</text>
+        <text x="200" y="224">0</text>
+        <text x="295" y="224">50</text>
+        <text x="395" y="224">100</text>
+        <text x="495" y="224">150</text>
+        <text x="595" y="224">200</text>
+        <text x="695" y="224">250</text>
+        <text x="400" y="248" text-anchor="middle">rise of LEVEL above rest (mV) — hand prediction, Table 5</text>
+      </g>
+    </svg>
+    <figcaption>
+      <b>Figure 2 — hand LEVEL rises per LED.</b> Each bar is the rise of LEVEL above its 1.06&nbsp;V rest value
+      needed for that LED to light, with <i>v<sub>M</sub></i> resting at 0.2&nbsp;V: rise = (<i>T<sub>k</sub></i> − 0.2)/11 (§3d).
+      A weak station (tens of mV) lights the first one or two; a strong one (hundreds of mV) lights all four.
+    </figcaption>
+  </figure>
+
+  <figure class="fig--narrow">
+    <img src="images/m4-meter.jpg" width="787" height="1400"
+         alt="Our soldered M4 meter on an orange dot board, viewed from above: a 14-pin LM339 socket at the top with four meter LEDs — blue, green, yellow and red — standing to its left; an 8-pin LM358 socket below it; a red reference LED at lower left; the zero potentiometer at lower right; a five-pin header along the bottom edge; and one electrolytic capacitor standing off the board at right.">
+    <figcaption>
+      <b>Figure 3 — the meter as soldered</b> (our board, 16 December photos). Orange dot board (larger than
+      LAB5’s ~5 × 7&nbsp;cm): 14-pin LM339 socket at the top, four meter LEDs (blue, green, yellow, red) to its
+      left, 8-pin LM358 socket below it, red reference LED at lower left, zero potentiometer at lower right,
+      five-pin header along the bottom edge, and one electrolytic standing off the board at right. The chips
+      sit in sockets; they are not soldered in bare.
+    </figcaption>
+  </figure>
+
+  <!-- ================= 5. BUILD ================= -->
+  <h2 id="build">5 · Build</h2>
+  <ol class="steps">
+    <li>
+      <b>Hand numbers first.</b> Work §3 before soldering anything: the reference LED’s current at 6&nbsp;V
+      taking its drop as 1.8&nbsp;V, the range of <i>V<sub>Z</sub></i>, the <i>V<sub>Z</sub></i> that sets <i>v<sub>M</sub></i> to 0.2&nbsp;V with LEVEL at
+      1.06&nbsp;V, the four ladder taps, the LEVEL rise that lights each LED — and how far <i>v<sub>M</sub></i> would move
+      if the cells fell 6&nbsp;V → 5&nbsp;V with the zero divided from the cells instead of the LED.
+      Fill the Hand rows of Tables 4 and 5 (§3).
+    </li>
+    <li>
+      <b>Solder the dot board.</b> Header at one edge, then the <b>sockets, not the chips</b>, then the parts of
+      Figure 1, with a 0.1&nbsp;µF capacitor across <b>each</b> socket’s supply pins. The LM339, seen from above
+      with its notch at the top, has its comparator outputs on <b>pins 2, 1, 14 and 13</b> for comparators
+      1–4, V+ on <b>pin 3</b>, GND on <b>pin 12</b>, and its inputs (−, then +) on pin pairs <b>(4, 5), (6, 7), (8, 9),
+      (10, 11)</b>. Each LED’s flat edge — its cathode — faces its comparator’s output. The header’s
+      <b>IN and OUT stay unconnected</b>.
+    </li>
+    <li>
+      <b>Link the audio board’s V+.</b> Join the audio board’s header V+ pin to its cells’ red lead with a short
+      wire on its underside. That is what lets the meter take its 6&nbsp;V from the audio board’s four cells
+      through the header (§2 callout).
+    </li>
+    <li>
+      <b>Check before power, then press the chips in.</b> With the multimeter’s continuity test, confirm V+
+      does <b>not</b> reach GND anywhere on the meter. Only then press each chip into its socket, notch aligned
+      to the socket’s pin 1.
+    </li>
+  </ol>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">The one jumper that must never be made</div>
+    <p>
+      <b>Board 1′’s V+ is never jumpered</b> (LAB5 Figure 4). The meter takes LEVEL and GND from board 1′ and
+      V+ from the audio board — but board 1′’s own V+ joins nothing. Jumpering it would tie board 1′’s three
+      cells to the audio board’s four cells: two battery packs wired against each other through the headers.
+      Check the three jumpers before switching anything on: board 1′ LEVEL → meter LEVEL, board 1′ GND →
+      meter GND, audio-board V+ → meter V+.
+    </p>
+  </div>
+
+  <!-- ================= 6. MEASURE ================= -->
+  <h2 id="measure">6 · Measure — Tables 4 to 6</h2>
+  <p>
+    Everything here is read with a <b>digital multimeter, not a scope</b>: LEVEL is smoothed DC, <i>v<sub>M</sub></i> is DC,
+    and the taps are DC. No step needs an oscilloscope or a function generator.
+  </p>
+
+  <h3>The LEVEL stand-in</h3>
+  <p>
+    On a breadboard, a stand-in for LEVEL: <b>39&nbsp;kΩ from 6&nbsp;V, a 10&nbsp;kΩ potentiometer, then 10&nbsp;kΩ to GND</b>,
+    its wiper wired to the meter’s LEVEL pin. Turning the stand-in pot sweeps a DC voltage into the meter
+    exactly as a rising station sweeps LEVEL — slowly, and under our control. These three parts are
+    measurement-only (Table P); they are never soldered on the meter.
+  </p>
+
+  <ol class="steps">
+    <li>
+      <b>On its own → Table 4 Measured.</b> Feed the meter’s header V+ and GND from the supply at 6&nbsp;V, current
+      limit 50&nbsp;mA. Measure the <b>red LED’s drop</b>, <i>V<sub>Z</sub></i> at the zero pot’s <b>two ends</b>, and the four taps
+      <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub>. Fill the Measured row of Table 4 (§3).
+    </li>
+    <li>
+      <b>The steps → Table 5 Measured.</b> With the stand-in connected, set it to board 1′’s LEVEL at rest as
+      measured soldered in M3 — or to the <b>1.06&nbsp;V</b> design value — then turn the zero pot until
+      <i>v<sub>M</sub></i>, at the LM358’s <b>pin 7</b>, reads <b>0.2&nbsp;V</b>. Raise the stand-in slowly and note the stand-in voltage at
+      which each LED lights, <b>giving each step a second</b> for the 0.1&nbsp;s smoothing to settle. Each rise is
+      that voltage less the rest voltage. Fill the Measured row of Table 5 (§3).
+    </li>
+    <li>
+      <b>In the radio → Table 6.</b> Join the three boards as LAB5 Figure 4 shows — meter LEVEL+GND from
+      board 1′, meter V+ from the audio board, board 1′ at least <b>15&nbsp;cm from the tank</b> as in M3 — and
+      switch <b>both</b> cell sets on. Tune <b>between two stations</b> and set the zero until the lowest LED has
+      <b>just gone out</b>. Then tune slowly across the band and fill Table 6: at each station, the LEDs lit and
+      LEVEL read with the multimeter, plus what you heard. At the strongest station, <b>rotate the coil</b>
+      about and note the direction that lights the most LEDs.
+    </li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 6 — stations on the meter (LAB5). To fill in the radio, §6 step 3.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Tuning setting</th><th scope="col">LEDs lit</th><th scope="col">LEVEL (V)</th><th scope="col">What you heard</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">The coil-direction line</div>
+    <p>The coil’s direction that lights the most LEDs: <span class="todo">to fill</span></p>
+  </div>
+
+  <!-- ================= 7. RESULTS ================= -->
+  <h2 id="results">7 · Results &amp; error</h2>
+  <p>
+    When the Measured rows are filled, compare hand against bench the same way as in the earlier milestones:
+  </p>
+  <div class="eq">error % = 100 × (prediction − measured) / measured</div>
+  <p>
+    The table below holds the hand values from §3 beside the Measured rows, still blank — no M4 bench
+    numbers are quoted here until they are measured (§6).
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table R — hand vs measured. Measured cells stay <i>to fill</i> until §6 is done.</caption>
+      <thead>
+        <tr><th scope="col">Quantity</th><th scope="col">Hand</th><th scope="col">Measured</th><th scope="col">Error</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Red LED drop</td><td class="num">1.80 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><i>V<sub>Z</sub></i> lowest / highest</td><td class="num">0.85 V / 1.42 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><i>T</i><sub>1</sub></td><td class="num">0.403 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><i>T</i><sub>2</sub></td><td class="num">0.805 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><i>T</i><sub>3</sub></td><td class="num">1.691 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><i>T</i><sub>4</sub></td><td class="num">3.262 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td>LED<sub>1</sub> rise</td><td class="num">18.4 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td>LED<sub>2</sub> rise</td><td class="num">55.0 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td>LED<sub>3</sub> rise</td><td class="num">135.6 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td>LED<sub>4</sub> rise</td><td class="num">278.3 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr class="is-est">
+          <td>Cells 6 V → 5 V: Δ<i>v<sub>M</sub></i>, zero divided from cells (counterfactual)</td>
+          <td class="num">+1.91 V</td><td>—</td><td>not measured, design comparison</td>
+        </tr>
+        <tr class="is-est">
+          <td>Cells 6 V → 5 V: Δ<i>v<sub>M</sub></i>, zero from red LED (as built)</td>
+          <td class="num">~+0.06 V</td><td>—</td><td>not measured, design comparison</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Reading the hand numbers</h3>
+  <p>
+    <b>The thresholds are set by resistor ratios.</b> The taps are fractions of the 149&nbsp;kΩ ladder, so 5%
+    resistors shift each tap by a few percent — at LED<sub>1</sub> that is a rise error of only ~a millivolt or two,
+    at LED<sub>4</sub> proportionally more. Expect Table 4’s Measured taps to sit a few percent off hand, in
+    whichever direction the actual resistors fell.
+  </p>
+  <p>
+    <b>The zero range is centred on the design rest level.</b> 0.85–1.42&nbsp;V brackets the <i>V<sub>Z</sub></i> = 1.146&nbsp;V needed
+    for <i>v<sub>M</sub></i> = 0.2&nbsp;V at LEVEL = 1.06&nbsp;V, with the wiper about 52% up the pot (§3b). But there is an
+    expected deviation to check when filling the Measured rows — not a measured result:
+  </p>
+  <div class="callout callout--predict">
+    <div class="callout__title">Expected deviation — our M2 bench rest level</div>
+    <p>
+      Our M2 bench measured LEVEL at rest as <b>0.77&nbsp;V</b> (TP3 rest, M2), against LAB5’s 1.06&nbsp;V design value.
+      The <i>V<sub>Z</sub></i> that would put <i>v<sub>M</sub></i> at 0.2&nbsp;V from a 0.77&nbsp;V rest is (11 × 0.77 − 0.2)/10 = <b>0.827&nbsp;V</b> —
+      just <b>below the pot’s 0.85&nbsp;V floor</b>. Zeroed as low as the pot goes, <i>v<sub>M</sub></i> at rest is
+      11 × 0.77 − 10 × 0.849 ≈ <b>−0.02&nbsp;V</b>, so LED<sub>1</sub>’s rise shifts from 18&nbsp;mV to
+      (0.403 + 0.02)/11 ≈ <b>38&nbsp;mV</b>. The in-radio step (§6, step 3) sidesteps this by zeroing between
+      stations until LED<sub>1</sub> has just gone out, whatever the absolute rest level is. Check which case the
+      Measured rows show.
+    </p>
+  </div>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">What is not here yet</div>
+    <p>
+      No M4 bench numbers are in the files this page was built from, so every Measured cell above is left
+      blank deliberately. Fill them from §6 — the meter alone for Table 4, the stand-in for Table 5, the
+      radio for Table 6 — and the error column follows from the equation at the head of this section.
+    </p>
+  </div>
+
+  <!-- ================= 8. CHALLENGES ================= -->
+  <h2 id="challenges">8 · Challenges</h2>
+
+  <h3>Zero drift, multiplied by ten</h3>
+  <p>
+    The meter’s whole accuracy hangs on <i>V<sub>Z</sub></i> staying put, because <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i> multiplies any
+    zero wobble by ten. Divided from the cells, a 6&nbsp;V → 5&nbsp;V fall would creep <i>v<sub>M</sub></i> by +1.91&nbsp;V and sweep
+    the meter on its own (§3e). Divided from the red LED’s drop, the same fall moves <i>v<sub>M</sub></i> by only ~60&nbsp;mV —
+    the LED’s current changes by a fraction, and a diode’s drop moves only logarithmically with current.
+    That is the design’s answer; if our LEDs still creep as the cells age, the reference branch (1&nbsp;kΩ,
+    red LED, 6.8&nbsp;kΩ, pot, 15&nbsp;kΩ) is where to look first.
+  </p>
+
+  <h3>Smoothing vs response</h3>
+  <p>
+    The 100&nbsp;kΩ + 1&nbsp;µF pair (τ = 0.1&nbsp;s) averages the sound riding on LEVEL so the LEDs do not flicker with
+    the programme — but it also lags: after a step, the smoothed LEVEL needs a few tenths of a second to
+    settle. Hence §6’s instruction to give each LED <b>a second</b> while raising the stand-in, and to tune
+    slowly in the radio. Readings taken faster than the smoothing are readings of where LEVEL <i>was</i>.
+  </p>
+
+  <h3>The LM339 pulls down only</h3>
+  <p>
+    Each LM339 output is open-collector: it can only pull its pin <b>low</b>. So each LED is wired
+    V+ → 1&nbsp;kΩ → LED → output, and lights on a logic <b>low</b> — when <i>v<sub>M</sub></i> rises above the comparator’s tap
+    <i>T<sub>k</sub></i> on its + input (with <i>v<sub>M</sub></i> on the − input). Two traps follow: the output pins are not in numeric
+    order — <b>2, 1, 14, 13</b> for comparators 1–4 — and a dead LED can mean the LED is wired the wrong way
+    round (flat edge = cathode, facing the output) rather than a dead comparator.
+  </p>
+
+  <h3>Never jumper board 1′’s V+</h3>
+  <p>
+    Board 1′’s header V+ joins nothing (LAB5 Figure 4, §5). Its three cells are its own supply; the meter’s
+    6&nbsp;V comes from the audio board’s four cells through the audio board’s header V+, linked to those cells
+    in build step 3. Jumpering board 1′ V+ to anything would tie the 3-cell pack to the 4-cell pack.
+  </p>
+
+  <h3>The rest-level mismatch</h3>
+  <p>
+    LAB5 designs around LEVEL<sub>rest</sub> = 1.06&nbsp;V; our M2 bench read 0.77&nbsp;V at TP3 rest (§7). The zero pot’s
+    floor (0.849&nbsp;V) then cannot quite reach the <i>V<sub>Z</sub></i> = 0.827&nbsp;V that a 0.2&nbsp;V <i>v<sub>M</sub></i> rest would need, so
+    LED<sub>1</sub>’s rise grows from 18&nbsp;mV toward ~38&nbsp;mV. It is a range-centring mismatch, not a fault — and the
+    between-stations zeroing in the radio (§6) absorbs it.
+  </p>
+
+  <h3>LED colours are arbitrary — order is wiring</h3>
+  <p>
+    Any colours work. What makes the meter read left-to-right as “stronger” is each LED being wired to the
+    comparator whose tap matches its position — LED<sub>1</sub> to <i>T</i><sub>1</sub>, LED<sub>4</sub> to <i>T</i><sub>4</sub> — not the colour. Our
+    board’s blue, green, yellow, red set (Figure 3) reads by position; recolour freely, rewire never.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Troubleshooting — symptom, likely cause, check.</caption>
+      <thead>
+        <tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Check</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>All LEDs lit at rest</td>
+          <td>Zero too low (<i>V<sub>Z</sub></i> too small), or the stand-in LEVEL set too high</td>
+          <td>Raise the zero pot until <i>v<sub>M</sub></i> at LM358 pin 7 reads 0.2&nbsp;V (§6 step 2)</td>
+        </tr>
+        <tr>
+          <td>No LEDs at a strong station</td>
+          <td><i>v<sub>M</sub></i> never reaches <i>T</i><sub>1</sub>: A2’s 10&nbsp;kΩ/100&nbsp;kΩ swapped (gain lost), or the smoothing capacitor dry/open</td>
+          <td>Measure <i>v<sub>M</sub></i> at pin 7 while tuning — it should climb past 0.403&nbsp;V at a strong station</td>
+        </tr>
+        <tr>
+          <td>LEDs flicker with the programme</td>
+          <td>Smoothing missing or leaky: the 1&nbsp;µF (or its 100&nbsp;kΩ) at A2’s + input</td>
+          <td>Check the 100&nbsp;kΩ/1&nbsp;µF pair into A2+ (Figure 1); audio on smoothed LEVEL means the cap is not averaging</td>
+        </tr>
+        <tr>
+          <td>Meter dead, red reference LED off</td>
+          <td>No V+ at the meter: audio-board header V+ not linked to its cells (§5 step 3), or LM339 V+/GND pins (3/12) swapped</td>
+          <td>Continuity from audio header V+ to its cells’ red lead; meter V+ to GND before power (§5 step 4)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= 9. CHECKPOINT ================= -->
+  <h2 id="checkpoint">9 · Checkpoint 2 — the sign-off</h2>
+  <div class="callout callout--good">
+    <div class="callout__title">What the grader wants to see</div>
+    <p>By <b>Wednesday 16 December 2026</b> at the latest, show Dr. Asem Alaa:</p>
+    <ol class="steps">
+      <li>the <b>soldered meter and its header</b> — sockets holding the LM358 and LM339, red reference LED lit;</li>
+      <li><b>Tables 4 to 6</b> filled in — the meter at rest, the stand-in steps, and the stations;</li>
+      <li>the <b>LEDs climbing as you tune into a station</b>.</li>
+    </ol>
+    <p>
+      M4 goes into this guide instead of the report sheet (the LAB5 report sheet is still submitted for
+      Part A). <b>Keep all three boards</b> — board 1′, the audio board and the meter: the next milestones
+      build on them.
+    </p>
+  </div>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">Jumper recap — the one connection never made</div>
+    <p>
+      Meter LEVEL + GND ← board 1′; meter V+ ← audio board (its header V+ linked to its own four cells).
+      <b>Board 1′’s V+ joins nothing</b> — never jumpered, or its three cells are tied to the audio board’s four.
+    </p>
+  </div>
+
+  <!-- ================= 10. READING ================= -->
+  <h2 id="reading">10 · M4 in context</h2>
+  <p>
+    LAB5 Part A built a detector for hidden transmitters — a Schottky diode at the foot of a whip turning
+    Wi-Fi’s 2.4&nbsp;GHz into a millivolt rise, an LM324 follower making a zero, a gain of 101 amplifying the
+    rise above it, a hold, and a comparator lighting an LED. M4 is that same pattern compressed and reused:
+    zero, gain, compare. Only the rates and the parts change — an LM358 instead of an LM324, a gain of 11
+    instead of 101, four LM339 comparators instead of one, and a detector DC that rises by millivolts
+    instead of RF bursts a millisecond long. Recognising the pattern twice is most of what this lab teaches.
+  </p>
+  <p>
+    LEVEL itself is a survivor of the automatic-gain-control era: every receiver since the 1930s has derived
+    a slow DC “how strong is the station” voltage from its detector, and given it to the listener somehow.
+    At first that was a magic-eye tuning indicator — a ray tube whose green wedge opened wider as the
+    carrier grew — then needle meters, then LED bargraphs like ours. The question never changed; only the
+    display did. Our four LEDs are that lineage in miniature: a tuning eye you can solder.
+  </p>
+  <p>
+    Beyond radio the same trick — turn one analogue voltage into countable steps against a ladder of
+    thresholds — is everywhere: a VU meter’s segments dancing with loudness, a phone’s battery bar filling
+    cell by cell, the bar graphs on a clinical monitor. A ladder of resistors and a handful of comparators
+    is still the cheapest honest way to make a voltage countable, and it is the whole of M4.
+  </p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>SBME Department · ELEG103 Analog and Digital Electronics · Fall 2026</div>
+    <div><a href="index.html">← Back to the guide</a></div>
+  </div>
+</footer>
+
+<script src="js/sim4.js" defer></script>
+<script src="js/toc.js" defer></script>
+<script src="js/theme.js" defer></script>
+</body>
+</html>

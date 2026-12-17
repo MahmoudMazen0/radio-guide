@@ -26,8 +26,9 @@
     <div class="nav__links">
       <a href="index.html" class="is-active">Home</a>
       <a href="m1.html">M1 · Tuner</a>
-      <a href="#" class="is-disabled" aria-disabled="true" title="Comes in LAB3">M2 · Amplifier</a>
-      <a href="#" class="is-disabled" aria-disabled="true" title="Later this term">M3 · Speaker</a>
+      <a href="m2.html">M2 · Amplifier</a>
+      <a href="m3.html">M3 · Speaker</a>
+      <a href="m4.html">M4 · Meter</a>
       <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
     </div>
   </div>
@@ -93,11 +94,11 @@
     <div class="pipeline__arrow">→</div>
     <div class="pipeline__item is-now"><strong>Tuned circuit</strong>M1</div>
     <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-later"><strong>Gain</strong>M2</div>
+    <div class="pipeline__item is-now"><strong>Gain</strong>M2</div>
     <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Detector</strong>M1</div>
+    <div class="pipeline__item is-now"><strong>Detector</strong>M1 · M2</div>
     <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-later"><strong>Gain</strong>M3</div>
+    <div class="pipeline__item is-now"><strong>Gain</strong>M3</div>
     <div class="pipeline__arrow">→</div>
     <div class="pipeline__item">Sound</div>
   </div>
@@ -126,18 +127,36 @@
     </p>
   </a>
 
-  <div class="milestone is-locked">
-    <span class="badge badge--soon">M2 · Amplifier</span>
+  <a class="milestone" href="m2.html">
+    <span class="badge badge--done">M2 · Amplifier</span>
     <h3>Two CE stages before the detector</h3>
-    <p>Coming after LAB3: a link coil, two common-emitter stages and a 1 kΩ potentiometer —
-       the station M1’s diode cannot yet hear.</p>
-  </div>
+    <p>
+      A six-turn link coil, two 2N3904 common-emitter stages and a 1 kΩ RF gain control lift a station
+      roughly a thousandfold before a 1N4148 detector — measured gains of 1293, 1034 and 769 across the
+      band, and a collector voltage that exposes the hand β = 100 assumption.
+      Read it at <strong>M2</strong>.
+    </p>
+  </a>
 
-  <div class="milestone is-locked">
-    <span class="badge badge--soon">M3 · Power &amp; speaker</span>
-    <h3>From the breadboard to a board you solder</h3>
-    <p>Coming later this term: soldering, a board of our own, and the gain that drives a speaker.</p>
-  </div>
+  <a class="milestone" href="m3.html">
+    <span class="badge badge--done">M3 · Speaker &amp; soldering</span>
+    <h3>The radio speaks</h3>
+    <p>
+      Board 1′ soldered with its five-pin header, an LM386 audio board at a gain of 200, and an 8 Ω speaker
+      on its own four cells — a faint hiss on a bare carrier on the bench, and stations by the window.
+      Read it at <strong>M3</strong>.
+    </p>
+  </a>
+
+  <a class="milestone" href="m4.html">
+    <span class="badge badge--done">M4 · Signal meter</span>
+    <h3>Four LEDs that climb into a station</h3>
+    <p>
+      LEVEL’s small rise — 18 mV at the first LED, 278 mV at the fourth — amplified ×11 above a zero
+      divided from a red LED’s drop, and read on an LM339 comparator ladder.
+      Read it at <strong>M4</strong>.
+    </p>
+  </a>
 
   <!-- ================= HOW TO READ ================= -->
   <h2>How this guide is written</h2>
@@ -168,7 +187,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div>SBME Department · ELEG103 Analog and Digital Electronics · Fall 2026</div>
-    <div>LAB2 — Part B: the radio's tuner and detector (M1)</div>
+    <div>LAB2–LAB5: tuner · amplifier · speaker · signal meter (M1–M4)</div>
   </div>
 </footer>
 

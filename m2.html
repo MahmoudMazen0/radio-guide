@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
+<title>M2 · The radio's amplifier — Our Medium-Wave Radio</title>
+<meta name="description" content="Milestone 2 of our medium-wave AM radio: two 2N3904 common-emitter stages amplify the station at radio frequency before a second detector — about 1000× gain from a 6-turn link coil. Predictions, build steps, measurements and challenges.">
+<meta property="og:title" content="M2 · The radio's amplifier — Our Medium-Wave Radio">
+<meta property="og:description" content="Two CE stages at RF, a 6-turn link coil and a 1 kΩ RF gain control: ~1000× before the detector. Bias, gain and the β surprise.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/m2.html">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="style" href="css/style.css">
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">Our Radio <span>·</span> DIY guide</a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="m1.html">M1 · Tuner</a>
+      <a href="m2.html" class="is-active" aria-current="page">M2 · Amplifier</a>
+      <a href="m3.html">M3 · Speaker</a>
+      <a href="m4.html">M4 · Meter</a>
+      <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="page-head">
+    <span class="badge badge--done">Milestone 2 · RF amplifier</span>
+    <h1>The radio’s amplifier</h1>
+    <p class="lead">
+      M1’s diode needs a few tenths of a volt before it conducts well, yet a station arrives at the coil
+      as millivolts or less. Two common-emitter stages on board 1′ amplify the station at its own radio
+      frequency before the second detector ever sees it — a 6-turn link coil takes the signal off M1’s tank,
+      a 1 kΩ potentiometer sets how much reaches the first transistor, and the result is roughly a
+      thousand times larger.
+    </p>
+    <div class="meta-row">
+      <span><b>Lab</b> LAB3 · Part B · board 1′</span>
+      <span><b>Team</b> Jana Gamal · Kareem Fareed · Mahmoud Mazen</span>
+      <span><b>Band</b> 531 kHz – 1.6 MHz</span>
+      <span><b>Checkpoint 3</b> Sunday 15 November 2026</span>
+      <span><b>M2 grader</b> Mikhail Nady Daoud (A) · Dr. Asem Alaa (B) · Sara Habo (C)</span>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc" id="toc" aria-label="On this page">
+    <a href="#overview" data-toc="overview">1 · What M2 does</a>
+    <a href="#parts" data-toc="parts">2 · Parts</a>
+    <a href="#predict" data-toc="predict">3 · Predict — Tables 4 &amp; 5</a>
+    <a href="#board" data-toc="board">4 · The board, drawn</a>
+    <a href="#build" data-toc="build">5 · Build</a>
+    <a href="#measure" data-toc="measure">6 · Measure — Tables 6 &amp; 7</a>
+    <a href="#results" data-toc="results">7 · Results &amp; error</a>
+    <a href="#challenges" data-toc="challenges">8 · Challenges</a>
+    <a href="#checkpoint" data-toc="checkpoint">9 · Checkpoint 3</a>
+    <a href="#reading" data-toc="reading">10 · M2 in context</a>
+  </nav>
+
+  <!-- ================= 1. OVERVIEW ================= -->
+  <h2 id="overview">1 · What M2 does</h2>
+  <p>
+    Board 1′ sits behind M1’s tank. A link coil of six turns of hook-up wire, wound over the grounded end
+    of M1’s coil, picks the station off the tank without loading the tuning capacitor with DC or signal —
+    magnetically coupled, it takes a copy of the tank voltage and leaves the tank itself to resonate
+    undisturbed. From there the signal is amplified at radio frequency by two identical common-emitter
+    stages, Q1 and Q2, each a 2N3904 with a 2 kΩ collector resistor and a single 100 kΩ
+    collector-to-base resistor that sets its bias and feeds part of the output back for AC stability.
+    A 10 nF capacitor couples the stages together, so the DC bias of each stage stays its own business.
+  </p>
+  <p>
+    Q2’s collector is test point 2 (<b>TP2</b>): the amplified station, still at radio frequency. It drives
+    board 1′’s own detector — a 1N4148 peak rectifier with 15 kΩ and 3.3 nF to ground, exactly as M1’s
+    detector worked, but now the signal arriving at the diode is hundreds of times larger, so a station far
+    too weak for M1 alone becomes clear. The detector output at TP3 (<b>LEVEL</b>) passes through a 1 µF
+    capacitor to <b>OUT</b>, the sound. The five radio connections are <b>IN, OUT, LEVEL, V+ and GND</b> —
+    LEVEL is TP3, taken before the output capacitor, for a later milestone to use.
+  </p>
+
+  <div class="pipeline">
+    <div class="pipeline__item">Station<br>at the coil</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item">Link coil +<br>1 kΩ pot</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>Q1 · Q2 RF gain</strong>at the station’s frequency</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>1N4148 detector</strong>follows the peaks</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item"><strong>OUT</strong>sound</div>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card">
+      <h3>Gain before detection</h3>
+      <p>M1’s diode was starved: it needs a few tenths of a volt to conduct, and a station offers
+      millivolts. Amplifying <em>at radio frequency, before the detector</em>, fixes that directly —
+      the detector still only has to follow the envelope, but now of a signal a few hundred to a
+      thousand times larger.</p>
+    </div>
+    <div class="card">
+      <h3>An RF gain control, before the gain</h3>
+      <p>The 1 kΩ potentiometer across the link coil sets how much signal reaches Q1. A strong
+      station would otherwise drive Q2 into clipping — flat-topped peaks at TP2 and a distorted
+      detector output — so the control that matters sits <em>in front of</em> the amplifier, not
+      after it.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">In one sentence</div>
+    <p>M2 is the front end of a tuned-radio-frequency (TRF) receiver: link off the tank, amplify twice
+    at RF, then detect — the same order of blocks a 1920s radio used.</p>
+  </div>
+
+  <!-- ================= 2. PARTS ================= -->
+  <h2 id="parts">2 · Parts</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Table P — the kit contents used for M2, with the role of each part.</caption>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">Value</th><th scope="col">Qty</th><th scope="col">Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Q1, Q2</td><td>2N3904 (NPN)</td><td class="num">2</td><td>the two CE gain stages</td></tr>
+        <tr><td>R<sub>C</sub></td><td class="num">2 kΩ</td><td class="num">2</td><td>collector load, one per stage</td></tr>
+        <tr><td>R<sub>F</sub></td><td class="num">100 kΩ</td><td class="num">2</td><td>collector-to-base bias and feedback</td></tr>
+        <tr><td>Link coil</td><td class="num">6 turns hook-up wire</td><td class="num">1</td><td>takes the station off M1’s tank</td></tr>
+        <tr><td>Potentiometer</td><td class="num">1 kΩ</td><td class="num">1</td><td>RF gain control, across the link at IN</td></tr>
+        <tr><td>Coupling C</td><td class="num">10 nF</td><td class="num">2</td><td>into Q1, and between the stages</td></tr>
+        <tr><td>Supply C</td><td class="num">10 µF + 100 nF</td><td class="num">1 + 1</td><td>decoupling at the rail where the supply enters</td></tr>
+        <tr><td>Detector C</td><td class="num">3.3 nF</td><td class="num">1</td><td>with 15 kΩ, forms the envelope filter</td></tr>
+        <tr><td>Output C</td><td class="num">1 µF</td><td class="num">1</td><td>TP3 → OUT, to the sound load</td></tr>
+        <tr><td>Detector D</td><td>1N4148</td><td class="num">1</td><td>peak rectifier, TP2 → TP3</td></tr>
+        <tr><td>Supply D</td><td>1N5819 Schottky</td><td class="num">1</td><td>blocks reversed cells</td></tr>
+        <tr><td>Supply R</td><td class="num">220 Ω</td><td class="num">1</td><td>series with the rail, after the Schottky</td></tr>
+        <tr><td>Test divider</td><td class="num">10 kΩ + 10 Ω</td><td class="num">1 + 1</td><td>generator → IN; passes ~1 mV per volt</td></tr>
+        <tr><td>Probe C</td><td class="num">15 pF</td><td class="num">1</td><td>stands for the ×10 probe at TP2 (in simulation)</td></tr>
+        <tr><td>Battery holder</td><td class="num">3 × AA</td><td class="num">1</td><td>4.5 V supply</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">Header, and a stand-in in simulation</div>
+    <p>The five-pin header that will carry IN, OUT, LEVEL, V+ and GND to the rest of the radio comes
+    with the soldering in M3 — on the breadboard each connection is simply a row of its own. In Qucs-S
+    the 1N5819 is not in the library, so the simulation stands a 4.35 V source in for the cells plus
+    the Schottky drop. Every simulated number below carries that substitution with it.</p>
+  </div>
+
+  <!-- ================= 3. PREDICT ================= -->
+  <h2 id="predict">3 · Predict — Tables 4 &amp; 5</h2>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">One resistor instead of four</div>
+    <p>Each stage biases itself with a single resistor R<sub>F</sub> = 100 kΩ from collector back to
+    base, replacing the four-resistor divider of lecture L05. Rounding the loop from the rail
+    V<sub>R</sub> through R<sub>C</sub> and R<sub>F</sub> to the emitter:</p>
+  </div>
+
+  <div class="eq">V<sub>R</sub> = R<sub>C</sub>(I<sub>C</sub> + I<sub>B</sub>) + R<sub>F</sub>I<sub>B</sub> + V<sub>BE</sub></div>
+  <div class="eq">I<sub>E</sub> = (V<sub>R</sub> − V<sub>BE</sub>) / (R<sub>C</sub> + R<sub>F</sub>/(β+1))</div>
+  <div class="eq">V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub></div>
+
+  <p>
+    The bias holds itself: if I<sub>C</sub> tries to grow, V<sub>C</sub> falls, so the current through
+    R<sub>F</sub> — and hence I<sub>B</sub> — falls with it. One resistor does two jobs at once: it sets
+    the DC bias, and it feeds part of the AC output back to the base, trading some gain for stability.
+  </p>
+
+  <p>
+    By hand, with β = 100, V<sub>BE</sub> = 0.7 V, V<sub>T</sub> = 25 mV, R<sub>C</sub> = 2 kΩ,
+    R<sub>F</sub> = 100 kΩ and a rail of V<sub>R</sub> = 3.9 V — the 1N5819 drops about 0.15 V and the
+    220 Ω about half a volt at this small current:
+  </p>
+
+  <div class="eq">I<sub>B</sub> = (3.9 − 0.7) / (101 × 2000 + 100000) = <b>10.6 µA</b></div>
+  <div class="eq">I<sub>C</sub> = βI<sub>B</sub> ≈ <b>1.06 mA</b> &nbsp;→&nbsp; total for two stages ≈ <b>2.14 mA</b></div>
+  <div class="eq">V<sub>C</sub> = 0.7 + 100 kΩ × 10.6 µA ≈ <b>1.77 V</b> (both stages, identical by hand)</div>
+  <div class="eq">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> ≈ <b>42 mS</b> &nbsp;→&nbsp; one stage alone: |−g<sub>m</sub>R<sub>C</sub>| ≈ <b>85</b></div>
+
+  <p>
+    Two unloaded stages would give a ceiling near 85 × 85 ≈ 7200. Joined, each stage loads the one
+    before it and R<sub>F</sub> feeds part of the output back, so the real gain is lower: from the hand
+    calculation we expect <b>a few hundred to about a thousand</b> from IN to TP2, falling slowly with
+    frequency. That is Table 5’s hand row — an estimate, amber wherever it appears.
+  </p>
+
+  <div class="sim" id="bias-widget">
+    <div class="sim__head">
+      <h3>Bias, live — move β and watch V<sub>C</sub></h3>
+      <span class="badge">hand model</span>
+    </div>
+
+    <div class="sim__controls">
+      <label class="ctrl">
+        <span class="ctrl__label">Rail V<sub>R</sub> <output id="bias_vr_out">3.90 V</output></span>
+        <input type="range" id="bias_vr" min="3.0" max="4.5" step="0.01" value="3.9">
+        <span class="ctrl__hint">Rail after the 1N5819 and the 220 Ω. 3.9 V is the hand assumption; the bench rail sat lower (§7).</span>
+      </label>
+      <label class="ctrl">
+        <span class="ctrl__label">Current gain β <output id="bias_beta_out">100</output></span>
+        <input type="range" id="bias_beta" min="50" max="500" step="5" value="100">
+        <span class="ctrl__hint">β = 100 is the hand value. Real 2N3904s vary widely — drag it and watch V<sub>C</sub>.</span>
+      </label>
+    </div>
+
+    <p class="sim__story" id="bias_story">—</p>
+
+    <div class="sim__readout">
+      <div class="stat"><b>Base current I<sub>B</sub></b><span id="bias_ib">—</span></div>
+      <div class="stat"><b>Collector current I<sub>C</sub></b><span id="bias_ic">—</span></div>
+      <div class="stat"><b>Total, two stages</b><span id="bias_itot">—</span></div>
+      <div class="stat stat--hero"><b>Collector voltage V<sub>C</sub></b><span id="bias_vc">—</span></div>
+      <div class="stat"><b>Transconductance g<sub>m</sub></b><span id="bias_gm">—</span></div>
+      <div class="stat"><b>One-stage gain |−g<sub>m</sub>R<sub>C</sub>|</b><span id="bias_a1">—</span></div>
+      <div class="stat"><b>Two-stage ceiling</b><span id="bias_a2">—</span></div>
+    </div>
+
+    <div class="sim__foot">
+      <span class="sim__status" id="bias_status" role="status" aria-live="polite"></span>
+      <span class="sim__actions">
+        <button type="button" class="ghost" id="bias_lab">Bench rail · 3.52 V, β = 450</button>
+        <button type="button" class="ghost" id="bias_bench">Hand · 3.90 V, β = 100</button>
+      </span>
+      <span>Hand model only: R<sub>C</sub> = 2 kΩ, R<sub>F</sub> = 100 kΩ, V<sub>BE</sub> = 0.7 V, V<sub>T</sub> = 25 mV. Not a Qucs-S run.</span>
+    </div>
+  </div>
+
+  <h3>Table 4 — the operating point</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>Table 4 — hand (β = 100, rail 3.9 V), Qucs-S DC simulation, and measured on the bench.</caption>
+      <thead>
+        <tr>
+          <th scope="col"></th><th scope="col" class="num">Supply current (mA)</th><th scope="col" class="num">Rail (V)</th>
+          <th scope="col" class="num">V<sub>C1</sub> (V)</th><th scope="col" class="num">V<sub>C2</sub>, TP2 (V)</th><th scope="col" class="num">TP3 at rest (V)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Hand (β = 100)</td><td class="num">2.14</td><td class="num">3.90</td><td class="num">1.77</td><td class="num">1.77</td><td class="num">~0.70</td></tr>
+        <tr><td>Qucs-S (DC simulation)</td><td class="num">2.66*</td><td class="num">3.76</td><td class="num">1.10</td><td class="num">1.09</td><td class="num">0.577</td></tr>
+        <tr><td><b>Measured</b></td><td class="num"><b>2.27</b></td><td class="num"><b>3.52</b></td><td class="num"><b>0.98</b></td><td class="num"><b>0.95</b></td><td class="num"><b>0.77</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    * The Qucs-S supply current was not captured directly; it is derived from the simulated resistor
+    drops: (3.76 − 1.10)/2k + (3.76 − 1.09)/2k = 1.33 + 1.34 = <b>2.66 mA</b>. Cross-check through the
+    220 Ω with the 4.35 V simulation source: (4.35 − 3.76)/220 = 2.68 mA — agreement within 1%.
+  </p>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">The V<sub>C</sub> surprise — try it in the widget above</div>
+    <p>At the bench rail, V<sub>R</sub> = 3.52 V, the hand equations give very different collector
+    voltages depending only on β, while the current barely moves:</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Hand sweep at V<sub>R</sub> = 3.52 V (estimates, not measurements).</caption>
+        <thead><tr><th scope="col" class="num">β</th><th scope="col" class="num">V<sub>C</sub> (V)</th></tr></thead>
+        <tbody>
+          <tr class="is-est"><td class="num">100</td><td class="num">1.63</td></tr>
+          <tr class="is-est"><td class="num">300</td><td class="num">1.10</td></tr>
+          <tr class="is-est"><td class="num">450</td><td class="num">0.98</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>β = 450 lands on the bench’s 0.98 V. The collector-to-base feedback pins I<sub>C</sub> down —
+    β hardly changes the current — but V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub> moves a
+    lot, because a higher-β transistor needs far less base current to pass the same collector current,
+    so the drop across R<sub>F</sub> shrinks and V<sub>C</sub> falls toward the base.</p>
+  </div>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">The rail is not 4.5 V</div>
+    <p>From the cells: 4.5 V − ~0.50 V across the 220 Ω at 2.27 mA − ~0.25 V across the Schottky
+    ≈ <b>3.75 V</b> expected. The bench rail read 3.52 V, so the cells sagged roughly another 0.23 V
+    under load. The hand rail of 3.9 V was optimistic by about 0.38 V — small in volts, but it is
+    most of the Table 4 error (§7).</p>
+  </div>
+
+  <!-- ================= 4. BOARD, DRAWN ================= -->
+  <h2 id="board">4 · The board, drawn</h2>
+
+  <figure>
+    <svg viewBox="0 0 760 400" role="img" aria-label="Simplified schematic of board 1 prime: 4.5 volt cells through a 1N5819 Schottky diode and 220 ohm resistor to the supply rail, decoupled by 10 microfarad and 100 nanofarad to ground. The rail feeds two common-emitter stages, Q1 and Q2, each a 2N3904 with 2 kilo-ohm collector resistor and 100 kilo-ohm collector-to-base feedback; emitters go to ground. A 6-turn link coil and 1 kilo-ohm potentiometer feed IN through a 10 nanofarad capacitor to Q1 base; a second 10 nanofarad couples Q1 collector to Q2 base. Q2 collector is TP2, with a dashed 15 picofarad capacitor to ground for the times-10 probe. TP2 drives a 1N4148 detector to TP3 and LEVEL, with 15 kilo-ohm and 3.3 nanofarad to ground, and a 1 microfarad capacitor to OUT." style="width:100%;height:auto;display:block">
+      <!-- supply rail and ground -->
+      <line x1="190" y1="58" x2="650" y2="58" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="30" y1="338" x2="730" y2="338" stroke="#1a2029" stroke-width="2.5"/>
+      <circle cx="190" cy="58" r="4" fill="#0b6e6e"/><circle cx="260" cy="58" r="4" fill="#0b6e6e"/><circle cx="450" cy="58" r="4" fill="#0b6e6e"/>
+      <text x="195" y="48" font-size="13" font-weight="700" fill="#1a2029">RAIL</text>
+      <text x="700" y="360" font-size="13" font-weight="700" fill="#1a2029">GND</text>
+      <!-- cells -> 1N5819 -> 220 ohm -->
+      <line x1="30" y1="58" x2="72" y2="58" stroke="#1a2029" stroke-width="2.5"/>
+      <path d="M72,58 L86,50 V66 Z M86,58 H100" fill="none" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="86" y1="50" x2="86" y2="66" stroke="#1a2029" stroke-width="2.5"/>
+      <path d="M100,58 l6,-8 l12,16 l12,-16 l12,16 l10,-8" fill="none" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="152" y1="58" x2="190" y2="58" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="28" y="42" font-size="13" fill="#1a2029">4.5 V · 3×AA</text>
+      <text x="60" y="86" font-size="12" fill="#5b6675">1N5819</text>
+      <text x="102" y="86" font-size="12" fill="#5b6675">220 Ω</text>
+      <text x="158" y="48" font-size="12" fill="#5b6675">V+</text>
+      <!-- decoupling at rail entry -->
+      <line x1="220" y1="58" x2="220" y2="150" stroke="#1a2029" stroke-width="2"/>
+      <line x1="204" y1="150" x2="236" y2="150" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="204" y1="162" x2="236" y2="162" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="220" y1="162" x2="220" y2="338" stroke="#1a2029" stroke-width="2"/>
+      <text x="242" y="148" font-size="12" fill="#5b6675">10 µF + 100 nF</text>
+      <!-- link coil + pot at IN -->
+      <path d="M38,185 a8,10 0 0 1 16,0 a8,10 0 0 1 16,0 a8,10 0 0 1 12,0" fill="none" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="82" y1="185" x2="112" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <circle cx="112" cy="185" r="4" fill="#0b6e6e"/>
+      <text x="22" y="168" font-size="13" font-weight="700" fill="#1a2029">IN · link 6 turns</text>
+      <line x1="112" y1="185" x2="112" y2="212" stroke="#1a2029" stroke-width="2"/>
+      <path d="M112,212 l-9,8 l18,10 l-18,10 l9,8" fill="none" stroke="#1a2029" stroke-width="2"/>
+      <line x1="112" y1="248" x2="112" y2="338" stroke="#1a2029" stroke-width="2"/>
+      <text x="124" y="238" font-size="12" fill="#5b6675">1 kΩ pot</text>
+      <!-- coupling cap into Q1 -->
+      <line x1="112" y1="185" x2="150" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="150" y1="170" x2="150" y2="200" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="162" y1="170" x2="162" y2="200" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="162" y1="185" x2="228" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="138" y="162" font-size="12" fill="#5b6675">10 nF</text>
+      <!-- Q1: RC, RF, transistor, emitter to GND -->
+      <path d="M260,58 v10 l-8,10 l16,12 l-16,12 l8,8 v12" fill="none" stroke="#1a2029" stroke-width="2.5"/>
+      <circle cx="260" cy="122" r="4" fill="#0b6e6e"/>
+      <text x="272" y="118" font-size="12" fill="#5b6675">V<tspan baseline-shift="sub" font-size="9">C1</tspan> · R<tspan baseline-shift="sub" font-size="9">C</tspan> 2 kΩ</text>
+      <line x1="260" y1="122" x2="260" y2="150" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="260" y1="150" x2="260" y2="235" stroke="#1a2029" stroke-width="3"/>
+      <line x1="228" y1="185" x2="260" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <path d="M260,235 l-14,16 l8,2 l-4,-8 Z" fill="#1a2029"/>
+      <line x1="252" y1="250" x2="252" y2="338" stroke="#1a2029" stroke-width="2"/>
+      <line x1="260" y1="235" x2="252" y2="250" stroke="#1a2029" stroke-width="2"/>
+      <path d="M260,122 L228,185" fill="none" stroke="#1a2029" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="196" y="140" font-size="12" fill="#5b6675">R<tspan baseline-shift="sub" font-size="9">F</tspan> 100 kΩ</text>
+      <text x="268" y="200" font-size="13" font-weight="700" fill="#1a2029">Q1</text>
+      <text x="268" y="268" font-size="12" fill="#5b6675">2N3904 · E→GND</text>
+      <!-- VC1 -> coupling -> Q2 base -->
+      <line x1="260" y1="122" x2="322" y2="122" stroke="#1a2029" stroke-width="2"/>
+      <line x1="322" y1="122" x2="322" y2="185" stroke="#1a2029" stroke-width="2"/>
+      <line x1="322" y1="185" x2="352" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="352" y1="170" x2="352" y2="200" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="364" y1="170" x2="364" y2="200" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="364" y1="185" x2="418" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="330" y="162" font-size="12" fill="#5b6675">10 nF</text>
+      <!-- Q2 -->
+      <path d="M450,58 v10 l-8,10 l16,12 l-16,12 l8,8 v12" fill="none" stroke="#1a2029" stroke-width="2.5"/>
+      <circle cx="450" cy="122" r="5" fill="#0b6e6e"/>
+      <text x="462" y="104" font-size="13" font-weight="700" fill="#0b6e6e">TP2 · V<tspan baseline-shift="sub" font-size="9">C2</tspan></text>
+      <text x="462" y="118" font-size="12" fill="#5b6675">R<tspan baseline-shift="sub" font-size="9">C</tspan> 2 kΩ</text>
+      <line x1="450" y1="122" x2="450" y2="150" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="450" y1="150" x2="450" y2="235" stroke="#1a2029" stroke-width="3"/>
+      <line x1="418" y1="185" x2="450" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <path d="M450,235 l-14,16 l8,2 l-4,-8 Z" fill="#1a2029"/>
+      <line x1="442" y1="250" x2="442" y2="338" stroke="#1a2029" stroke-width="2"/>
+      <line x1="450" y1="235" x2="442" y2="250" stroke="#1a2029" stroke-width="2"/>
+      <path d="M450,122 L418,185" fill="none" stroke="#1a2029" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="388" y="150" font-size="12" fill="#5b6675">R<tspan baseline-shift="sub" font-size="9">F</tspan> 100 kΩ</text>
+      <text x="458" y="200" font-size="13" font-weight="700" fill="#1a2029">Q2</text>
+      <!-- probe at TP2 (dashed) -->
+      <line x1="495" y1="122" x2="495" y2="240" stroke="#0b6e6e" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="462" y1="122" x2="495" y2="122" stroke="#0b6e6e" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="479" y1="240" x2="511" y2="240" stroke="#0b6e6e" stroke-width="2.5"/>
+      <line x1="479" y1="252" x2="511" y2="252" stroke="#0b6e6e" stroke-width="2.5"/>
+      <line x1="495" y1="252" x2="495" y2="338" stroke="#0b6e6e" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="518" y="248" font-size="12" fill="#0b6e6e">15 pF · ×10 probe</text>
+      <!-- TP2 -> detector -> TP3/LEVEL -> OUT -->
+      <line x1="450" y1="122" x2="560" y2="122" stroke="#1a2029" stroke-width="2"/>
+      <line x1="560" y1="122" x2="560" y2="185" stroke="#1a2029" stroke-width="2"/>
+      <line x1="560" y1="185" x2="578" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <path d="M578,185 L592,176 V194 Z M592,176 V194" fill="none" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="592" y1="185" x2="618" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <circle cx="618" cy="185" r="4" fill="#0b6e6e"/>
+      <text x="580" y="168" font-size="12" fill="#5b6675">1N4148</text>
+      <text x="602" y="212" font-size="12" font-weight="700" fill="#0b6e6e">TP3 · LEVEL</text>
+      <line x1="618" y1="185" x2="652" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="652" y1="170" x2="652" y2="200" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="664" y1="170" x2="664" y2="200" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="664" y1="185" x2="722" y2="185" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="636" y="162" font-size="12" fill="#5b6675">1 µF</text>
+      <text x="692" y="168" font-size="13" font-weight="700" fill="#1a2029">OUT</text>
+      <!-- detector load to GND -->
+      <line x1="618" y1="185" x2="618" y2="212" stroke="#1a2029" stroke-width="2"/>
+      <path d="M618,212 l-9,8 l18,10 l-18,10 l9,10" fill="none" stroke="#1a2029" stroke-width="2"/>
+      <line x1="618" y1="250" x2="618" y2="268" stroke="#1a2029" stroke-width="2"/>
+      <line x1="602" y1="268" x2="634" y2="268" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="602" y1="280" x2="634" y2="280" stroke="#1a2029" stroke-width="2.5"/>
+      <line x1="618" y1="280" x2="618" y2="338" stroke="#1a2029" stroke-width="2"/>
+      <text x="642" y="238" font-size="12" fill="#5b6675">15 kΩ</text>
+      <text x="642" y="282" font-size="12" fill="#5b6675">3.3 nF</text>
+    </svg>
+    <figcaption>
+      Figure 1 — board 1′ simplified: cells → 1N5819 → 220 Ω → RAIL; link coil and 1 kΩ pot at IN;
+      Q1 and Q2, each biased by its 100 kΩ collector-to-base resistor; TP2 at Q2’s collector, with the
+      ×10 probe’s 15 pF shown dashed; then the 1N4148 detector to TP3/LEVEL and OUT.
+    </figcaption>
+  </figure>
+
+  <div class="grid grid--2">
+    <figure>
+      <img src="images/m2-board.jpg" width="1280" height="720" alt="The M2 breadboard on the bench with lab equipment at the left: the board built in a line from input end through Q1 and Q2 to the detector and OUT, with jumper wires and components visible." loading="lazy">
+      <figcaption>
+        Figure 2a — board 1′ on its breadboard, built in a line: input end, Q1, Q2, detector and OUT.
+        The black development board at the left is bench equipment, not part of M2.
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="images/m2-link-coil.jpg" width="1280" height="720" alt="Close-up of the 6-turn dark link coil wound over the copper main coil of M1, side by side over the grounded end, with its twisted ends taken to IN and GND." loading="lazy">
+      <figcaption>
+        Figure 2b — the 6-turn link coil over M1’s main coil, side by side over the grounded end,
+        same winding direction, ends twisted together to IN and GND.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- ================= 5. BUILD ================= -->
+  <h2 id="build">5 · Build</h2>
+  <ol class="steps">
+    <li>
+      <b>Lay out in a line.</b> IN and the potentiometer at one end, then Q1, then Q2, and the detector
+      and OUT at the other end — with at least ten rows of breadboard between Q1’s base and Q2’s collector.
+      Two neighbouring rows couple through a few picofarads, and less than a picofarad of back-coupling
+      from Q2’s collector to Q1’s base can make the board oscillate. Keep every lead short and flat on
+      the board, and run no wire from the output end back past Q1. Run GND along one breadboard rail and
+      the supply (after the 1N5819 and the 220 Ω) along the other — some breadboards break their rails
+      halfway along, so bridge the break if yours does. Put the 10 µF and 100 nF where the supply enters
+      its rail, the 10 µF’s stripe — its negative lead — towards GND. A 2N3904 seen from its flat face,
+      leads down, has emitter, base and collector from left to right.
+    </li>
+    <li>
+      <b>Check before power.</b> With the supply off, check every part’s rows against Figure 1, and check
+      with the multimeter’s continuity test that V+ does not reach GND. Mark V+ on the board, and check
+      the cells’ polarity before putting them in: the 1N5819 blocks a reversed supply, so a board that
+      draws no current may simply have its cells in backwards.
+    </li>
+    <li>
+      <b>Wind the link.</b> Six turns of hook-up wire, side by side, over the end of M1’s coil that goes
+      to ground, in the same direction as the coil. Twist the link’s two ends together and connect them
+      to IN and GND. M1’s detector is no longer needed on the tank — board 1′ has its own.
+    </li>
+  </ol>
+
+  <!-- ================= 6. MEASURE INTRO + TABLE 5 ================= -->
+  <h2 id="measure">6 · Measure — Tables 6 &amp; 7</h2>
+  <p>
+    Power the board from its three AA cells, or from a supply set to 4.5 V with its current limit near
+    20 mA. For the operating-point, oscillation, gain and detector steps the link comes off IN and a
+    generator drives IN through the test divider — 10 kΩ from generator to IN, 10 Ω from IN to GND —
+    which passes about 1 mV per volt of generator, so the generator never needs more than 1 V. From the
+    gain step on, the potentiometer is fully up, and TP2 is read with the probe <em>and</em> the channel
+    both on ×10.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 5 — gain from IN to TP2, generator at 0.1 V, potentiometer fully up. Hand values are estimates (amber).</caption>
+      <thead>
+        <tr><th scope="col"></th><th scope="col" class="num">531 kHz</th><th scope="col" class="num">1 MHz</th><th scope="col" class="num">1.6 MHz</th></tr>
+      </thead>
+      <tbody>
+        <tr class="is-est"><td>Hand (estimate)</td><td class="num">~1100</td><td class="num">~1000</td><td class="num">~850</td></tr>
+        <tr><td>Qucs-S (AC simulation)</td><td class="num">1450</td><td class="num">1150</td><td class="num">863</td></tr>
+        <tr><td><b>Measured</b></td><td class="num"><b>1293.02</b></td><td class="num"><b>1034.09</b></td><td class="num"><b>769.36</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Qucs-S values are read from the AC gain plot at 528.874 kHz, 1.011 MHz and 1.606 MHz. The simulation
+    sits about 11–12% above the bench (error convention in §7), because it uses ideal transistor models
+    and no board parasitics. The gain falls with frequency: transistor capacitances and stray capacitance
+    across the board shunt more of the signal at higher frequencies.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 760 400" role="img" aria-label="Line chart of Table 5 gain from IN to TP2 at 531 kilohertz, 1 megahertz and 1.6 megahertz. Measured gain in teal falls from 1293 to 1034 to 769. Qucs-S simulation in grey falls from 1450 to 1150 to 863, about 11 to 12 percent above measured. Hand estimates in amber dashed fall from about 1100 to 1000 to 850." style="width:100%;height:auto;display:block">
+      <rect x="72" y="28" width="652" height="320" fill="#fbfcfd" stroke="#dde3ea"/>
+      <line x1="72" y1="348" x2="724" y2="348" stroke="#9aa4b1"/>
+      <line x1="72" y1="188" x2="724" y2="188" stroke="#eef1f5"/>
+      <line x1="72" y1="108" x2="724" y2="108" stroke="#eef1f5"/>
+      <line x1="72" y1="28" x2="724" y2="28" stroke="#eef1f5"/>
+      <polyline points="150,58 398,118 646,175.4" fill="none" stroke="#5b6675" stroke-width="2.5" stroke-linejoin="round"/>
+      <polyline points="150,89.4 398,141.2 646,194.2" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round"/>
+      <polyline points="150,128 398,148 646,178" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+      <circle cx="150" cy="58" r="5" fill="#fff" stroke="#5b6675" stroke-width="2.5"/><circle cx="398" cy="118" r="5" fill="#fff" stroke="#5b6675" stroke-width="2.5"/><circle cx="646" cy="175.4" r="5" fill="#fff" stroke="#5b6675" stroke-width="2.5"/>
+      <circle cx="150" cy="89.4" r="5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="398" cy="141.2" r="5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="646" cy="194.2" r="5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
+      <circle cx="150" cy="128" r="5" fill="#b45309" stroke="#b45309" stroke-width="2.5"/><circle cx="398" cy="148" r="5" fill="#b45309" stroke="#b45309" stroke-width="2.5"/><circle cx="646" cy="178" r="5" fill="#b45309" stroke="#b45309" stroke-width="2.5"/>
+      <text x="160" y="54" font-size="12" fill="#5b6675" font-weight="600">Qucs-S 1450</text>
+      <text x="160" y="86" font-size="12" fill="#0b6e6e" font-weight="600">Measured 1293</text>
+      <text x="160" y="146" font-size="12" fill="#b45309" font-weight="600">Hand ~1100 (est.)</text>
+      <text x="150" y="368" text-anchor="middle" font-size="12" fill="#5b6675">531 kHz</text>
+      <text x="398" y="368" text-anchor="middle" font-size="12" fill="#5b6675">1 MHz</text>
+      <text x="646" y="368" text-anchor="middle" font-size="12" fill="#5b6675">1.6 MHz</text>
+      <text x="63" y="352" text-anchor="end" font-size="12" fill="#5b6675">0</text>
+      <text x="63" y="252" text-anchor="end" font-size="12" fill="#5b6675">800</text>
+      <text x="63" y="112" text-anchor="end" font-size="12" fill="#5b6675">1600</text>
+      <text x="398" y="394" text-anchor="middle" font-size="13.5" fill="#1a2029">frequency — gain IN → TP2 (generator 0.1 V)</text>
+      <text x="20" y="188" text-anchor="middle" font-size="13" fill="#1a2029" transform="rotate(-90 20 188)">gain (×)</text>
+    </svg>
+    <figcaption>
+      Figure 3 — Table 5 as a picture. Measured (teal) and Qucs-S (grey) agree in shape and sit
+      ~11–12% apart; the hand estimates (amber dashed) are estimates, not measurements. All three
+      fall towards 1.6 MHz.
+    </figcaption>
+  </figure>
+
+  <h3>No oscillation — check before trusting any gain</h3>
+  <p>
+    With the generator connected but switched off, turn the potentiometer slowly from one end to the
+    other: at every setting TP2 should sit at its DC level with only a few millivolts of noise. A steady
+    sine of a volt or more, at a few megahertz or above, means the board oscillates — stray capacitance
+    is feeding Q2’s collector back to Q1’s base or IN. Move Q2’s collector and the detector farther from
+    Q1’s base, and shorten the leads around them, until TP2 is quiet again. Only then do the gain numbers
+    mean anything.
+  </p>
+
+  <h3>The detector at 1 MHz — Table 6</h3>
+  <p>
+    At 1 MHz, record TP2’s amplitude and how far TP3 rises above its resting level at six generator
+    settings. The detector input here is about a thousandth of what M1’s detector needed.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Table 6 — measured detector response at 1 MHz.</caption>
+      <thead>
+        <tr><th scope="col" class="num">Generator (V)</th><th scope="col" class="num">IN (µV)</th><th scope="col" class="num">TP2 amplitude (mV)</th><th scope="col" class="num">TP3 rise (mV)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">0.05</td><td class="num">49.95</td><td class="num"><b>269.8</b></td><td class="num"><b>120</b></td></tr>
+        <tr><td class="num">0.1</td><td class="num">102.9</td><td class="num"><b>640.9</b></td><td class="num"><b>300</b></td></tr>
+        <tr><td class="num">0.2</td><td class="num">199.8</td><td class="num"><b>953.4</b></td><td class="num"><b>640</b></td></tr>
+        <tr><td class="num">0.3</td><td class="num">298</td><td class="num"><b>1071</b></td><td class="num"><b>750</b></td></tr>
+        <tr><td class="num">0.5</td><td class="num">499.5</td><td class="num"><b>1129</b></td><td class="num"><b>850</b></td></tr>
+        <tr><td class="num">1</td><td class="num">999</td><td class="num"><b>1175</b></td><td class="num"><b>940</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    TP2’s amplitude flattens above about 0.3 V from the generator: the second stage is clipping, which
+    is why the RF gain control matters. TP3 keeps rising, because the detector follows the larger
+    envelope even as the peaks flatten.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 760 400" role="img" aria-label="Dual-axis plot of Table 6 at 1 megahertz. TP2 amplitude in teal, left axis 0 to 1200 millivolts, rises steeply then flattens near 1175 millivolts above 0.3 volts generator setting, showing clipping. TP3 rise in amber, right axis 0 to 1000 millivolts, keeps rising to 940 millivolts at 1 volt." style="width:100%;height:auto;display:block">
+      <rect x="72" y="28" width="652" height="320" fill="#fbfcfd" stroke="#dde3ea"/>
+      <line x1="72" y1="28" x2="72" y2="348" stroke="#eef1f5"/><line x1="185.8" y1="28" x2="185.8" y2="348" stroke="#eef1f5"/>
+      <line x1="299.5" y1="28" x2="299.5" y2="348" stroke="#eef1f5"/><line x1="413.2" y1="28" x2="413.2" y2="348" stroke="#eef1f5"/>
+      <line x1="526.9" y1="28" x2="526.9" y2="348" stroke="#eef1f5"/><line x1="724" y1="28" x2="724" y2="348" stroke="#eef1f5"/>
+      <line x1="72" y1="348" x2="724" y2="348" stroke="#9aa4b1"/>
+      <polyline points="85.7,276 142.6,177.1 256.3,93.8 370,62.4 555.4,46.9 710,34.7" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round"/>
+      <polyline points="85.7,309.6 142.6,252 256.3,143.2 370,108 555.4,76 710,47.2" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="85.7" cy="276" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="142.6" cy="177.1" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="256.3" cy="93.8" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="370" cy="62.4" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="555.4" cy="46.9" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="710" cy="34.7" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
+      <circle cx="85.7" cy="309.6" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="142.6" cy="252" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="256.3" cy="143.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="370" cy="108" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="555.4" cy="76" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="710" cy="47.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
+      <text x="95" y="268" font-size="12" fill="#0b6e6e" font-weight="600">TP2 flattens — clipping</text>
+      <text x="85.7" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.05</text>
+      <text x="142.6" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.1</text>
+      <text x="256.3" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.2</text>
+      <text x="370" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.3</text>
+      <text x="555.4" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.5</text>
+      <text x="710" y="368" text-anchor="middle" font-size="12" fill="#5b6675">1</text>
+      <text x="63" y="352" text-anchor="end" font-size="12" fill="#0b6e6e">0</text>
+      <text x="63" y="192" text-anchor="end" font-size="12" fill="#0b6e6e">600</text>
+      <text x="63" y="32" text-anchor="end" font-size="12" fill="#0b6e6e">1200</text>
+      <text x="733" y="352" font-size="12" fill="#b45309">0</text>
+      <text x="733" y="220" font-size="12" fill="#b45309">500</text>
+      <text x="733" y="88" font-size="12" fill="#b45309">1000</text>
+      <text x="398" y="394" text-anchor="middle" font-size="13.5" fill="#1a2029">generator setting (V) at 1 MHz — Table 6, all points measured</text>
+      <text x="20" y="188" text-anchor="middle" font-size="13" fill="#0b6e6e" transform="rotate(-90 20 188)">TP2 amplitude (mV)</text>
+      <text x="748" y="188" text-anchor="middle" font-size="13" fill="#b45309" transform="rotate(90 748 188)">TP3 rise (mV)</text>
+    </svg>
+    <figcaption>
+      Figure 4 — Table 6 as a picture. TP2 (teal, left axis) flattens above ~0.3 V of generator as Q2
+      clips; TP3 (amber, right axis) keeps rising towards 940 mV. Turn the RF pot down at strong
+      inputs until TP2’s peaks are round again.
+    </figcaption>
+  </figure>
+
+  <div class="callout callout--predict">
+    <div class="callout__title">Hand estimate for Table 6 — estimate, not measurement</div>
+    <p>Using ~1000× from IN to TP2 and a diode threshold near 0.3 V, the hand estimate predicts
+    TP2/TP3 ≈ 250/100, 520/260, 800/500, 1000/700, 1100/820 and 1180/920 mV across the six settings.
+    Measured TP2 tracks this until clipping sets in; measured TP3 sits below the estimate at small
+    inputs, because the diode is only just turning on there. These are estimates — they are <b>not</b>
+    mixed into the measured Table 6 above.</p>
+  </div>
+
+  <h3>On M1’s tank — the test loop (Table 7)</h3>
+  <p>
+    Join the link to IN again, with the board at least 15 cm from the coil and tuning capacitor, its
+    TP2 and detector end farthest from them. With the generator off, TP2 should again show only noise at
+    every potentiometer setting: a sine of a volt or so that the tuning capacitor moves means the whole
+    radio oscillates, through a fraction of a picofarad between the board and the tank’s top — move the
+    board away, or turn the potentiometer down. Then drive LAB2’s test loop from the generator at 0.1 V,
+    about 10 cm from the coil and on its axis, tune the capacitor for the largest rise of TP3 (turning
+    the potentiometer down if TP2’s peaks flatten), and finally, with the potentiometer fully up, move
+    the loop away until TP3 rises by only about 10 mV and measure that distance.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Table 7 — M1 and M2 on the test loop. Only hand estimates so far (amber); the measured row awaits the bench.</caption>
+      <thead>
+        <tr><th scope="col"></th><th scope="col" class="num">Tuned to (kHz)</th><th scope="col" class="num">Loop distance for 10 mV rise (cm)</th><th scope="col" class="num">Potentiometer setting</th></tr>
+      </thead>
+      <tbody>
+        <tr class="is-est"><td>Hand (estimate)</td><td class="num">531</td><td class="num">~40</td><td class="num">~70%</td></tr>
+        <tr class="is-est"><td>Hand (estimate)</td><td class="num">1000</td><td class="num">~45</td><td class="num">~75%</td></tr>
+        <tr class="is-est"><td>Hand (estimate)</td><td class="num">1600</td><td class="num">~35</td><td class="num">~80%</td></tr>
+        <tr><td>Qucs-S</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td><b>Measured</b></td><td class="num todo">to fill</td><td class="num todo">to fill</td><td class="num todo">to fill</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    M1 alone needed the loop only a few centimetres away; with ~1000× of RF gain the loop can be tens of
+    centimetres away and still give a 10 mV rise. The potentiometer setting is chosen so TP2’s peaks stay
+    round rather than flattening.
+  </p>
+
+  <!-- ================= 7. RESULTS ================= -->
+  <h2 id="results">7 · Results &amp; error</h2>
+  <p>Throughout this section the error convention is:</p>
+  <div class="eq">error % = 100 × (prediction − measured) / measured</div>
+  <p>A positive error means the prediction was high; negative, that it was low.</p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table R2 — hand predictions against the bench.</caption>
+      <thead>
+        <tr><th scope="col">Quantity</th><th scope="col" class="num">Predicted</th><th scope="col" class="num">Measured</th><th scope="col" class="num">Error %</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Supply current (mA)</td><td class="num">2.14</td><td class="num"><b>2.27</b></td><td class="num">−5.7</td></tr>
+        <tr><td>Rail (V)</td><td class="num">3.90</td><td class="num"><b>3.52</b></td><td class="num">+10.8</td></tr>
+        <tr><td>V<sub>C1</sub> (V)</td><td class="num">1.77</td><td class="num"><b>0.98</b></td><td class="num">+80.6</td></tr>
+        <tr><td>V<sub>C2</sub>, TP2 (V)</td><td class="num">1.77</td><td class="num"><b>0.95</b></td><td class="num">+86.3</td></tr>
+        <tr><td>TP3 at rest (V)</td><td class="num">~0.70</td><td class="num"><b>0.77</b></td><td class="num">−9.1</td></tr>
+        <tr><td>Gain at 531 kHz (est.)</td><td class="num">~1100</td><td class="num"><b>1293.02</b></td><td class="num">−14.9</td></tr>
+        <tr><td>Gain at 1 MHz (est.)</td><td class="num">~1000</td><td class="num"><b>1034.09</b></td><td class="num">−3.3</td></tr>
+        <tr><td>Gain at 1.6 MHz (est.)</td><td class="num">~850</td><td class="num"><b>769.36</b></td><td class="num">+10.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Qucs-S against the bench, same convention.</caption>
+      <thead>
+        <tr><th scope="col">Quantity</th><th scope="col" class="num">Qucs-S</th><th scope="col" class="num">Measured</th><th scope="col" class="num">Error %</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Rail (V)</td><td class="num">3.76</td><td class="num"><b>3.52</b></td><td class="num">+6.8</td></tr>
+        <tr><td>V<sub>C1</sub> (V)</td><td class="num">1.10</td><td class="num"><b>0.98</b></td><td class="num">+12.2</td></tr>
+        <tr><td>V<sub>C2</sub>, TP2 (V)</td><td class="num">1.09</td><td class="num"><b>0.95</b></td><td class="num">+14.7</td></tr>
+        <tr><td>TP3 at rest (V)</td><td class="num">0.577</td><td class="num"><b>0.77</b></td><td class="num">−25.1</td></tr>
+        <tr><td>Gain at 531 kHz</td><td class="num">1450</td><td class="num"><b>1293.02</b></td><td class="num">+12.1</td></tr>
+        <tr><td>Gain at 1 MHz</td><td class="num">1150</td><td class="num"><b>1034.09</b></td><td class="num">+11.2</td></tr>
+        <tr><td>Gain at 1.6 MHz</td><td class="num">863</td><td class="num"><b>769.36</b></td><td class="num">+12.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <b>The current is the hand model’s success.</b> Supply current error is only −5.7%, and the reason is
+    the bias idea itself: the collector-to-base feedback holds I<sub>C</sub> almost regardless of β. Move
+    β in the widget and watch the total current barely change while V<sub>C</sub> swings — the feedback
+    trades collector voltage for a pinned current.
+  </p>
+  <p>
+    <b>Qucs-S is closer on voltages</b> because its transistor models carry a higher effective β than the
+    hand value of 100 (β ≈ 450 at the bench rail reproduces the measured V<sub>C</sub> by hand), and
+    because the simulation’s 4.35 V source does not sag the way real cells under load do.
+  </p>
+  <p>
+    <b>V<sub>C1</sub> ≠ V<sub>C2</sub> on the bench</b> — 0.98 V against 0.95 V — because the two transistors
+    are not identical parts. The hand calculation assumes identical stages and so predicts a single
+    V<sub>C</sub>; the small split between the collectors is real-device mismatch, not a layout fault.
+  </p>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">Reading Tables 5 and 6 together — a discrepancy, kept visible</div>
+    <p>Table 6 is internally consistent as a compression story: its implied TP2/IN ratio is 5400 at
+    0.05 V generator and 6228 at 0.1 V, then compresses to 4772, 3594, 2260 and 1176 at 0.2, 0.3, 0.5 and
+    1 V as TP2 approaches its ~1.18 V clipped amplitude. But at 0.1 V that implied gain (~6200) is about
+    six times the Table 5 gain at the same nominal settings (1034 at 1 MHz). Both series are recorded as
+    measured, and we do not silently average them: the likely cause is a different potentiometer position
+    (or session) between the two runs. Lesson: note the pot position and probe setting on every run —
+    Table 6 needs a re-measure at a noted setting to sit alongside Table 5.</p>
+  </div>
+
+  <!-- ================= 8. CHALLENGES ================= -->
+  <h2 id="challenges">8 · Challenges</h2>
+  <p>
+    <b>The oscillation guard is layout, not luck.</b> A fraction of a picofarad from Q2’s collector back
+    to Q1’s base — two neighbouring breadboard rows couple through a few picofarads — turns this amplifier
+    into an oscillator. The defences are entirely physical: the stages laid out in a line with at least
+    ten rows between Q1’s base and Q2’s collector, every lead short and flat, no wire running from the
+    output end back past Q1, and the link’s twisted ends kept clear of the input end. Checked with the
+    generator off and the potentiometer swept end to end, TP2 must sit at DC with only a few millivolts
+    of noise (§6).
+  </p>
+  <p>
+    <b>The β surprise.</b> Hand bias with β = 100 predicted V<sub>C</sub> ≈ 1.77 V; the bench gave
+    0.98 V. The widget in §3 shows why: with collector-to-base feedback the current is pinned, but
+    V<sub>C</sub> depends on I<sub>B</sub>, which falls as β rises. At the bench rail of 3.52 V, β ≈ 450
+    reproduces the measured collector voltage — the transistors on the board are much stronger than the
+    textbook β = 100 we were told to assume.
+  </p>
+  <p>
+    <b>The rail is not 4.5 V.</b> The Schottky drops ~0.25 V and the 220 Ω about 0.5 V at the board’s
+    2.27 mA, leaving ~3.75 V expected — and the cells sagged a further ~0.23 V, giving the measured
+    3.52 V rail. Any hand calculation that starts from 4.5 V, or even from an optimistic 3.9 V, carries
+    that error into every bias voltage downstream.
+  </p>
+  <p>
+    <b>Clipping, and the RF gain control.</b> In Table 6, TP2 flattens above ~0.3 V from the generator:
+    a strong input drives Q2 into clipping, flattening its peaks and distorting everything after it.
+    The 1 kΩ potentiometer ahead of Q1 is the fix — turn it down until TP2’s peaks are round again.
+    That is also why Table 7’s potentiometer setting is recorded alongside every distance.
+  </p>
+  <p>
+    <b>Two sessions, two gains.</b> The Table 5 / Table 6 discrepancy in §7 was the documentation
+    challenge: both runs were honestly measured, but a setting changed between them and was not noted.
+    From here on, pot position and probe setting go in the notebook with every reading.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Troubleshooting — what to check first.</caption>
+      <thead>
+        <tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Try</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Board draws no current</td><td>Cells in backwards — the 1N5819 blocks a reversed supply</td><td>Check cell polarity; mark V+ before powering</td></tr>
+        <tr><td>TP2 shows a steady volt-or-more sine at MHz with the generator off</td><td>Oscillation: Q2’s collector coupling back to Q1’s base through stray capacitance</td><td>Move Q2’s collector and the detector farther from Q1’s base; shorten leads; turn the pot down</td></tr>
+        <tr><td>TP2 peaks flattened at strong input</td><td>Q2 clipping (Table 6, above ~0.3 V generator)</td><td>Turn the RF potentiometer down until the peaks are round</td></tr>
+        <tr><td>TP2 reading jumps between sessions</td><td>Potentiometer or probe setting not noted, so runs are not comparable</td><td>One session, one noted setting — pot position and ×10 probe recorded every run</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ================= 9. CHECKPOINT ================= -->
+  <h2 id="checkpoint">9 · Checkpoint 3</h2>
+  <div class="callout callout--good">
+    <div class="callout__title">What the grader wants to see</div>
+    <p>By Sunday 15 November 2026 at the latest, show the M2 grader:</p>
+    <ol class="steps">
+      <li>the <b>board on its breadboard</b>, built in a line with the detector end far from IN,</li>
+      <li>a <b>clean TP2</b> — no oscillation with the generator off, at every potentiometer setting,</li>
+      <li><b>Tables 4 to 7</b> filled in (Table 7’s measured row still to fill from the bench), and</li>
+      <li>the <b>board on M1’s tank answering the test loop</b>.</li>
+    </ol>
+    <p>We keep M1 and M2 on the bench: the next milestones build on them.</p>
+  </div>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">Not in this milestone</div>
+    <p>Board 1′ is still a breadboard: the soldering, the five-pin header and the speaker are M3, and
+    the meter is M4. What M2 delivers is the amplified station at TP2 and the detected sound at OUT —
+    clean, oscillation-free, and about a thousand times too weak for M1’s diode alone.</p>
+  </div>
+
+  <!-- ================= 10. READING ================= -->
+  <h2 id="reading">10 · M2 in context</h2>
+  <p>
+    A station reaches the coil as millivolts, often as microvolts, and a diode cannot follow so small a
+    signal. So radios amplify the station first, at its own frequency, and detect it afterwards: a tuned
+    circuit, gain, then a detector — the tuned-radio-frequency (TRF) receiver of the 1920s, whose stages
+    our board 1′ copies one-for-one.
+  </p>
+
+  <div class="pipeline">
+    <div class="pipeline__item">Waves<br>from the air</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item"><strong>Tuned circuit</strong>M1 · microvolts</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>RF gain</strong>M2 · hundreds of times larger</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item is-now"><strong>Detector</strong>M2 · the envelope</div>
+    <div class="pipeline__arrow">→</div>
+    <div class="pipeline__item"><strong>Sound</strong>later gain stages</div>
+  </div>
+
+  <p>
+    Gain at a radio frequency has one danger, and 1920s builders met it constantly: any path from output
+    back to input — even a fraction of a picofarad between two wires — turns the amplifier into an
+    oscillator. Lee de Forest’s Audion of 1906, the first device that could amplify, put a third
+    electrode, a grid, inside a vacuum-tube detector. In 1912 Edwin Howard Armstrong, then a student at
+    Columbia University, found that feeding part of the Audion’s output back to its input multiplied its
+    gain many times over, and patented the regenerative receiver in 1914. Pushed further, that same
+    feedback made the Audion oscillate, so his circuit could also generate radio waves — the very fault
+    that M2’s in-a-line layout guards against, a century later and at breadboard scale.
+  </p>
+  <p>
+    The radios of the 1920s stacked several tuned stages of gain before the detector, until the
+    superheterodyne — which Armstrong built in 1918 — took their place. After the transistor’s invention
+    in 1947, the Regency TR-1 of 1954 put a whole radio, with four transistors, in a pocket: the direct
+    ancestor of a board like ours.
+  </p>
+  <p>
+    <b>Beyond radio</b>, the amplifier-at-the-sensor idea is everywhere a faint signal must cross a cable
+    or a detector. In magnetic resonance imaging, protons in the body ring at 42.58 MHz per tesla —
+    64 MHz in a 1.5 T scanner — with signals of microvolts, and each receive coil, tuned like M1’s tank,
+    carries its own low-noise amplifier right at the coil. A GPS antenna is an <em>active</em> antenna:
+    an amplifier inside it raises the satellite signal before the cable to the receiver can add noise of
+    its own. And a radio telescope’s first amplifier sits at the dish’s focus, cooled to about 20 K
+    (−253 °C), to keep its own noise below the faint signals from space. In every case, as on board 1′,
+    the gain comes first, at the source.
+  </p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>SBME Department · ELEG103 Analog and Digital Electronics · Fall 2026</div>
+    <div><a href="index.html">← Back to the guide</a></div>
+  </div>
+</footer>
+
+<script src="js/sim2.js" defer></script>
+<script src="js/toc.js" defer></script>
+<script src="js/theme.js" defer></script>
+</body>
+</html>

@@ -14,17 +14,24 @@ widget, exactly what “a DIY guide on a static website” asks for.
 ```
 radio-guide/
 ├── index.html      Home: the team, the pipeline, the milestone list
-├── m1.html         M1 · the radio's tuner and detector   ← the milestone to submit
+├── m1.html         M1 · the radio's tuner and detector
+├── m2.html         M2 · board 1′: link coil, two CE stages, biased detector (LAB3 Part B)
+├── m3.html         M3 · soldering: board 1′ + LM386 audio board and speaker (LAB4 Part B)
+├── m4.html         M4 · signal meter: LEVEL, LM358 zero/gain, LM339 LED ladder (LAB5 Part B)
 ├── css/style.css   All styling (design tokens at the top of the file)
-├── js/sim.js       The interactive tank simulator (§4) — plain JS, no dependencies
+├── js/sim.js       The interactive tank simulator (M1 §4) — plain JS, no dependencies
+├── js/sim2.js      M2 bias calculator (β / rail → VC) — hand model, not a Qucs-S run
+├── js/sim3.js      M3 audio-gain calculator (test divider, volume, LM386 gain)
+├── js/sim4.js      M4 meter calculator (LEVEL / zero → vM, LEDs lit)
 ├── favicon.svg     The tab icon
 ├── .nojekyll       Tells GitHub Pages to serve the files as they are
 ├── images/         Photographs and scope screenshots (see images/README.md)
 └── README.md       This file
 ```
 
-**M2 and M3 are placeholders for now.** To add one: copy `m1.html`, rewrite the sections,
-and un-disable its link in the nav of `index.html`, `m1.html` and the new page.
+**M1–M4 are all written.** To add M5: copy `m1.html`, rewrite the sections,
+and enable its link in the nav of every page. Measured cells that have no bench
+reading yet stay marked `todo` — never fill them from a hand estimate.
 
 ---
 
