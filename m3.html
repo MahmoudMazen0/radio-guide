@@ -42,10 +42,9 @@
     <span class="badge badge--done">Milestone 3 · Speaker &amp; soldering</span>
     <h1>The radio speaks</h1>
     <p class="lead">
-      M2’s <b>OUT</b> carries the station’s sound at a few hundred millivolts from a source of kilohms —
-      far too feeble, and far too high a resistance, to drive an 8 Ω speaker. M3 solders board 1′,
-      unchanged, onto a dot board with the radio’s five-pin header, and joins it with two jumper wires
-      to a new audio board built round an LM386 at a gain of 200. Each board runs on its own cells.
+      M2’s <b>OUT</b> carries the station’s sound at a few hundred millivolts from kilohms — too weak,
+      and far too high a resistance, for an 8 Ω speaker. M3 solders board 1′ onto a dot board and adds an
+      LM386 audio board at a gain of 200. Each board keeps its own cells.
     </p>
     <div class="meta-row">
       <span><b>Lab</b> LAB4 · Part B</span>
@@ -73,7 +72,6 @@
       <text x="94" y="152" text-anchor="middle" fill="#5b6675" font-size="13">mV, kΩ source</text>
       <text x="94" y="172" text-anchor="middle" fill="#5b6675" font-size="12">detector output</text>
       <!-- jumpers OUT+GND -->
-      <text x="214" y="88" text-anchor="middle" fill="#5b6675" font-size="12">jumpers</text>
       <text x="214" y="103" text-anchor="middle" fill="#1a2029" font-size="12" font-weight="700">OUT+GND</text>
       <path class="flowdash" d="M172,118 H258"/>
       <path d="M172,158 H258" fill="none" stroke="#1a2029" stroke-width="2.5"/>
@@ -106,9 +104,8 @@
       <path d="M808,122 a24,24 0 0 1 0,36 M820,112 a38,38 0 0 1 0,56" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
       <text x="798" y="200" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">8 Ω speaker</text>
       <text x="440" y="232" text-anchor="middle" fill="#5b6675" font-size="13">two jumpers only — each board keeps its own cells</text>
-      <text x="440" y="254" text-anchor="middle" fill="#5b6675" font-size="12">IN, LEVEL and V+ on the audio header stay unconnected in M3</text>
     </svg>
-    <figcaption>Visual — Board 1′ OUT (mV, kΩ source) through jumpers, the LM386 ×200, its 10 µF caps and RF choke filter, to the 8 Ω speaker.</figcaption>
+    <figcaption>Signal path — board 1′ OUT (mV, kΩ source) through jumpers, the LM386 ×200, its 10 µF caps and RF choke filter, to the 8 Ω speaker.</figcaption>
   </figure>
 
   <!-- ================= TOC ================= -->
@@ -128,57 +125,36 @@
   <!-- ================= 1. OVERVIEW ================= -->
   <h2 id="overview">1 · What M3 does</h2>
   <p>
-    M2 left board 1′ on a breadboard: RF gain, then a detector whose <b>OUT</b> carries the sound at a few
-    hundred millivolts from kilohms. A speaker needs <i>current</i> — hundreds of milliamperes through its
-    8 Ω coil — which such a source cannot give before collapsing.
+    M2 left board 1′ on a breadboard: RF gain, then a detector whose <b>OUT</b> is a few hundred
+    millivolts from kilohms. A speaker needs <i>current</i> — hundreds of milliamperes through its 8 Ω coil.
   </p>
   <p>
-    M3 adds the last stage: an LM386 audio power amplifier on its own board, gain <b>200</b> from a 10 µF
-    capacitor across pins 1–8. A 10 kΩ resistor and 2.2 nF capacitor guard its input; an RF choke, 47 Ω and
-    47 nF guard its output. With M2’s detector, the receiver is now complete.
+    M3 adds the last stage: an LM386 audio power amp on its own board, gain <b>200</b> from a 10 µF
+    capacitor across pins 1–8. A 10 kΩ + 2.2 nF input guard and a 100 µH choke + 47 Ω + 47 nF output guard
+    keep RF out. With M2’s detector, the receiver is complete.
   </p>
-
-  <div class="pipeline">
-    <div class="pipeline__item">Waves<br>from the air</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Tuned circuit</strong>M1</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>RF gain</strong>M2</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Detector</strong>M2</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Audio amp</strong>M3</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Speaker</strong>M3 · 8 Ω</div>
-  </div>
-
   <p>
-    Two jumpers join the boards — <b>OUT–OUT</b>, <b>GND–GND</b> — leaving the audio board’s <b>IN</b>,
-    <b>LEVEL</b> and <b>V+</b> unconnected. Each board keeps its own cells: 3 AA (4.5 V) for board 1′,
-    4 AA (6 V at pin 6) for the audio board.
+    Two jumpers join the boards — <b>OUT–OUT</b>, <b>GND–GND</b> — leaving <b>IN</b>, <b>LEVEL</b> and
+    <b>V+</b> on the audio header unconnected. Each board keeps its own cells: 3 AA for board 1′, 4 AA
+    (6 V at pin 6) for the audio board.
   </p>
 
   <div class="grid grid--2">
     <div class="card">
       <h3>Soldering is part of the milestone</h3>
       <p>
-        Board 1′ moves to a dot board, one part at a time at M2 values, ending in the same five-pin header.
-        Plan it on paper (Figure 2, §4): header at one edge, then RF gain, Q1, Q2, detector in a line,
-        <b>at least ten holes</b> between Q1’s base and Q2’s collector.
+        Board 1′ moves to a dot board at M2 values, ending in the same five-pin header. Plan it on paper
+        (Figure 3): header at one edge, then RF gain, Q1, Q2, detector in a line, <b>at least ten holes</b>
+        between Q1’s base and Q2’s collector.
       </p>
     </div>
     <div class="card">
       <h3>Why two supplies in M3?</h3>
       <p>
-        Board 1′’s 4.5 V rail feeds noise-sensitive RF bias; the LM386 takes 6 V and far more current.
-        Separate supplies keep its surges off the RF rail. Joining V+ is M4’s hazard, not M3’s.
+        Board 1′’s 4.5 V rail feeds noise-sensitive RF bias; the LM386 takes 6 V and more current.
+        Separate supplies keep surges off the RF rail — joining V+ is M4’s hazard.
       </p>
     </div>
-  </div>
-
-  <div class="callout">
-    <div class="callout__title">In one sentence</div>
-    <p>M3 solders the radio that already worked on a breadboard and gives its sound an amplifier and a speaker to drive.</p>
   </div>
 
   <!-- ================= 2. PARTS ================= -->
@@ -224,11 +200,9 @@
   <div class="callout callout--predict">
     <div class="callout__title">Before we touch anything</div>
     <p>
-      The LM386’s gain is set to <b>200</b> by the 10 µF capacitor across pins 1 and 8. Its input resistance,
-      pin 2 to pin 3, is <b>50 kΩ</b>, with pin 3 held at AC ground through its 0.1 µF capacitor.
-      On the bench we cannot simply feed the board 1 V: we drive its OUT pin through the test divider —
-      10 kΩ from the generator, 10 Ω from the header node to GND — so about a millivolt reaches the board
-      for each volt the generator makes.
+      The LM386’s gain is <b>200</b> from the 10 µF across pins 1 and 8; its input is <b>50 kΩ</b> (pin 2
+      to pin 3, pin 3 at AC ground through 0.1 µF). On the bench we drive OUT through the test divider —
+      10 kΩ from the generator, 10 Ω to GND — so about a millivolt reaches the board per generator volt.
     </p>
   </div>
 
@@ -248,12 +222,10 @@
   </div>
 
   <p>
-    Three gains describe the same measurement, and they must not be confused. From the header node to the
-    speaker the gain is <b>167</b> — that is <b>44.4 dB</b>. The chip alone, pin 2 to speaker, gives
-    <b>200</b> (<b>46.0 dB</b>); what is lost between the node and pin 2 is the 10 kΩ input resistor sharing
-    the signal with the chip’s 50 kΩ input. Generator to speaker is only <b>0.167 (−15.6 dB)</b>, simply
-    because the test divider on purpose attenuates by a factor of a thousand. The power in the speaker at
-    this test level is <i>V</i>²/(2 × 8 Ω) = 0.167²/16 ≈ <b>1.7 mW</b> — a quiet, safe bench tone.
+    Three gains describe one measurement. Header node to speaker is <b>167</b> (<b>44.4 dB</b>); the chip
+    alone, pin 2 to speaker, is <b>200</b> (<b>46.0 dB</b>), losing 10 kΩ against its 50 kΩ input; generator
+    to speaker is only <b>0.167 (−15.6 dB)</b>, because the test divider attenuates by 1000 on purpose.
+    Speaker power at this tone is <i>V</i>²/(16 Ω) ≈ <b>1.7 mW</b> — quiet and safe.
   </p>
 
   <figure class="reveal">
@@ -286,12 +258,12 @@
       <text x="614" y="76" text-anchor="middle" fill="#b45309" font-size="17" font-weight="700">0.167 V speaker</text>
       <text x="380" y="298" text-anchor="middle" fill="#5b6675" font-size="13">header → speaker: 167× (44.4 dB) · chip alone: 200× (46.0 dB)</text>
     </svg>
-    <figcaption>Visual — where the 167× comes from (and why generator→speaker is only 0.167)</figcaption>
+    <figcaption>Figure 1 — where 167× comes from: 1 V → ÷1000 divider → 1.00 mV at the header → 10k/50k share → 0.83 mV at pin 2 → ×200 → 0.167 V at the speaker.</figcaption>
   </figure>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — the audio board’s gain at 1 kHz, through the test divider, volume fully up. “At the board” is the voltage at the header’s OUT node; “Speaker” is the amplitude read on the scope; the gain is speaker divided by “at the board”. From pin 2 the chip’s own gain is 200 (46.0 dB).</caption>
+      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up. “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
       <thead>
         <tr>
           <th scope="col"></th>
@@ -363,18 +335,17 @@
 
   <p>
     <small>
-      Board 1′’s prediction does not change in M3: it is the same circuit with the M2 hand values —
-      supply current 2.14 mA, rail 3.9 V, V<sub>C1</sub> and V<sub>C2</sub> both 1.77 V at β = 100,
-      and LEVEL at rest about 0.7 V. Soldering the same circuit should not move its operating point,
-      except that shorter leads carry less stray capacitance.
+      Board 1′’s prediction is unchanged: the M2 hand values — supply current 2.14 mA, rail 3.9 V,
+      V<sub>C1</sub> = V<sub>C2</sub> = 1.77 V at β = 100, LEVEL at rest ≈ 0.7 V. Soldering should not move
+      the operating point; shorter leads only cut stray capacitance.
     </small>
   </p>
 
   <!-- ================= 4. BOARDS DRAWN ================= -->
   <h2 id="board">4 · The boards, drawn</h2>
   <p>
-    Figure 1 is the audio board simplified from LAB4’s Figure 3. Figure 2 is the soldered board 1′
-    planned as LAB4’s Figure 4 suggests. The photographs that follow are the boards as built.
+    Figure 2 is the audio board simplified from LAB4’s Figure 3; Figure 3 is board 1′ planned for the dot
+    board. The photographs that follow are the boards as built.
   </p>
 
   <figure class="reveal">
@@ -454,12 +425,13 @@
       <text x="640" y="142" text-anchor="middle" fill="#1a2029" font-size="13">220 µF +</text>
       <path d="M688,190 l-9,10 18,14 -18,14 18,14 -18,14 18,14 -9,10" fill="none" stroke="#1a2029" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M688,270 V318" stroke="#1a2029" stroke-width="2.5"/>
-      <text x="700" y="240" fill="#1a2029" font-size="13">speaker 8 Ω</text>
+      <text x="712" y="234" fill="#1a2029" font-size="12">speaker</text>
+      <text x="712" y="250" fill="#1a2029" font-size="12">8 Ω</text>
       <!-- annotations -->
       <text x="368" y="352" text-anchor="middle" fill="#0b6e6e" font-size="13" font-weight="700">10 µF pins 1–8 ⇒ gain 200 · 10 µF pin 7 → GND</text>
       <text x="368" y="372" text-anchor="middle" fill="#5b6675" font-size="12">input resistance 50 kΩ (pin 2 → pin 3, AC ground)</text>
     </svg>
-    <figcaption>Figure 1 — M3’s audio board, simplified from LAB4 Figure 3: the LM386 at a gain of 200 on four AA cells (6 V at pin 6). The header takes the sound from board 1′’s OUT; the 0.1 µF on pin 3 is on the data sheet’s advice.</figcaption>
+    <figcaption>Figure 2 — M3’s audio board (after LAB4 Figure 3): LM386 at gain 200 on four AA cells (6 V at pin 6), 0.1 µF on pin 3 per the data sheet; header OUT carries the sound from board 1′.</figcaption>
   </figure>
 
   <figure class="reveal">
@@ -513,31 +485,32 @@
       <!-- OUT / LEVEL return along bottom edge -->
       <path d="M618,206 V298 H152 V166" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-dasharray="8 6"/>
       <path d="M640,206 V314 H152 V200" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-dasharray="8 6"/>
-      <text x="400" y="316" text-anchor="middle" fill="#0b6e6e" font-size="13">OUT and LEVEL back to the header, along the edge</text>
+      <text x="420" y="386" text-anchor="middle" fill="#0b6e6e" font-size="13">OUT and LEVEL back to the header, along the edge</text>
     </svg>
-    <figcaption>Figure 2 — Board 1′ soldered on a dot board, planned as LAB4 Figure 4 suggests (seen from the parts’ side): header at one short edge, RF gain control, Q1, Q2 and detector in a line with at least ten holes between Q1’s base and Q2’s collector, V+ along one long edge and GND along the other, and OUT/LEVEL returned along the edge away from Q2’s collector. A suggested plan, not a drawing to copy hole for hole.</figcaption>
+    <figcaption>Figure 3 — board 1′ planned for the dot board (parts’ side, after LAB4 Figure 4): header at one short edge, RF gain control, Q1, Q2 and detector in a line, ≥10 holes between Q1’s base and Q2’s collector; V+ and GND along opposite edges, OUT/LEVEL returned along the edge. A suggested plan.</figcaption>
   </figure>
 
   <div class="grid grid--2">
     <figure class="fig--narrow gallery reveal">
       <img src="images/m3-board1.jpg" alt="Soldered board 1 prime on a PCB with labelled test points TP1 TP2 TP3, transistors Q1 Q2, capacitors, resistors, a header and coloured wires" width="787" height="1400" loading="lazy">
-      <figcaption>Figure 3a — Board 1′ on its custom PCB (the final-box remake, see Finale): labelled test points TP1–TP3, transistors Q1 and Q2, capacitors, resistors and the five-pin header. The M3 soldered build itself was on dot board — same circuit and values throughout.</figcaption>
+      <figcaption>Figure 4 — board 1′ on its custom PCB (the Finale remake): test points TP1–TP3, Q1, Q2 and the five-pin header. The M3 build itself was on dot board — same circuit and values.</figcaption>
     </figure>
     <figure class="fig--narrow gallery reveal">
       <img src="images/m3-audio.jpg" alt="Green dot board with a volume potentiometer at the top, an eight-pin socket in the centre, electrolytic capacitors and coloured wires" width="787" height="1400" loading="lazy">
-      <figcaption>Figure 3b — The audio board on its smaller green dot board: volume potentiometer at the top, the eight-pin socket in the centre, electrolytic capacitors and hook-up wires.</figcaption>
+      <figcaption>Figure 5 — the audio board on its green dot board: volume pot at the top, 8-pin socket in the centre, electrolytic capacitors and hook-up wires.</figcaption>
     </figure>
   </div>
 
-  <figure class="fig--narrow gallery reveal">
-    <img src="images/m3-speaker.jpg" alt="Back of a round speaker whose label reads 8 ohms, 3 watts" width="787" height="1400" loading="lazy">
-    <figcaption>Figure 4 — The speaker from behind. Its label reads 8 Ω and 3 W (YD66-2) — comfortably above the laboratory’s 0.5 W minimum.</figcaption>
-  </figure>
-
-  <figure class="fig--narrow gallery reveal">
-    <img src="images/radio-inside.jpg" width="540" height="960" alt="Inside the finished radio box: the green soldered audio board in the centre wired to board 1 prime at the left, the orange meter board and a battery pack below" loading="lazy">
-    <figcaption>Inside the finished box (a frame from the <a href="m4.html">M4 video</a>): our green audio board wired in the centre, board 1′ at the left — and, below, M4’s orange meter board.</figcaption>
-  </figure>
+  <div class="grid grid--2">
+    <figure class="fig--narrow gallery reveal">
+      <img src="images/m3-speaker.jpg" alt="Back of a round speaker whose label reads 8 ohms, 3 watts" width="787" height="1400" loading="lazy">
+      <figcaption>Figure 6 — the speaker from behind: labelled 8 Ω, 3 W (YD66-2), above the lab’s 0.5 W minimum.</figcaption>
+    </figure>
+    <figure class="fig--narrow gallery reveal">
+      <img src="images/radio-inside.jpg" width="540" height="960" alt="Inside the finished radio box: the green soldered audio board in the centre wired to board 1 prime at the left, the orange meter board and a battery pack below" loading="lazy">
+      <figcaption>Figure 7 — inside the finished box (from the <a href="m4.html">M4 video</a>): the audio board centre, board 1′ left, M4’s orange meter board below.</figcaption>
+    </figure>
+  </div>
 
   <!-- ================= 5. BUILD ================= -->
   <h2 id="build">5 · Build</h2>
@@ -545,37 +518,30 @@
   <div class="callout callout--predict">
     <div class="callout__title">Soldering safely, and well</div>
     <p>
-      Solder by an open window, since flux smoke irritates the lungs. Keep the iron in its stand whenever it
-      leaves your hand, hold the work with pliers or tape rather than fingers, clip leads pointing down at
-      the bench, and wash your hands afterwards. A good joint is a smooth, shiny cone that wets both the pad
-      and the lead; a dull ball sitting on the pad is a <b>cold joint</b>, and a blob joining two pads is a
-      <b>bridge</b>.
+      Solder by an open window — flux smoke irritates the lungs. Keep the iron in its stand, hold the work
+      with pliers or tape, clip leads pointing down, and wash your hands. A good joint is a smooth, shiny
+      cone wetting pad and lead; a dull ball is a <b>cold joint</b>, a blob between pads a <b>bridge</b>.
     </p>
   </div>
 
   <ol class="steps">
-    <li><b>Plan board 1′ on paper first.</b> Header at one short edge, then the RF gain control, Q1, Q2 and the
-      detector in a line along the board, with at least ten holes between Q1’s base and Q2’s collector, as on
-      the breadboard. The supply runs along one long edge and GND along the other. OUT and LEVEL, which carry
-      only sound and DC once the detector has done its work, run back to the header along an edge, away from
-      Q2’s collector. This is the plan drawn in Figure 2.</li>
-    <li><b>Solder board 1′</b> by moving its parts from the breadboard one at a time, with the values your team
-      used in M2. Then solder the header, the cell holder’s leads to V+ and GND, and M1’s link, its twisted ends
-      to IN and GND beside the header. After each few joints, look at them against the light: shiny cones, no
-      bridges.</li>
-    <li><b>Solder the audio board</b> on the smaller dot board: the 8-pin socket first — <b>not the chip</b> —
-      then the parts of Figure 1, the header, and the four-cell holder’s leads, red to pin 6 and black to GND.
-      Each electrolytic’s stripe goes to its negative lead: the 10 µF across pins 1 and 8 with its stripe on
-      pin 8, pin 7’s 10 µF with its stripe on GND, and the 220 µF with its stripe towards the speaker.
-      Then press the LM386 into its socket, its notch and dot at the socket’s pin 1.</li>
-    <li><b>Before any power</b>, check both boards with the multimeter’s continuity test: V+ must not reach GND
-      on board 1′, nor pin 6 reach pin 4 on the audio board. Check each cell holder’s polarity before the
-      cells go in.</li>
+    <li><b>Plan board 1′ on paper first.</b> Header at one short edge, then RF gain, Q1, Q2 and detector in
+      a line, ≥10 holes between Q1’s base and Q2’s collector. V+ runs along one long edge, GND along the
+      other; OUT and LEVEL run back along an edge, away from Q2’s collector (Figure 3).</li>
+    <li><b>Solder board 1′.</b> Move its parts from the breadboard one at a time at the M2 values, then the
+      header, the cell holder’s leads to V+/GND, and M1’s link (twisted ends to IN and GND beside the
+      header). Check joints against the light after every few: shiny cones, no bridges.</li>
+    <li><b>Solder the audio board</b> on the smaller dot board: fit the 8-pin socket first — <b>not the
+      chip</b> — then Figure 2’s parts, the header, and the four-cell holder (red to pin 6, black to GND).
+      Electrolytic stripes go negative: 10 µF across pins 1–8 stripe on pin 8, pin 7’s 10 µF on GND,
+      220 µF towards the speaker. Press the LM386 in last, notch and dot at pin 1.</li>
+    <li><b>Before any power</b>, check both boards with continuity: V+ must not reach GND on board 1′,
+      nor pin 6 reach pin 4 on the audio board. Check each cell holder’s polarity before cells go in.</li>
   </ol>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 240" role="img" aria-label="Soldering sequence in five numbered steps: 1 Plan on paper, 2 Socket first chip last, 3 Shiny cone no bridges, 4 Continuity test V plus must not reach ground, 5 Cells in power on.">
-      <rect x="6" y="6" width="748" height="228" fill="#fbfcfd" stroke="#dde3ea"/>
+    <svg viewBox="0 0 760 172" role="img" aria-label="Soldering sequence in five numbered steps: 1 Plan on paper, 2 Socket first chip last, 3 Shiny cone no bridges, 4 Continuity test V plus must not reach ground, 5 Cells in power on.">
+      <rect x="6" y="6" width="748" height="160" fill="#fbfcfd" stroke="#dde3ea"/>
       <path class="flowdash" d="M80,72 H680"/>
       <circle cx="80" cy="72" r="28" fill="#0b6e6e" stroke="#0b6e6e" stroke-width="2.5"/>
       <circle cx="224" cy="72" r="28" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
@@ -594,13 +560,11 @@
       <text x="368" y="128" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">Shiny cone,</text>
       <text x="368" y="148" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">no bridges</text>
       <text x="512" y="128" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">Continuity</text>
-      <text x="512" y="148" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">&lt; V+↛GND</text>
+      <text x="512" y="148" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">V+ ↛ GND</text>
       <text x="656" y="128" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">Cells in,</text>
       <text x="656" y="148" text-anchor="middle" fill="#1a2029" font-size="14" font-weight="700">power on</text>
-      <text x="380" y="196" text-anchor="middle" fill="#5b6675" font-size="13">check polarity before the cells go in</text>
-      <text x="380" y="216" text-anchor="middle" fill="#5b6675" font-size="12">socket soldered before the chip is pressed in</text>
     </svg>
-    <figcaption>Visual — the build order that prevents the classic faults</figcaption>
+    <figcaption>Figure 8 — the build order that prevents the classic faults.</figcaption>
   </figure>
 
   <!-- ================= 6. MEASURE ================= -->
@@ -612,13 +576,13 @@
 
   <h3>Board 1′, soldered</h3>
   <p>
-    Generator off: measure supply current, the rail after the 220 Ω, V<sub>C1</sub>, V<sub>C2</sub> (= DC at
-    TP2) and LEVEL at rest — as LAB3 asked in M2.
+    Generator off: supply current, the rail after the 220 Ω, V<sub>C1</sub>, V<sub>C2</sub> (= DC at
+    TP2) and LEVEL at rest — as in M2.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 4 — Board 1′ soldered, beside M2 on the breadboard. The M3 row is the bench row to fill; the soldered board should come out close to the M2 breadboard row, since it is the same circuit with the same parts. Do not copy the M2 numbers into it.</caption>
+      <caption>Table 4 — board 1′ soldered beside M2 on the breadboard. Same circuit, same parts: the soldered row should come out close to M2’s — do not copy it.</caption>
       <thead>
         <tr>
           <th scope="col"></th>
@@ -661,12 +625,12 @@
   <h3>The audio board’s gain, on its own</h3>
   <p>
     Drive header OUT through the test divider (10 kΩ generator→OUT, 10 Ω OUT→GND), volume fully up:
-    ~1 mV reaches the board per generator volt. Set 1 kHz, 1 V sine; read the speaker amplitude on the scope.
+    ~1 mV per generator volt. At 1 kHz, 1 V sine, read the speaker on the scope.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — The audio board’s gain at 1 kHz, through the test divider, volume fully up (the hand row is the prediction of §3). “At the board” is the header OUT node; the hand gain of 167 is at the board, while the chip’s own gain from pin 2 is 200 (46.0 dB).</caption>
+      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up (hand row = §3 prediction). “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
       <thead>
         <tr>
           <th scope="col"></th>
@@ -701,23 +665,23 @@
   <h3>No oscillation, then the radio on the bench</h3>
   <p>
     <b>No oscillation.</b> As in M2: board 1′ ≥15 cm from the tank, TP2/detector end farthest, generator off.
-    Sweep RF gain slowly — TP2 should show only noise at every setting. A ~1 V sine moved by tuning means
-    oscillation: move the board away or turn the control down.
+    Sweep RF gain slowly — TP2 should show only noise. A ~1 V sine moved by tuning means oscillation: move
+    the board away or turn the control down.
   </p>
   <p>
-    <b>On the bench.</b> Join OUT–OUT and GND–GND jumpers, board 1′ still ≥15 cm from the tank. Drive LAB2’s
-    test loop at 0.1 V; tune for LEVEL’s largest rise. A bare carrier carries no programme — expect only a
-    faint hiss. A tuning whistle means oscillation: move speaker and leads away, or reduce RF gain.
+    <b>On the bench.</b> Join OUT–OUT and GND–GND; board 1′ still ≥15 cm from the tank. Drive LAB2’s loop
+    at 0.1 V and tune for LEVEL’s largest rise. A bare carrier has no programme — expect a faint hiss. A
+    tuning whistle means oscillation: move speaker and leads away, or reduce RF gain.
   </p>
 
   <h3>The radio, by a window</h3>
   <p>
-    Coil upright, volume and RF gain up: tune slowly and log what you hear in Table 6 (LAB4 step 5).
+    Coil upright, volume and RF gain up: tune slowly and log what you hear in Table 6.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — Stations heard by a window: fill it at the window, tuning slowly with the coil upright and the volume and RF gain controls up. No stations are entered here in advance.</caption>
+      <caption>Table 6 — stations heard by a window, coil upright, volume and RF gain up. Fill at the window; no stations are entered in advance.</caption>
       <thead>
         <tr>
           <th scope="col">Tuning capacitor setting</th>
@@ -748,14 +712,13 @@
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">7 · Results &amp; error</h2>
   <p>
-    Every approximation error is reported as
-    <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (prediction − measured) / measured</span>,
-    the convention used on the earlier milestones.
+    Error convention, as on earlier milestones:
+    <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (prediction − measured) / measured</span>
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table R — prediction versus measurement for M3. M3’s measured cells are left blank to fill at the bench; the M2 breadboard figures quoted are from M2 (§4 of the M2 report), included so the soldered row can be judged against them.</caption>
+      <caption>Table R — prediction vs measurement for M3. M3 measured cells are to fill at the bench; M2 breadboard figures are quoted so the soldered row can be judged.</caption>
       <thead>
         <tr>
           <th scope="col">Quantity</th>
@@ -794,47 +757,31 @@
   </div>
 
   <p>
-    Soldering changes parasitics, not the design equations: shorter leads cut stray capacitance from Q2’s
-    collector towards Q1’s base (more margin against oscillation), while the DC point should stay near M2’s,
-    within transistor spread. A Table 4 row far from M2’s points to a soldering fault — cold joint, bridge,
-    wrong value — not the hand calculation.
+    Soldering changes parasitics, not the equations: shorter leads cut stray capacitance from Q2’s
+    collector to Q1’s base, while the DC point should stay near M2’s within transistor spread. A Table 4 row
+    far from M2’s points to a soldering fault — cold joint, bridge, wrong value.
   </p>
   <p>
-    If audio gain is not 167, hunt in order: volume not fully up (§3 assumes it); gain-cap stripe on the
-    wrong pin (stripe on pin 8, + on pin 1 — without it gain falls to 20); only then divider loading.
+    If audio gain is not 167, check in order: volume fully up (§3 assumes it), then the gain-cap stripe
+    (stripe on pin 8, + on pin 1 — without it gain drops to 20), then divider loading.
   </p>
 
   <div class="callout callout--muted">
     <div class="callout__title">An honest blank</div>
     <p>
-      No M3 measured numbers were in the team’s files. The <i>to fill</i> rows in Tables 4, 5 and 6 are
-      deliberately blank — not copied from M2 or invented — to be read off the soldered boards.
+      No M3 measured numbers were in the team’s files. The <i>to fill</i> rows in Tables 4–6 are
+      deliberately blank — not copied from M2 or invented.
     </p>
   </div>
 
   <!-- ================= 8. CHALLENGES ================= -->
   <h2 id="challenges">8 · Challenges</h2>
-  <p>
-    <b>Bridges and cold joints.</b> Pads sit a millimetre apart; a bridge — or a dull cold joint that only
-    looks connected — silences a board. Follow §5: check against the light after each few joints for shiny
-    cones wetting pad and lead, no blob joining two pads.
-  </p>
-  <p>
-    <b>Stripes, socket, notch.</b> Each electrolytic’s stripe marks its negative lead: 10 µF across pins 1–8,
-    stripe on pin 8; pin 7’s 10 µF, stripe on GND; 220 µF, stripe towards the speaker. Solder the socket
-    <b>before</b> the chip nears the iron; press the LM386 in last, notch and dot at pin 1 — a row out or
-    reversed, it will not merely fail to play.
-  </p>
-  <p>
-    <b>Oscillation via speaker leads.</b> Board 1′ stays ≥15 cm from the tank, detector end farthest — but
-    speaker leads trailing near the coil feed amplified sound back at RF, heard as a tuning whistle. Move
-    speaker and leads away, or reduce RF gain (§6).
-  </p>
-  <p>
-    <b>Shared-supply temptation.</b> Keep separate cells in M3 (3 AA; 4 AA at pin 6) and audio-header V+
-    unconnected; joining V+ is M4’s hazard and here would short two live supplies. In the Table 5 test keep
-    volume <b>fully up</b>, or the pot loads the header node and measured gain falls.
-  </p>
+
+  <div class="grid grid--3 reveal">
+    <div class="rule"><b>Bridges and cold joints</b><span class="rule__txt">Pads sit a millimetre apart: a bridge or a dull cold joint silences a board. Check against the light for shiny cones, no blobs.</span></div>
+    <div class="rule"><b>Stripes, socket, notch</b><span class="rule__txt">Electrolytic stripes are negative: 10 µF pins 1–8 stripe on pin 8, pin 7’s 10 µF on GND, 220 µF to the speaker. Socket before chip; LM386 last, notch and dot at pin 1.</span></div>
+    <div class="rule"><b>Leads and supplies</b><span class="rule__txt">Speaker leads near the coil feed sound back at RF — move them away or cut RF gain. Keep separate cells; joining V+ is M4’s job.</span></div>
+  </div>
 
   <div class="table-wrap">
     <table>
@@ -870,8 +817,8 @@
   <div class="callout callout--muted">
     <div class="callout__title">What we would do differently</div>
     <p>
-      Photograph each board’s underside and note volume/RF-gain pot positions beside Tables 4–6 readings, so
-      a later reader can separate the operating point from a pot simply turned down.
+      Photograph each board’s underside and note pot positions beside Tables 4–6, so a later reader can tell
+      the operating point from a pot turned down.
     </p>
   </div>
 
@@ -879,48 +826,51 @@
   <h2 id="checkpoint">9 · Checkpoint 2 — the sign-off</h2>
   <div class="callout callout--good">
     <div class="callout__title">What the grader wants to see</div>
-    <p>By the start of LAB5 on <b>Wednesday 2 December</b> at the latest, show Dr. Asem Alaa:</p>
+    <p>By the start of LAB5 on <b>Wednesday 2 December</b>, show Dr. Asem Alaa:</p>
     <ol class="steps">
       <li>the <b>two soldered boards</b> and their headers — board 1′ and the audio board;</li>
       <li>the <b>clean TP2</b> of the no-oscillation step, with only noise at every RF gain setting;</li>
       <li><b>Tables 4 to 6</b> filled in — board 1′ soldered beside M2, the audio gain, and the window log;</li>
       <li>the <b>radio playing a station through its speaker</b>.</li>
     </ol>
-    <p>We keep both boards: the next milestones build on them.</p>
+    <p>We keep both boards for the next milestones.</p>
   </div>
 
   <div class="callout callout--muted">
     <div class="callout__title">Not this milestone</div>
     <p>
-      LAB4 Part A’s class A IRFZ44N stage is a separate checkpoint, signed off in the LAB4 session itself.
-      M3 reuses Part A’s parts — its 10 kΩ volume pot, its 220 µF capacitor and its speaker — but the
-      checkpoint below is Checkpoint 2 of Part B, the radio’s.
+      LAB4 Part A’s class A IRFZ44N stage is a separate LAB4 checkpoint. M3 reuses Part A’s volume pot
+      (10 kΩ), 220 µF and speaker, but this is Checkpoint 2 of Part B — the radio’s.
     </p>
   </div>
 
   <!-- ================= 10. READING ================= -->
   <h2 id="reading">10 · M3 in context</h2>
   <p>
-    M3 completes the tuned-RF receiver: tuned circuit (M1), RF gain and detector (M2), audio amp and speaker
-    (M3) — millivolts from kilohms at the detector, volts into 8 Ω. Every radio since the 1920s ends this way:
-    a detector gives at most a few hundred millivolts from kilohms; a speaker needs current through a few ohms.
+    M3 completes the tuned-RF receiver — tuned circuit (M1), RF gain and detector (M2), audio amp and speaker
+    (M3): millivolts from kilohms at the detector, volts into 8 Ω. Every radio since the 1920s ends this way.
   </p>
   <p>
-    <b>Moving air.</b> The voice coil sits in a permanent magnet’s gap, glued to the cone. Current I across
-    field B is pushed with F = B·I·ℓ (ℓ = wire length in the gap); coil and cone move as current alternates,
-    pushing air. Spider and surround centre the coil and pull it back.
+    <b>Moving air.</b> The voice coil sits in a magnet’s gap, glued to the cone. Current I across field B
+    feels F = B·I·ℓ; alternating current moves coil and cone, pushing air. Spider and surround recentre it.
   </p>
   <p>
-    <b>Who made it.</b> Oliver Lodge built an experimental moving-coil loudspeaker in <b>1898</b>. In 1915 in
-    Napa, California, Peter L. Jensen and Edwin Pridham made the first practical coil-and-horn speaker,
-    founding Magnavox in 1917. In 1925 Chester W. Rice and Edward W. Kellogg (General Electric) described the
-    hornless cone radiating into the room — nearly every speaker since, ours included, is theirs.
+    <b>Who made it.</b> Oliver Lodge built an experimental moving-coil speaker in <b>1898</b>; Jensen and
+    Pridham made the first practical coil-and-horn speaker in 1915 and founded Magnavox in 1917. In 1925
+    Rice and Kellogg (GE) described the hornless cone — nearly every speaker since, ours included.
   </p>
+  <div class="chips">
+    <span class="badge badge--soon">1898 · Lodge moving-coil</span>
+    <span class="badge badge--soon">1915 · Jensen &amp; Pridham horn</span>
+    <span class="badge badge--soon">1917 · Magnavox</span>
+    <span class="badge badge--soon">1925 · Rice–Kellogg cone</span>
+    <span class="badge badge--soon">1952 · Sonotone 1010</span>
+  </div>
   <p>
     On <b>29 December 1952</b> the Sonotone 1010 hearing aid went on sale — the first public product with a
-    transistor (beside two miniature tubes). No heated filament meant far longer battery life.
+    transistor (beside two miniature tubes), and far longer battery life without a heated filament.
   </p>
-  <p><b>Beyond radio.</b> Wherever a device must speak to a person, an audio amplifier plus speaker does it:</p>
+  <p><b>Beyond radio</b>, wherever a device must speak to a person:</p>
   <ul class="plain">
     <li><b>Hearing aids:</b> microphone, amplifier and ear-canal receiver; today class D, days on one cell.</li>
     <li><b>Patient-monitor alarms:</b> IEC 60601-1-8 gives three priorities, each a distinct pulse rhythm
