@@ -950,6 +950,9 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
 
 [data-theme="dark"] .wrap svg [fill="#fbfcfd"] { fill: #1f2935; }
 [data-theme="dark"] .wrap svg [fill="#eef1f5"] { fill: #26313e; }
+/* long-form #ffffff only: panel/box rects in article SVGs. Short-form #fff (chip
+   numerals, hollow markers) is deliberately left white — see note above. */
+[data-theme="dark"] .wrap svg [fill="#ffffff"] { fill: #232f3e; }
 [data-theme="dark"] .wrap svg [stroke="#dde3ea"] { stroke: #2a3644; }
 [data-theme="dark"] .wrap svg [stroke="#eef1f5"] { stroke: #26313e; }
 [data-theme="dark"] .wrap svg [stroke="#cbd5e1"] { stroke: #3a4756; }
