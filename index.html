@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
 <title>Our Medium-Wave Radio — a DIY guide · ELEG103</title>
-<meta name="description" content="A do-it-yourself guide to building a medium-wave AM radio, one milestone at a time. ELEG103 Analog and Digital Electronics, Fall 2026, Cairo University.">
+<meta name="description" content="Our medium-wave AM radio in five pages: tuner, RF amplifier, speaker, signal meter — and the finished boxed set, filmed working. ELEG103, Fall 2026, Cairo University.">
 <meta property="og:title" content="Our Medium-Wave Radio — a DIY guide · ELEG103">
-<meta property="og:description" content="A 75-turn coil, a tuning capacitor and a 1N60P detector — predictions, build steps, measurements and challenges.">
+<meta property="og:description" content="Tuner → RF gain → detector → audio → boxed radio: predictions, measurements and challenges, with the finished set on video.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/">
 <link rel="stylesheet" href="css/style.css">
@@ -43,126 +43,73 @@
     <h1>Building a medium-wave radio, one milestone at a time</h1>
     <p>
       What we did, how we predicted it, what we measured, and where we stumbled —
-      one page per milestone, from tuner to signal meter.
+      one page per milestone, from tuner to the boxed radio.
     </p>
     <div class="hero__meta">
       <span class="chip">Team of three</span>
-      <span class="chip">75-turn coil · 20–280 pF</span>
       <span class="chip">531 kHz – 1.6 MHz measured</span>
-      <span class="chip">M1 · Tuner → M4 · Meter</span>
-      <span class="chip">Lecturer: Dr. Asem Alaa</span>
+      <a class="chip" href="finale.html#overview">▶ Watch it work — 10 s video</a>
     </div>
   </header>
 
-  <figure class="hero-visual reveal">
+    <figure class="hero-visual reveal">
     <svg viewBox="0 0 880 300" role="img" aria-label="The whole radio as a signal chain: waves from the air feed the tuned circuit (M1), then RF gain (M2), the detector (M2), audio gain (M3) and the speaker. A branch from the detector's LEVEL output feeds the signal meter (M4) with its four LEDs." style="width:100%;height:auto;display:block">
-      <rect x="0" y="0" width="880" height="300" fill="#fbfcfd"/>
-      <!-- waves in -->
-      <path d="M28,84 q10,-14 20,0 q10,14 20,0" fill="none" stroke="#0b6e6e" stroke-width="3" stroke-linecap="round"/>
-      <path d="M28,102 q10,-14 20,0 q10,14 20,0" fill="none" stroke="#0b6e6e" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-      <text x="52" y="132" text-anchor="middle" font-size="12" fill="#5b6675">from the air · µV</text>
-      <!-- flow arrows -->
+      <rect x="0" y="0" width="880" height="300" style="fill:var(--svg-bg)"/>
+      <path d="M28,84 q10,-14 20,0 q10,14 20,0" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M28,102 q10,-14 20,0 q10,14 20,0" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+      <text x="52" y="132" text-anchor="middle" class="sch-val" style="font-size:12px">from the air · µV</text>
       <path class="flowdash" d="M112,102 L146,102"/>
       <path class="flowdash" d="M262,102 L296,102"/>
       <path class="flowdash" d="M412,102 L446,102"/>
       <path class="flowdash" d="M562,102 L596,102"/>
       <path class="flowdash" d="M712,102 L742,102"/>
       <path class="flowdash flowdash--amber" d="M504,138 L504,196"/>
-      <!-- blocks -->
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
-        <rect x="150" y="70" width="112" height="64" rx="12" fill="#ffffff" stroke="#0b6e6e" stroke-width="2.5"/>
-        <text x="206" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2029">Tuned</text>
-        <text x="206" y="120" text-anchor="middle" font-size="12" fill="#0b6e6e" font-weight="700">M1 · coil + C</text>
+        <rect x="150" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
+        <text x="206" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">Tuned</text>
+        <text x="206" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M1 · coil + C</text>
 
-        <rect x="300" y="70" width="112" height="64" rx="12" fill="#ffffff" stroke="#0b6e6e" stroke-width="2.5"/>
-        <text x="356" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2029">RF gain</text>
-        <text x="356" y="120" text-anchor="middle" font-size="12" fill="#0b6e6e" font-weight="700">M2 · Q1 Q2</text>
+        <rect x="300" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
+        <text x="356" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">RF gain</text>
+        <text x="356" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M2 · Q1 Q2</text>
 
-        <rect x="450" y="70" width="112" height="64" rx="12" fill="#ffffff" stroke="#0b6e6e" stroke-width="2.5"/>
-        <text x="506" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2029">Detector</text>
-        <text x="506" y="120" text-anchor="middle" font-size="12" fill="#0b6e6e" font-weight="700">M2 · 1N4148</text>
+        <rect x="450" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
+        <text x="506" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">Detector</text>
+        <text x="506" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M2 · 1N4148</text>
 
-        <rect x="600" y="70" width="112" height="64" rx="12" fill="#ffffff" stroke="#0b6e6e" stroke-width="2.5"/>
-        <text x="656" y="98" text-anchor="middle" font-size="16" font-weight="700" fill="#1a2029">Audio</text>
-        <text x="656" y="120" text-anchor="middle" font-size="12" fill="#0b6e6e" font-weight="700">M3 · LM386</text>
+        <rect x="600" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
+        <text x="656" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">Audio</text>
+        <text x="656" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M3 · LM386</text>
 
-        <!-- speaker -->
-        <circle cx="792" cy="102" r="26" fill="#ffffff" stroke="#1a2029" stroke-width="2.5"/>
-        <circle cx="792" cy="102" r="10" fill="none" stroke="#1a2029" stroke-width="2"/>
-        <path d="M828,86 q12,16 0,32 M842,76 q20,26 0,52" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
-        <text x="792" y="152" text-anchor="middle" font-size="12" fill="#5b6675">speaker · sound</text>
+        <circle cx="792" cy="102" r="26" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2.5"/>
+        <circle cx="792" cy="102" r="10" fill="none" style="stroke:var(--svg-ink)" stroke-width="2"/>
+        <path d="M828,86 q12,16 0,32 M842,76 q20,26 0,52" fill="none" style="stroke:var(--accent-2)" stroke-width="3" stroke-linecap="round"/>
+        <text x="792" y="152" text-anchor="middle" class="sch-val" style="font-size:12px">speaker · sound</text>
 
-        <!-- meter branch -->
-        <rect x="410" y="200" width="188" height="62" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2.5"/>
-        <text x="504" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2029">Signal meter</text>
-        <text x="504" y="247" text-anchor="middle" font-size="12" fill="#b45309" font-weight="700">M4 · LEVEL → 4 LEDs</text>
-        <circle cx="462" cy="214" r="5" fill="#3b82f6"/>
-        <circle cx="478" cy="214" r="5" fill="#22c55e"/>
-        <circle cx="494" cy="214" r="5" fill="#eab308"/>
-        <circle cx="510" cy="214" r="5" fill="#ef4444"/>
+        <rect x="410" y="200" width="188" height="62" rx="12" style="fill:var(--accent-2-soft);stroke:var(--accent-2)" stroke-width="2.5"/>
+        <circle cx="462" cy="212" r="5" fill="#3b82f6"/>
+        <circle cx="478" cy="212" r="5" fill="#22c55e"/>
+        <circle cx="494" cy="212" r="5" fill="#eab308"/>
+        <circle cx="510" cy="212" r="5" fill="#ef4444"/>
+        <text x="504" y="238" text-anchor="middle" class="sch-lbl" style="font-size:15px">Signal meter</text>
+        <text x="504" y="256" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent-2)">M4 · LEVEL → 4 LEDs</text>
       </g>
     </svg>
     <figcaption style="padding:0 1rem 0.8rem">Visual — the whole radio in one line: select, amplify, detect, amplify again, speak — with LEVEL tapped off to the meter.</figcaption>
   </figure>
+  <figure class="fig--narrow reveal">
+    <img src="images/radio-hero.jpg" width="1280" height="720" alt="The finished radio in its black foam box on a table: front panel with five lit LEDs and control knobs, lid open beside it" loading="lazy">
+    <figcaption>The finished radio — a frame from our 10-second test <a href="finale.html#overview">video</a>, all five LEDs lit at full scale.</figcaption>
+  </figure>
 
-  <!-- ================= TEAM ================= -->
-  <h2>The team</h2>
-  <div class="grid grid--2">
-    <div class="card">
-      <span class="badge">Jana Gamal</span>
-      <h3 style="margin:.5rem 0 .2rem">Jana Gamal Abdelzaher Mohammed</h3>
-      <p class="num" style="margin:0;color:var(--muted)">91240240</p>
-    </div>
-    <div class="card">
-      <span class="badge">Kareem Fareed</span>
-      <h3 style="margin:.5rem 0 .2rem">Kareem Fareed Abderhman Fahmi</h3>
-      <p class="num" style="margin:0;color:var(--muted)">91240575</p>
-    </div>
-    <div class="card">
-      <span class="badge">Mahmoud Mazen</span>
-      <h3 style="margin:.5rem 0 .2rem">Mahmoud Mazen Fathy Hefnawy</h3>
-      <p class="num" style="margin:0;color:var(--muted)">91250705</p>
-    </div>
-    <div class="card">
-      <span class="badge badge--soon">Grader</span>
-      <p style="margin:0;color:var(--muted)">
-        <b>Group A</b> Dr. Asem Alaa<br>
-        <b>Group B</b> Sara Habo<br>
-        <b>Group C</b> Mikhail Nady Daoud
-      </p>
-    </div>
+  <div class="bigstats reveal">
+    <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">M1 tank resonance</span><span class="bigstat__sub">819 predicted — stray C</span></div>
+    <div class="bigstat"><span class="bigstat__num">1293×</span><span class="bigstat__lbl">RF gain at 531 kHz</span><span class="bigstat__sub">M2, measured</span></div>
+    <div class="bigstat"><span class="bigstat__num">167×</span><span class="bigstat__lbl">audio gain</span><span class="bigstat__sub">header → speaker, M3 hand</span></div>
+    <div class="bigstat"><span class="bigstat__num">18→278 mV</span><span class="bigstat__lbl">meter LED range</span><span class="bigstat__sub">LEVEL rise, M4 hand</span></div>
+    <div class="bigstat bigstat--amber"><span class="bigstat__num">30×20×15</span><span class="bigstat__lbl">boxed radio (cm)</span><span class="bigstat__sub">foam box, Finale</span></div>
   </div>
 
-  <!-- ================= PIPELINE ================= -->
-  <h2>Where the milestones sit in the radio</h2>
-  <p class="lead">
-    Every amplitude-modulation receiver has these two halves at its front:
-    a tuned circuit picks one station, and a detector takes the sound back out of its carrier.
-    The rest of the term adds the gain around them.
-  </p>
-
-  <div class="pipeline reveal">
-    <div class="pipeline__item">Waves<br>from the air</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Tuned circuit</strong>M1</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Gain</strong>M2</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Detector</strong>M1 · M2</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item is-now"><strong>Gain</strong>M3</div>
-    <div class="pipeline__arrow">→</div>
-    <div class="pipeline__item">Sound</div>
-  </div>
-
-  <div class="callout callout--muted">
-    <div class="callout__title">One station, one envelope</div>
-    <p>
-      The tank passes one station; the detector keeps its envelope — the sound. A crystal radio is
-      just those two, powered by the station itself. Ours adds gain <i>before</i> the detector, so weak
-      stations clear the diode’s dead zone, and <i>after</i> it, so the sound can drive a speaker.
-    </p>
-  </div>
 
   <!-- ================= MILESTONES ================= -->
   <h2>The milestones</h2>
@@ -172,11 +119,10 @@
     <span class="badge badge--done">M1 · Tuner &amp; detector</span>
     <h3>A coil, a tuning capacitor and a peak rectifier</h3>
     <p>
-      Wheeler’s formula, a hand-wound 75-turn coil, and a tank that resonated at 620 kHz instead of
-      the predicted 819 — plus the stray capacitance that explains the gap. Then Q, and an envelope
-      detector that turns an AM wave into a DC level and a sound.
-      Read it at <strong>M1</strong>.
+      A 75-turn coil and tuning capacitor pick one station; a 1N60P follows its peaks.
+      Bench <b>f<sub>0</sub> 623 kHz</b> vs 819 predicted — stray capacitance explains it.
     </p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB2 · Checkpoint 3 sign-off</p>
   </a>
 
   <a class="milestone reveal" href="m2.html">
@@ -184,22 +130,21 @@
     <span class="badge badge--done">M2 · Amplifier</span>
     <h3>Two CE stages before the detector</h3>
     <p>
-      A six-turn link coil, two 2N3904 common-emitter stages and a 1 kΩ RF gain control lift a station
-      roughly a thousandfold before a 1N4148 detector — measured gains of 1293, 1034 and 769 across the
-      band, and a collector voltage that exposes the hand β = 100 assumption.
-      Read it at <strong>M2</strong>.
+      Link coil + two CE stages lift a station roughly <b>1000×</b> before the detector.
+      Measured gains <b>1293 / 1034 / 769</b> across the band.
     </p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB3 · Checkpoint 3 · 15 Nov</p>
   </a>
 
   <a class="milestone reveal" href="m3.html">
-    <img class="milestone__img" src="images/m3-speaker.jpg" width="787" height="1400" alt="Back of our round 8 ohm, 3 watt speaker" loading="lazy">
+    <img class="milestone__img" src="images/m3-audio.jpg" width="787" height="1400" alt="The soldered audio board on green dot board: volume potentiometer at the top, eight-pin socket in the centre and electrolytic capacitors" loading="lazy">
     <span class="badge badge--done">M3 · Speaker &amp; soldering</span>
     <h3>The radio speaks</h3>
     <p>
-      Board 1′ soldered with its five-pin header, an LM386 audio board at a gain of 200, and an 8 Ω speaker
-      on its own four cells — a faint hiss on a bare carrier on the bench, and stations by the window.
-      Read it at <strong>M3</strong>.
+      Board 1′ soldered + LM386 audio board drive an 8 Ω speaker:
+      hiss on a bare carrier, stations by the window.
     </p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB4 · Checkpoint 2 · by 2 Dec · Dr Asem Alaa</p>
   </a>
 
   <a class="milestone reveal" href="m4.html">
@@ -207,45 +152,32 @@
     <span class="badge badge--done">M4 · Signal meter</span>
     <h3>Four LEDs that climb into a station</h3>
     <p>
-      LEVEL’s small rise — 18 mV at the first LED, 278 mV at the fourth — amplified ×11 above a zero
-      divided from a red LED’s drop, and read on an LM339 comparator ladder.
-      Read it at <strong>M4</strong>.
+      LEVEL’s rise amplified ×11 above an LED-referenced zero:
+      <b>LED<sub>1</sub> at +18 mV, LED<sub>4</sub> at +278 mV</b>.
     </p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB5 · Checkpoint 2 · 16 Dec · Dr Asem Alaa</p>
   </a>
 
   <a class="milestone reveal" href="finale.html">
-    <img class="milestone__img" src="images/radio-poster.jpg" width="540" height="960" alt="The finished radio in its black foam box, front panel with speaker, knobs and five lit LEDs" loading="lazy">
+    <img class="milestone__img" src="images/stickers-front.jpg" width="1100" height="558" alt="Printed front poster of the finished radio: black panel with speaker, LED row, three knobs and switch" loading="lazy">
     <span class="badge">Finale · Enclosure</span>
     <h3>The finished radio, in its box</h3>
     <p>
-      A compressed-foam box faced with printed posters, every control through the front panel,
-      and a Type-C charger with two lithium cells inside replacing all the AA packs.
-      See it at <strong>Finale</strong>.
+      Foam box, printed posters, every control on the front panel —
+      and a Type-C charger with two lithium cells inside.
     </p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">After the labs · final enclosure</p>
   </a>
 
-  <!-- ================= HOW TO READ ================= -->
-  <h2>How this guide is written</h2>
-  <div class="grid grid--2">
-    <div class="card">
-      <span class="badge">Predict</span>
-      <p>Every section starts with a hand calculation — and, where the lab asks for it, a Qucs-S
-         simulation — so that the measurement has something to disagree with.</p>
-    </div>
-    <div class="card">
-      <span class="badge">Build</span>
-      <p>The steps as we actually carried them out, with the parts, the traps, and the photographs
-         of what ours looked like on the bench.</p>
-    </div>
-    <div class="card">
-      <span class="badge">Measure</span>
-      <p>The tables from the statement, filled with our readings, and the approximation error
-         <span class="eq" style="display:inline-block;padding:0 .4rem;margin:0">100 × (prediction − measured) / measured</span>.</p>
-    </div>
-    <div class="card">
-      <span class="badge">Challenges</span>
-      <p>The honest part: what went wrong, what we changed, and what we would tell the next team.</p>
-    </div>
+  <!-- ================= TEAM (compact) ================= -->
+  <h2>The team</h2>
+  <div class="card reveal">
+    <span class="badge">Team 11</span>
+    <p style="margin:.45rem 0 0">
+      <b>Jana Gamal Abdelzaher Mohammed</b> · 91240240 &nbsp;&nbsp;
+      <b>Kareem Fareed Abderhman Fahmi</b> · 91240575 &nbsp;&nbsp;
+      <b>Mahmoud Mazen Fathy Hefnawy</b> · 91250705
+    </p>
   </div>
 
 </main>
@@ -253,7 +185,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <div>SBME Department · ELEG103 Analog and Digital Electronics · Fall 2026</div>
-    <div>LAB2–LAB5: tuner · amplifier · speaker · signal meter (M1–M4)</div>
+    <div>M1 tuner · M2 amplifier · M3 speaker · M4 meter · Finale box</div>
   </div>
 </footer>
 
