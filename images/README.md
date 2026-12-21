@@ -4,10 +4,10 @@
 
 | File | State | Where it appears | What it shows |
 |---|---|---|---|
-| `coil.jpg` | ✅ in | §5 Build, first figure | The 75-turn winding on the 50 mm PVC pipe, taped and filmed |
-| `breadboard.jpg` | ✅ in | §5 Build, second figure | The breadboard: tuning capacitor, 1N60P, 15 kΩ, 3.3 nF, flying leads |
-| `resonance.png` | ✅ in | §6 Measure, Figure 2 | Two scope frames side by side: detuned (small sine) vs tuned to f₀ (large sine), same 1.00 V/div and 500 ns/div |
-| `tp1-scope.png` | ✅ in | §6 Measure, Figure 3 | TP1 at f₀ on the RIGOL DS1052E, measurement table open |
+| `coil.jpg` | ✅ in | Top of page (hero, above TOC) | The 75-turn winding on the 50 mm PVC pipe, taped and filmed |
+| `breadboard.jpg` | ✅ in | §5 Build | The breadboard: tuning capacitor, 1N60P, 15 kΩ, 3.3 nF, flying leads |
+| `resonance.png` | ✅ in | §6 Measure, Figure 3 | Two scope frames side by side: detuned (small sine) vs tuned to f₀ (large sine), same 1.00 V/div and 500 ns/div |
+| `tp1-scope.png` | ✅ in | §6 Measure, Figure 4 | TP1 at f₀ on the RIGOL DS1052E, measurement table open |
 
 All four load. Nothing is missing from this folder.
 
@@ -37,13 +37,13 @@ T = 3.3 × 500 ns = 1.65 µs  →  f ≈ 600 kHz
 ```
 
 which is the independent evidence that the tank sits near 600–620 kHz, not at the 819 kHz of
-Table 4. §8.3 and §7 explain why.
+Table 4. §8.2 and §7 explain why.
 
 ## Notes
 
 - **Compress before committing.** ~1500 px wide is plenty; aim for under 300 kB each.
   Windows: open in Photos → *Save as* → JPEG at 80 %.
-- Keep the aspect ratio of the original — the layout is fluid and does not crop.
+- Keep the aspect ratio of the original — inside an article figure the layout is fluid (only the M1 hero crops to 2:1).
 - `alt` text is already written into `m1.html`; update it if a photo shows something else.
 - Anything not in this list can still be added: put it here, then add an
   `<img src="images/…">` inside a `<figure>` where you want it.

@@ -1070,7 +1070,7 @@ h2[id] { scroll-margin-top: 70px; }
 /* full-bleed figure at the top of a page (hero art, no card padding) */
 figure.hero-visual { padding: 0; overflow: hidden; }
 figure.hero-visual svg { width: 100%; display: block; }
-figure.hero-visual img { border: none; border-radius: 0; }
+figure.hero-visual img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 42%; display: block; border: none; border-radius: 0; }
 .viz-note {
   font-size: 0.82rem;
   color: var(--muted);
@@ -1178,3 +1178,15 @@ figure.video-fig video {
 [data-theme="radio"] .wrap svg [fill="#cfd6dd"] { fill: #4a3823; }
 [data-theme="radio"] .wrap svg [fill="#1f2937"] { fill: #57432c; }
 [data-theme="radio"] .wrap svg [fill="#31404d"] { fill: #43331f; }
+
+/* ---------- M1 review: legend, rule cards, context chips ---------- */
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); margin: 0.7rem 0 0; }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend__sw { width: 0.85rem; height: 0.85rem; border-radius: 3px; display: inline-block; }
+.legend__sw--meas { background: var(--accent); }
+.legend__sw--est { background: var(--accent-2); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.rule { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 0.65rem 0.8rem; font-size: 0.82rem; line-height: 1.4; }
+.rule b { display: block; font-size: 0.88rem; margin-bottom: 0.2rem; }
+.rule .rule__txt { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
