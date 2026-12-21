@@ -18,6 +18,7 @@ radio-guide/
 ├── m2.html         M2 · board 1′: link coil, two CE stages, biased detector (LAB3 Part B)
 ├── m3.html         M3 · soldering: board 1′ + LM386 audio board and speaker (LAB4 Part B)
 ├── m4.html         M4 · signal meter: LEVEL, LM358 zero/gain, LM339 LED ladder (LAB5 Part B)
+├── finale.html     Finale · the boxed radio: foam enclosure, front panel, Type-C side socket, video
 ├── css/style.css   All styling (design tokens at the top of the file)
 ├── js/sim.js       The interactive tank simulator (M1 §4) — plain JS, no dependencies
 ├── js/sim2.js      M2 bias calculator (β / rail → VC) — hand model, not a Qucs-S run

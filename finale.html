@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
+<title>Finale · The boxed radio — Our Medium-Wave Radio</title>
+<meta name="description" content="Finale of our medium-wave AM radio: the four boards and coil fitted into a compressed-foam box (30 by 20 by 15 cm) with speaker, five LEDs, switch, two potentiometers and the tuning capacitor on the front panel, and a Type-C socket in the side.">
+<meta property="og:title" content="Finale · The boxed radio — Our Medium-Wave Radio">
+<meta property="og:description" content="From loose boards to a finished radio: a foam box, stickered, with every control on the front panel.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/finale.html">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="style" href="css/style.css">
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html">Our Radio <span>·</span> DIY guide</a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="m1.html">M1 · Tuner</a>
+      <a href="m2.html">M2 · Amplifier</a>
+      <a href="m3.html">M3 · Speaker</a>
+      <a href="m4.html">M4 · Meter</a>
+      <a href="finale.html" class="is-active" aria-current="page">Finale · Box</a>
+      <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= HEADER ================= -->
+  <header class="page-head">
+    <span class="badge">Finale · Project enclosure</span>
+    <h1>The radio in its box</h1>
+    <p class="lead">
+      M1–M4 ended as loose boards and a coil. The last step was packaging: cut a compressed-foam
+      box, bring the speaker, LEDs, switch, both potentiometers and the tuning capacitor out
+      through the front panel, and put a Type-C socket in the side. Now it works from the front.
+    </p>
+    <div class="meta-row">
+      <span><b>Box</b> 30 × 20 × 15 cm, compressed foam</span>
+      <span><b>Front</b> speaker · 5 LEDs · switch · 2 pots · tuning varicap</span>
+      <span><b>Side</b> Type-C socket</span>
+      <span><b>Team</b> Jana Gamal · Kareem Fareed · Mahmoud Mazen</span>
+    </div>
+    <div class="bigstats reveal">
+      <div class="bigstat"><span class="bigstat__num">30 × 20 × 15</span><span class="bigstat__lbl">box size (cm)</span><span class="bigstat__sub">assembled, from the piece sizes</span></div>
+      <div class="bigstat"><span class="bigstat__num">20 × 30</span><span class="bigstat__lbl">base &amp; roof (cm)</span><span class="bigstat__sub">one piece each</span></div>
+      <div class="bigstat"><span class="bigstat__num">5 LEDs</span><span class="bigstat__lbl">on the front</span><span class="bigstat__sub">4 meter (M4) + 1 power</span></div>
+      <div class="bigstat bigstat--amber"><span class="bigstat__num">Type-C</span><span class="bigstat__lbl">in the side wall</span><span class="bigstat__sub">power entry, outside the box</span></div>
+    </div>
+  </header>
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc" id="toc" aria-label="On this page">
+    <a href="#overview" data-toc="overview">1 · From boards to a box</a>
+    <a href="#parts" data-toc="parts">2 · The box, by the numbers</a>
+    <a href="#board" data-toc="board">3 · Cutting plan &amp; front panel</a>
+    <a href="#build" data-toc="build">4 · Build</a>
+    <a href="#inside" data-toc="inside">5 · Inside the box</a>
+    <a href="#results" data-toc="results">6 · The finished radio</a>
+    <a href="#reading" data-toc="reading">7 · The radio, complete</a>
+  </nav>
+
+  <!-- ================= 1. OVERVIEW ================= -->
+  <h2 id="overview">1 · From boards to a box</h2>
+  <p>
+    Nothing electronic changed: the tank (M1), board 1′ (M2–M3), the audio board (M3) and the
+    signal meter (M4) went inside as they were. What the box adds is every control on the outside —
+    so tuning, RF gain, volume, the meter and the power switch are all reachable with the lid shut,
+    and the supply now enters through a Type-C socket in the side wall.
+  </p>
+
+  <figure class="video-fig reveal">
+    <video controls playsinline preload="metadata" poster="images/radio-poster.jpg" width="540" height="960" aria-label="Ten-second phone video of the finished boxed radio with all five front-panel LEDs lit, then a view of the wired boards inside the box.">
+      <source src="images/radio.mp4" type="video/mp4">
+      Your browser does not support embedded video — <a href="images/radio.mp4">watch the clip (MP4, 1.5 MB)</a>.
+    </video>
+    <figcaption>Video — the finished radio, sound on: all five front LEDs lit (full scale). At ~3 s the camera looks inside at the wired boards (§5).</figcaption>
+  </figure>
+
+  <p>
+    That is the whole journey in one object: a coil and capacitor that select a station, two RF
+    stages, a detector, an audio amplifier and speaker, and a meter that shows the strength —
+    now in a box you can hold.
+  </p>
+
+  <!-- ================= 2. PARTS / DIMENSIONS ================= -->
+  <h2 id="parts">2 · The box, by the numbers</h2>
+  <p>
+    Six foam pieces, cut to size and joined edge to edge into a 30 × 20 × 15 cm box, then covered
+    all over in decorative stickers. The electronics are the M1–M4 parts; the box adds only the
+    switch and the Type-C socket.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>The enclosure pieces — compressed foam board, cut to these sizes.</caption>
+      <thead>
+        <tr><th scope="col">Piece</th><th scope="col" class="num">Size (cm)</th><th scope="col" class="num">Qty</th><th scope="col">Where it goes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Base</td><td class="num">20 × 30</td><td class="num">1</td><td>the bottom the boards sit on</td></tr>
+        <tr><td>Roof (lid)</td><td class="num">20 × 30</td><td class="num">1</td><td>the top, same footprint as the base</td></tr>
+        <tr><td>Front</td><td class="num">30 × 15</td><td class="num">1</td><td>long wall — speaker, LEDs, switch and controls come through it (§3)</td></tr>
+        <tr><td>Back</td><td class="num">30 × 15</td><td class="num">1</td><td>long wall opposite the front</td></tr>
+        <tr><td>Sides</td><td class="num">20 × 15</td><td class="num">2</td><td>short walls; the Type-C socket is cut into one side</td></tr>
+        <tr><td>Sticker covering</td><td class="num" colspan="2">all outer faces</td><td>decoration over the foam, inside and out of the build photos</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card">
+      <span class="badge">Through the front</span>
+      <h3 style="margin:.5rem 0 .2rem">Everything you touch</h3>
+      <p style="margin:0;color:var(--muted)">
+        Speaker (M3) · the 4 meter LEDs + power LED (M4) · on/off switch ·
+        both potentiometers (RF gain + volume) · the variable tuning capacitor shaft (M1).
+        The radio tunes, gains and switches on from the front panel alone.
+      </p>
+    </div>
+    <div class="card">
+      <span class="badge">Through the side</span>
+      <h3 style="margin:.5rem 0 .2rem">Power in</h3>
+      <p style="margin:0;color:var(--muted)">
+        A Type-C socket fitted in one side wall: the supply entry is now a panel socket,
+        not loose cell-holder leads. The front toggle between socket and boards is the
+        on/off switch above.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout callout--muted">
+    <div class="callout__title">Why a foam box</div>
+    <p>
+      Compressed foam board cuts with a blade, joins edge to edge, and takes sticker covering
+      easily — light, cheap, and big enough (30 × 20 cm footprint) to hold all four boards,
+      the coil and the battery holders with room to wire them.
+    </p>
+  </div>
+
+  <!-- ================= 3. DRAWN ================= -->
+  <h2 id="board">3 · Cutting plan &amp; front panel</h2>
+
+  <figure class="reveal">
+    <svg viewBox="0 0 760 470" role="img" aria-label="Flat cutting plan of the foam box: a central base 20 by 30 centimetres, front and back pieces 30 by 15 above and below it in the net, two side pieces 20 by 15 on its left and right ends, and the roof 20 by 30 attached beyond the back piece." style="width:100%;height:auto;display:block">
+      <rect x="0" y="0" width="760" height="470" fill="#fbfcfd"/>
+      <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" text-anchor="middle">
+        <rect x="290" y="18" width="180" height="120" fill="#fdf3e7" stroke="#b45309" stroke-width="2.5"/>
+        <text x="380" y="72" font-size="16" font-weight="700" fill="#1a2029">Roof</text>
+        <text x="380" y="96" font-size="14" fill="#b45309">20 × 30 cm</text>
+
+        <rect x="290" y="138" width="180" height="90" fill="#ffffff" stroke="#1a2029" stroke-width="2.5"/>
+        <text x="380" y="176" font-size="16" font-weight="700" fill="#1a2029">Back</text>
+        <text x="380" y="200" font-size="14" fill="#5b6675">30 × 15 cm</text>
+
+        <rect x="290" y="228" width="180" height="120" fill="#e3f2f2" stroke="#0b6e6e" stroke-width="3"/>
+        <text x="380" y="282" font-size="16" font-weight="700" fill="#1a2029">Base</text>
+        <text x="380" y="306" font-size="14" fill="#0b6e6e">20 × 30 cm</text>
+
+        <rect x="290" y="348" width="180" height="90" fill="#ffffff" stroke="#1a2029" stroke-width="2.5"/>
+        <text x="380" y="386" font-size="16" font-weight="700" fill="#1a2029">Front</text>
+        <text x="380" y="410" font-size="14" fill="#5b6675">30 × 15 cm</text>
+
+        <rect x="170" y="228" width="120" height="120" fill="#ffffff" stroke="#1a2029" stroke-width="2.5"/>
+        <text x="230" y="282" font-size="15" font-weight="700" fill="#1a2029">Side</text>
+        <text x="230" y="304" font-size="13" fill="#5b6675">20 × 15 cm</text>
+
+        <rect x="470" y="228" width="120" height="120" fill="#ffffff" stroke="#1a2029" stroke-width="2.5"/>
+        <text x="530" y="282" font-size="15" font-weight="700" fill="#1a2029">Side</text>
+        <text x="530" y="304" font-size="13" fill="#5b6675">20 × 15 cm · Type-C</text>
+
+        <line x1="290" y1="138" x2="470" y2="138" stroke="#5b6675" stroke-dasharray="6 4"/>
+        <line x1="290" y1="228" x2="470" y2="228" stroke="#5b6675" stroke-dasharray="6 4"/>
+        <line x1="290" y1="348" x2="470" y2="348" stroke="#5b6675" stroke-dasharray="6 4"/>
+        <line x1="290" y1="228" x2="290" y2="348" stroke="#5b6675" stroke-dasharray="6 4"/>
+        <line x1="470" y1="228" x2="470" y2="348" stroke="#5b6675" stroke-dasharray="6 4"/>
+        <text x="380" y="462" font-size="13" fill="#5b6675">dashed lines fold up into a 30 × 20 × 15 cm box</text>
+      </g>
+    </svg>
+    <figcaption>Visual — the cutting plan: six foam pieces, folded along the dashed joins. Not to scale.</figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <svg viewBox="0 0 760 380" role="img" aria-label="Front panel layout, 30 by 15 centimetres: a large round speaker cut-out on the left, a vertical column of five LEDs on the right (power plus the four meter LEDs), and along the bottom the on-off switch, two potentiometer knobs and the larger tuning capacitor knob." style="width:100%;height:auto;display:block">
+      <rect x="0" y="0" width="760" height="380" fill="#fbfcfd"/>
+      <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+        <rect x="30" y="26" width="700" height="300" rx="14" fill="#ffffff" stroke="#1a2029" stroke-width="3"/>
+        <text x="52" y="54" font-size="13" fill="#5b6675">FRONT PANEL · 30 × 15 cm</text>
+
+        <circle cx="196" cy="168" r="88" fill="#eef1f5" stroke="#1a2029" stroke-width="3"/>
+        <circle cx="196" cy="168" r="48" fill="#ffffff" stroke="#1a2029" stroke-width="2.5"/>
+        <circle cx="196" cy="168" r="16" fill="#5b6675"/>
+        <text x="196" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2029">Speaker</text>
+        <text x="196" y="98" text-anchor="middle" font-size="12" fill="#5b6675">M3 · 8 Ω</text>
+
+        <circle cx="632" cy="74" r="15" fill="#ef4444"/>
+        <text x="656" y="70" font-size="13" fill="#1a2029">Power</text>
+        <circle cx="632" cy="124" r="15" fill="#eab308"/>
+        <text x="656" y="120" font-size="13" fill="#1a2029">Meter LED 4</text>
+        <circle cx="632" cy="174" r="15" fill="#22c55e"/>
+        <text x="656" y="170" font-size="13" fill="#1a2029">Meter LED 3</text>
+        <circle cx="632" cy="224" r="15" fill="#3b82f6"/>
+        <text x="656" y="220" font-size="13" fill="#1a2029">Meter LED 2</text>
+        <circle cx="632" cy="274" r="15" fill="#ef4444"/>
+        <text x="656" y="270" font-size="13" fill="#1a2029">Meter LED 1</text>
+        <text x="662" y="306" font-size="11" fill="#5b6675">(M4, colours as built)</text>
+
+        <rect x="352" y="118" width="54" height="88" rx="10" fill="#fdf3e7" stroke="#b45309" stroke-width="2.5"/>
+        <path d="M379,134 L379,168" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+        <text x="379" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2029">On/off</text>
+        <text x="379" y="246" text-anchor="middle" font-size="11" fill="#5b6675">switch</text>
+
+        <circle cx="472" cy="162" r="30" fill="#ffffff" stroke="#1a2029" stroke-width="3"/>
+        <path d="M472,162 L472,138" stroke="#1a2029" stroke-width="4" stroke-linecap="round"/>
+        <text x="472" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2029">RF gain</text>
+        <text x="472" y="236" text-anchor="middle" font-size="11" fill="#5b6675">pot · M2</text>
+
+        <circle cx="556" cy="162" r="30" fill="#ffffff" stroke="#1a2029" stroke-width="3"/>
+        <path d="M556,162 L574,148" stroke="#1a2029" stroke-width="4" stroke-linecap="round"/>
+        <text x="556" y="218" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2029">Volume</text>
+        <text x="556" y="236" text-anchor="middle" font-size="11" fill="#5b6675">pot · M3</text>
+
+        <circle cx="514" cy="282" r="34" fill="#e3f2f2" stroke="#0b6e6e" stroke-width="3"/>
+        <path d="M514,282 L540,266" stroke="#0b6e6e" stroke-width="4" stroke-linecap="round"/>
+        <text x="514" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="#0b6e6e">Tuning</text>
+        <text x="392" y="344" font-size="11" fill="#5b6675" text-anchor="middle">variable capacitor · M1</text>
+      </g>
+    </svg>
+    <figcaption>Visual — the front panel as built: speaker and LED column through cut-outs, switch and three control shafts along the bottom. Schematic, positions approximate.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <div class="callout__title">One side wall does power</div>
+    <p>
+      The Type-C socket is cut into a side piece (20 × 15 cm, §2): the box is powered from the side,
+      and switched from the front.
+    </p>
+  </div>
+
+  <!-- ================= 4. BUILD ================= -->
+  <h2 id="build">4 · Build</h2>
+  <ol class="steps">
+    <li><b>Cut the six pieces</b> to the sizes in §2 — base and roof 20 × 30 cm, front and back
+        30 × 15 cm, two sides 20 × 15 cm — and join them edge to edge into the open box
+        (cutting plan, §3).</li>
+    <li><b>Cover it in stickers.</b> The outside is stickered all over: decoration and a finished
+        surface in one step over the foam.</li>
+    <li><b>Cut the front panel.</b> The big speaker opening, the column of five LED holes, and the
+        holes for the on/off switch, the two potentiometer shafts and the tuning (variable
+        capacitor) shaft — everything in §3's front-panel drawing comes through the front piece.</li>
+    <li><b>Cut the side wall and fit the Type-C socket</b> into one 20 × 15 cm side piece, so power
+        enters from the side.</li>
+    <li><b>Fit the insides</b> — coil and tank, board 1′, audio board, meter board and battery
+        holders (§5) — and wire the panel controls, speaker and LEDs back to their boards.</li>
+    <li><b>Close the roof.</b> From here the radio is only operated from the front panel and the
+        side socket.</li>
+  </ol>
+
+  <!-- ================= 5. INSIDE ================= -->
+  <h2 id="inside">5 · Inside the box</h2>
+  <p>
+    Open the roof and the whole course is in there in wires: board 1′ (yellow, M2) at one end, the
+    audio board (green, M3) in the middle, the meter board (orange, M4) toward the front, and the
+    battery holders along the bottom. The tank coil and tuning capacitor sit with board 1′ —
+    the varicap shaft reaches the front panel from inside.
+  </p>
+
+  <figure class="fig--narrow gallery reveal">
+    <img src="images/radio-inside.jpg" width="540" height="960" alt="Inside the finished radio box: green audio board in the centre wired to the yellow board 1 prime at the left, orange meter board and battery cells below" loading="lazy">
+    <figcaption>Inside, from the video at ~3 s: audio board centre, board 1′ left, meter board and batteries below.</figcaption>
+  </figure>
+
+  <!-- ================= 6. RESULTS ================= -->
+  <h2 id="results">6 · The finished radio</h2>
+  <p>
+    Closed up, the box is the radio: tune with the varicap knob, bring the station up with RF gain,
+    set the loudness with volume, watch the five LEDs — and switch it off from the front. The clip
+    in §1 ends on exactly that: power LED plus all four meter LEDs lit, full scale, on a strong
+    station.
+  </p>
+
+  <div class="grid grid--2">
+    <figure class="gallery reveal">
+      <img src="images/radio-poster.jpg" width="540" height="960" alt="Front panel of the finished boxed radio: dark speaker behind the panel, two control knobs and a vertical column of five lit coloured LEDs" loading="lazy">
+      <figcaption>The front panel at full scale — five LEDs lit (still from the §1 video).</figcaption>
+    </figure>
+    <div class="card">
+      <span class="badge">Operated entirely from outside</span>
+      <h3 style="margin:.5rem 0 .2rem">No opening the box</h3>
+      <p style="margin:0;color:var(--muted)">
+        Tuning (varicap) · RF gain (pot) · volume (pot) · power switch ·
+        speaker and LEDs through the panel · supply through the side Type-C.
+        Everything the bench knobs and jumpers did is now a panel control.
+      </p>
+      <h3 style="margin:1rem 0 .2rem">Challenges in the packaging</h3>
+      <p style="margin:0;color:var(--muted)">
+        Cutting a big speaker opening and five small LED holes cleanly in one foam panel;
+        aligning three control shafts so the pots and varicap meet their panel holes while
+        their bodies wire up inside; and fitting four boards, the coil and the batteries
+        into a 30 × 20 cm footprint with the lid on.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= 7. READING ================= -->
+  <h2 id="reading">7 · The radio, complete</h2>
+  <p>
+    A 1930s-style tuned-radio-frequency receiver, built milestone by milestone: a tank that picks
+    one station (M1), RF gain before the detector (M2), detection and an audio stage that can
+    drive a speaker (M3), a meter that shows the station's strength (M4) — and finally a box that
+    makes it one object you tune from the front, powered through a side socket. The electronics
+    never changed after M4; the finale is mechanical: foam, stickers, holes in the right places,
+    and every shaft lined up.
+  </p>
+  <p>
+    Keep it with the guide: <a href="m1.html">M1</a> · <a href="m2.html">M2</a> ·
+    <a href="m3.html">M3</a> · <a href="m4.html">M4</a> · this box.
+  </p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div>SBME Department · ELEG103 Analog and Digital Electronics · Fall 2026</div>
+    <div><a href="index.html">← Back to the guide</a></div>
+  </div>
+</footer>
+
+<script src="js/toc.js" defer></script>
+<script src="js/reveal.js" defer></script>
+<script src="js/theme.js" defer></script>
+</body>
+</html>

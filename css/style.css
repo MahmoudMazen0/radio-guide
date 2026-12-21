@@ -1087,6 +1087,16 @@ figure.gallery--wide img { height: 320px; object-fit: cover; }
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .rv-on .reveal.is-visible { opacity: 1; transform: none; }
+
+/* embedded phone-video figures (portrait clips of the finished radio) */
+figure.video-fig { max-width: 400px; margin-left: auto; margin-right: auto; }
+figure.video-fig video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #000;
+}
 @media (prefers-reduced-motion: reduce) {
   .rv-on .reveal { opacity: 1; transform: none; transition: none; }
   .flowdash { animation: none; }
