@@ -68,7 +68,7 @@
     if (out.story) {
       if (isLab) {
         out.story.innerHTML = '<b>Lab hand point.</b> Each stage draws <span class="hi">' +
-          IC.toFixed(2) + ' mA</span> (board total <span class="hi">' + Itot.toFixed(2) +
+          (IC * 1e3).toFixed(2) + ' mA</span> (board total <span class="hi">' + (Itot * 1e3).toFixed(2) +
           ' mA</span>) and sits at <span class="hi">' + VC.toFixed(2) + ' V</span>. ' +
           'The bench instead read 2.27 mA total but VC1 = 0.98 V — almost the same current, ' +
           'very different voltage. That is the β story in §7.';
