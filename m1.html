@@ -52,7 +52,44 @@
       <span><b>Signed off by</b> Checkpoint 3 · start of LAB3, 4 November</span>
       <span><b>Grader</b> Dr. Asem Alaa (A) · Sara Habo (B) · Mikhail Nady Daoud (C)</span>
     </div>
+      <div class="bigstats reveal">
+      <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">Measured f<sub>0</sub></span><span class="bigstat__sub">819 kHz was predicted</span></div>
+      <div class="bigstat"><span class="bigstat__num">6.9</span><span class="bigstat__lbl">Q</span><span class="bigstat__sub">578–668 kHz (−3 dB)</span></div>
+      <div class="bigstat"><span class="bigstat__num">+100 pF</span><span class="bigstat__lbl">stray C (×1 probe)</span><span class="bigstat__sub">explains the gap</span></div>
+      <div class="bigstat bigstat--amber"><span class="bigstat__num">17.2 mV</span><span class="bigstat__lbl">TP3 at 1 V</span><span class="bigstat__sub">the anomaly in Table 6</span></div>
+    </div>
   </header>
+
+  <figure class="hero-visual reveal">
+    <svg viewBox="0 0 880 300" role="img" aria-label="Resonance curve peaking at 623 kilohertz on the bench, normalised to 1.0 with Q 6.9, against a hand prediction of 819 kilohertz shown as an amber dashed line.">
+      <rect x="70" y="30" width="760" height="200" fill="#fbfcfd" stroke="#dde3ea"/>
+      <line x1="70.0" y1="30" x2="70.0" y2="230" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="260.0" y1="30" x2="260.0" y2="230" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="450.0" y1="30" x2="450.0" y2="230" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="640.0" y1="30" x2="640.0" y2="230" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="830.0" y1="30" x2="830.0" y2="230" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="70" y1="230" x2="830" y2="230" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="70" y1="130" x2="830" y2="130" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="70" y1="30" x2="830" y2="30" stroke="#e3e8ef" stroke-width="1"/>
+      <line x1="70" y1="230" x2="830" y2="230" stroke="#5b6675" stroke-width="1.5"/>
+      <line x1="676.1" y1="30" x2="676.1" y2="230" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+      <polyline points="70.0,167.9 89.0,162.3 108.0,155.9 127.0,148.5 146.0,139.8 165.0,129.7 184.0,117.7 203.0,103.7 222.0,87.7 241.0,70.1 260.0,52.5 279.0,38.0 298.0,30.4 317.0,32.3 336.0,42.5 355.0,57.4 374.0,73.6 393.0,88.9 412.0,102.6 431.0,114.4 450.0,124.6 469.0,133.2 488.0,140.7 507.0,147.1 526.0,152.7 545.0,157.6 564.0,161.9 583.0,165.7 602.0,169.1 621.0,172.1 640.0,174.9 659.0,177.3 678.0,179.6 697.0,181.6 716.0,183.5 735.0,185.3 754.0,186.9 773.0,188.3 792.0,189.7 811.0,191.0 830.0,192.2" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="303.7" cy="30" r="5" fill="#ffffff" stroke="#0b6e6e" stroke-width="2.5"/>
+      <text x="312.7" y="48" font-size="13" font-weight="600" fill="#0b6e6e">Bench fitted 623 kHz · Q 6.9</text>
+      <text x="682.1" y="68" font-size="13" font-weight="600" fill="#b45309">Hand prediction 819</text>
+      <text x="70.0" y="250" text-anchor="middle" font-size="12" fill="#5b6675">500</text>
+      <text x="260.0" y="250" text-anchor="middle" font-size="12" fill="#5b6675">600</text>
+      <text x="450.0" y="250" text-anchor="middle" font-size="12" fill="#5b6675">700</text>
+      <text x="640.0" y="250" text-anchor="middle" font-size="12" fill="#5b6675">800</text>
+      <text x="830.0" y="250" text-anchor="middle" font-size="12" fill="#5b6675">900</text>
+      <text x="62" y="234" text-anchor="end" font-size="12" fill="#5b6675">0</text>
+      <text x="62" y="134" text-anchor="end" font-size="12" fill="#5b6675">0.5</text>
+      <text x="62" y="34" text-anchor="end" font-size="12" fill="#5b6675">1</text>
+      <text x="450" y="278" text-anchor="middle" font-size="13" fill="#1a2029">frequency (kHz)</text>
+      <text x="20" y="130" text-anchor="middle" font-size="13" fill="#1a2029" transform="rotate(-90 20 130)">V / Vpk (normalised)</text>
+    </svg>
+    <figcaption>Visual — the tank’s response: bench peak at 623 kHz against the 819 kHz hand prediction (the full fitted sweep is Figure 2; the live simulator is §4).</figcaption>
+  </figure>
 
   <!-- ================= TOC ================= -->
   <nav class="toc" id="toc" aria-label="On this page">
@@ -188,11 +225,7 @@
 
   <!-- ================= 4. SIMULATE ================= -->
   <h2 id="simulate">4 · Simulate — the tank, live</h2>
-  <p>
-    We checked the prediction by hand, above, and again as a live model. This is the same tank
-    running in your browser — a parallel <i>LC</i> driven by the current the test loop induces in
-    the coil. Move the sliders and watch the resonance move with them.
-  </p>
+  <p>The hand prediction above, run live: a parallel <i>LC</i> driven by the current the test loop induces, in your browser. Move the sliders and watch resonance move.</p>
 
   <div class="sim">
     <div class="sim__head">
@@ -277,10 +310,7 @@
       <p class="sim__sub">Time domain · what the tank does to a kick at TP1</p>
       <svg id="simRing" viewBox="0 0 720 150" role="img"
            aria-label="The tank’s ring-down: a damped sine at TP1 whose envelope falls by 1/e after Q divided by pi cycles."></svg>
-      <p class="sim__caption sim__caption--tight">
-        A poor tank rings for a cycle or two and dies; a good one keeps going. That count is exactly
-        <i>Q / π</i> — which is why Q is not just a number on the slider.
-      </p>
+      <p class="sim__caption sim__caption--tight">A poor tank rings a cycle or two and dies; a good one keeps going. That count is exactly <i>Q / π</i> — why Q is not just a slider number.</p>
     </div>
 
     <div class="sim__tabs" role="tablist" aria-label="Physical view">
@@ -409,12 +439,7 @@
         <text x="380" y="419" text-anchor="middle" fill="#0b6e6e" font-size="26" font-weight="700" id="dialF0">—</text>
       </svg>
     </div>
-    <p class="sim__caption">
-      A bench view of M1, drawn the way Tinkercad draws a circuit: the generator feeds the five-turn
-      test loop, the tank sits between TP1 and ground, and the detector reaches TP3. The slider turns
-      the blue capacitor’s knob — the needle sweeps the band, and the amber dashes are the signal
-      on the move.
-    </p>
+    <p class="sim__caption">Generator → five-turn test loop → tank between TP1 and ground → detector to TP3, drawn as Tinkercad draws it. The slider turns the blue capacitor’s knob; the needle sweeps the band and amber dashes show signal on the move.</p>
 
     </div>
 
@@ -472,12 +497,7 @@
         <path class="sim-wire" d="M360,270 V286 M344,286 H376 M350,294 H370 M356,302 H364"/>
         <text class="sch-val" x="330" y="292" text-anchor="end">0 V</text>
       </svg>
-      <p class="sim__caption">
-        The model behind the plot: the test loop induces a current into the parallel tank, the tank
-        answers with <i>V = I · Z</i>, and <i>Z</i> peaks at <i>f</i><sub>0</sub>. Everything the
-        sliders change lives in this picture — <i>L</i>, <i>C</i>, the stray <i>C</i><sub>s</sub>,
-        and the coil losses that set <i>Q</i>.
-      </p>
+      <p class="sim__caption">Test loop induces current into the parallel tank; the tank answers V = I·Z, peaking at f<sub>0</sub>. Sliders change <i>L</i>, <i>C</i>, stray <i>C</i><sub>s</sub> and coil losses (Q) — everything in this picture.</p>
     </div>
 
     <div class="sim__foot">
@@ -492,12 +512,7 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">How we use it</div>
-    <p>
-      Set <i>L</i> to Wheeler’s 291.5 µH and <i>C</i> to the 130 pF that tunes 819 kHz, and the curve
-      sits where Table 4 says it should. The <i>Q</i> slider starts at the 6.9 we measured, so the
-      curve is as broad as the real tank; raise it to see what a better coil would buy, or move
-      <i>C</i> and watch the resonance drift — that gap is the story the report has to explain.
-    </p>
+    <p>L = Wheeler’s 291.5 µH and C = 130 pF (for 819 kHz) puts the curve where Table 4 says. Q starts at our measured 6.9, as broad as the real tank: raise it for a better coil, or move <i>C</i> and watch resonance drift — that gap is the report’s story.</p>
   </div>
 
   <h2 id="build">5 · Build</h2>
@@ -513,7 +528,7 @@
         the tank’s other end.</li>
   </ol>
 
-  <figure>
+  <figure class="reveal">
     <svg width="780" height="400" viewBox="0 0 780 400" role="img" aria-label="M1 schematic: a test loop driven by a generator couples into a tank of a 75-turn coil and a 20 to 280 pF tuning capacitor; a 1N60P diode from TP1 feeds TP3, where a 15 kilo-ohm resistor and a 3.3 nano-farad capacitor go to ground.">
       <g fill="none" stroke="#1a2029" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 
@@ -594,11 +609,11 @@
   </figure>
 
   <div class="grid grid--2">
-    <figure>
+    <figure class="reveal">
       <img src="images/coil.jpg" width="1200" height="900" alt="Our coil: 75 turns of enamelled copper wire wound on the white 50 mm PVC pipe, taped at both ends and covered with clear film" loading="lazy">
       <figcaption>The coil — 75 turns on the 50 mm pipe, taped and filmed so the winding cannot move. The part everyone under-estimates.</figcaption>
     </figure>
-    <figure>
+    <figure class="reveal">
       <img src="images/breadboard.jpg" width="1280" height="720" alt="The breadboard carrying the tuning capacitor, the 1N60P diode, the 15 kilo-ohm resistor and the 3.3 nano-farad capacitor, with the coil leads and the test leads coming in" loading="lazy">
       <figcaption>The detector on the breadboard — tank, diode, 15 kΩ and 3.3 nF at TP3.</figcaption>
     </figure>
@@ -609,22 +624,13 @@
 
   <div class="callout">
     <div class="callout__title">Bench notes that saved us</div>
-    <p>
-      The probe is compensated on the scope’s 1 kHz output, and <b>both the probe and the channel belong
-      on ×10</b>. We learned that the hard way: a ×1 probe adds about 100 pF and <b>detunes the tank</b> —
-      the sweep in Table 5 was taken that way, which is why it peaks near 620 kHz and not at the 819 kHz
-      of Table 4 (§8.3). Without a scope, TP3’s DC on a multimeter follows TP1’s peak once that peak is
-      above the detector’s dead zone.
-    </p>
+    <p>Compensate the probe on the scope’s 1 kHz output; <b>probe and channel both on ×10</b>. A ×1 probe adds ≈100 pF and detunes the tank — Table 5’s sweep was taken that way, hence ≈620 kHz, not Table 4’s 819 kHz (§8.3). Without a scope, TP3 DC on a multimeter follows TP1’s peak above the detector’s dead zone.</p>
   </div>
 
   <h3>6.1 · Resonance and bandwidth → Table 5</h3>
   <ol class="steps">
-    <li>Set the capacitor to <b>half its travel</b> and find the frequency at which TP1 (or TP3) peaks: f<sub>0</sub>.
-        Then turn the capacitor to <b>each end</b> of its travel and find the peak again — the band’s two ends.</li>
-    <li>Back at half travel and f<sub>0</sub>, find the frequencies below and above f<sub>0</sub> where TP1’s
-        amplitude (or, roughly, TP3’s DC) falls to <b>0.7 of its peak</b>: f<sub>low</sub> and f<sub>high</sub>.
-        Then Q = f<sub>0</sub> / (f<sub>high</sub> − f<sub>low</sub>).</li>
+    <li>At <b>half travel</b>, find where TP1 (or TP3) peaks: f<sub>0</sub>. At <b>each end</b> of travel, find the peak again — the band ends.</li>
+    <li>Back at f<sub>0</sub>, find where TP1 (roughly TP3 DC) falls to <b>0.7× peak</b> below and above f<sub>0</sub>: f<sub>low</sub>, f<sub>high</sub>. Then Q = f<sub>0</sub> / (f<sub>high</sub> − f<sub>low</sub>).</li>
   </ol>
 
   <div class="table-wrap">
@@ -665,36 +671,13 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">Where each number in Table 5 comes from</div>
-    <p>
-      <b>427 kHz</b> and <b>0.671 MHz</b> are the two capacitor-end peaks, read directly at the bench.
-      <b>623 kHz</b> is the peak of the seven-point sweep above: TP1 reads 3.48 V at both 620 and
-      621.3 kHz, and fitting the response puts the maximum at 623.1 ± 0.9 kHz. All three were taken
-      with the ×1 probe on TP1, so they describe the tank <i>as the bench saw it</i>: the probe’s
-      ≈ 100 pF is part of the capacitance, and §8.3 is about what that does.
-    </p>
-    <p>
-      The three dashes in the upper row are deliberate. Table 4 predicts the band ends from C and
-      f<sub>0</sub>, but it does not predict Q: Q is set by the coil’s losses, not by Wheeler’s
-      formula, so the three Q columns stay blank rather than being back-filled from the measurement.
-    </p>
-    <p>
-      <b>f<sub>low</sub></b>, <b>f<sub>high</sub></b> and <b>Q</b> come from fitting those same seven
-      points to the parallel-tank response H(f) = 1/√(1 + Q²(u − 1/u)²). The fit reproduces every
-      point to within 26 mV — 0.8 % of the peak — and gives Q = 6.9, so
-      f<sub>high</sub> − f<sub>low</sub> = 623/6.9 = 90 kHz. The symmetry rule
-      f<sub>low</sub> + f<sub>high</sub> = 2 f<sub>0</sub>, applied to the 577 kHz point on page 2
-      with f<sub>0</sub> = 620 kHz, gives Q = 7.2; the two agree within the scatter of the readings.
-    </p>
-    <p>
-      One caveat we would rather state than hide: the two end peaks and the half-travel sweep were
-      not taken in the same session, and page 2 of the notebook pairs that 577 kHz point with
-      f<sub>0</sub> = 566 kHz, which puts its f<sub>low</sub> <i>above</i> its own resonance — so
-      its f<sub>0</sub> entry cannot be used as it stands. We trust the seven-point sweep; the end
-      peaks are the first thing we re-take with the probe on ×10.
-    </p>
+    <p><b>427 kHz</b> and <b>0.671 MHz</b> are the direct capacitor-end peaks. <b>623 kHz</b> is the seven-point sweep peak: TP1 reads 3.48 V at both 620 and 621.3 kHz; the fit puts the maximum at 623.1 ± 0.9 kHz. All three used the ×1 probe, so they describe the tank <i>as the bench saw it</i> — its ≈100 pF included (§8.3).</p>
+    <p>The upper-row dashes are deliberate. Table 4 predicts band ends from <i>C</i> and f<sub>0</sub>, not Q: Q is set by coil losses, not Wheeler’s formula, so those cells stay blank rather than being back-filled from measurement.</p>
+    <p><b>f<sub>low</sub></b>, <b>f<sub>high</sub></b> and <b>Q</b> fit the same seven points to H(f) = 1/√(1 + Q²(u − 1/u)²). Residuals ≤26 mV — 0.8% of peak — give Q = 6.9, so f<sub>high</sub> − f<sub>low</sub> = 623/6.9 = 90 kHz. Symmetry f<sub>low</sub> + f<sub>high</sub> = 2f<sub>0</sub> on page 2’s 577 kHz point (f<sub>0</sub> = 620 kHz) gives Q = 7.2 — agreement within scatter.</p>
+    <p>Caveat: end peaks and half-travel sweep were not taken in one session, and page 2 pairs 577 kHz with f<sub>0</sub> = 566 kHz, putting its f<sub>low</sub> <i>above</i> resonance — that f<sub>0</sub> is unusable as it stands. Trust the seven-point sweep; re-take end peaks first, probe on ×10.</p>
   </div>
 
-  <figure>
+  <figure class="reveal">
     <svg viewBox="0 0 760 440" role="img" aria-label="Measured TP1 peak versus frequency: a fitted parallel-tank curve with seven bench points. The seven points cluster near the peak; the curve peaks at 623 kHz with Vmax 3.473 volts, and the -3 dB points are 578 and 668 kHz, giving Q 6.9." style="width:100%;height:auto;display:block">
       <!-- frame -->
       <rect x="72" y="28" width="652" height="332" fill="#fbfcfd" stroke="#dde3ea"/>
@@ -765,7 +748,7 @@
     </figcaption>
   </figure>
 
-  <figure>
+  <figure class="reveal">
     <img src="images/resonance.png" width="1568" height="836" alt="Two scope screenshots side by side: on the left a small sine wave when the tank is away from resonance, on the right a much larger sine wave when the capacitor is tuned to f0. Both are at 1.00 V per division and 500 nanoseconds per division." loading="lazy">
     <figcaption>
       Figure 3 — the same probe, the same 1.00 V/div and 500 ns/div, only the capacitor moved.
@@ -775,7 +758,7 @@
     </figcaption>
   </figure>
 
-  <figure class="fig--narrow">
+  <figure class="fig--narrow reveal">
     <img src="images/tp1-scope.png" width="792" height="750" alt="Scope screenshot of TP1 at resonance on the RIGOL DS1052E, showing about four cycles of a sine wave with the scope’s measurement table open" loading="lazy">
     <figcaption>
       Figure 4 — TP1 at f<sub>0</sub>, with the scope’s own measurement table open.
@@ -807,7 +790,7 @@
     </table>
   </div>
 
-  <figure>
+  <figure class="reveal">
     <svg viewBox="0 0 760 400" role="img" aria-label="Dual-axis plot of Table 6: TP1 peak rises linearly with the source, while TP3 DC stays near zero until the peak passes the 0.25 volt diode dead zone, then climbs. One point at 1 volt is measured; the other five are amber model estimates." style="width:100%;height:auto;display:block">
       <!-- frame -->
       <rect x="72" y="28" width="652" height="320" fill="#fbfcfd" stroke="#dde3ea"/>
@@ -877,7 +860,7 @@
     </p>
   </div>
 
-  <figure>
+  <figure class="reveal">
     <svg viewBox="0 0 760 400" role="img" aria-label="Three-panel illustration: an amplitude-modulated carrier on the left, its envelope in the middle, and the detector output DC on the right. The envelope stays above the 0.25 volt diode dead zone, so TP3 follows the sound. A second, smaller trace below shows the dead zone line." style="width:100%;height:auto;display:block">
       <!-- panel titles -->
       <text x="130" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2029">1 · AM at TP1</text>
@@ -947,30 +930,14 @@
     </table>
   </div>
 
-  <p>
-    <small>
-      How to read the “Measured” column: f<sub>0</sub> is the fitted peak of the seven-point sweep
-      and the two band ends are direct readings; C is derived from f<sub>0</sub> and L; RC is the
-      marked 15 kΩ × 3.3 nF multiplied out, not an independent measurement; L has no bench value at all.
-    </small>
-  </p>
+  <p><small>‘Measured’: f<sub>0</sub> = fitted sweep peak; band ends = direct readings; <i>C</i> derived from f<sub>0</sub> and <i>L</i>; RC = marked 15 kΩ × 3.3 nF multiplied out, not independent; <i>L</i> has no bench value.</small></p>
 
   <div class="callout callout--predict">
     <div class="callout__title">Discuss — where the error comes from</div>
-    <p>
-      The drift is neither random nor small. Table 4 predicted <b>819 kHz</b> from 291.5 µH and
-      129.6 pF; the bench sweep peaks at <b>623 kHz</b> — 620 kHz on the raw reading — so with
-      prediction on top, as Table R reports it, the error is <b>+31.5%</b>. In capacitance the same
-      gap looks bigger: 620 kHz with this coil needs <b>226 pF</b>, not 130 pF. That is 74% more
-      capacitance than predicted; Table R’s <b>−42.7%</b> is the same fact with prediction underneath
-      instead of on top.
-    </p>
+    <p>The drift is neither random nor small: <b>819 kHz</b> predicted (291.5 µH, 129.6 pF) vs <b>623 kHz</b> bench (620 kHz raw) — Table R: <b>+31.5%</b>. In capacitance the same gap is larger: 620 kHz needs <b>226 pF</b>, not 130 pF (+74%); Table R’s <b>−42.7%</b> is that fact with prediction underneath.</p>
   </div>
 
-  <p>
-    So the question is not “why is Wheeler wrong?” — it is “what else is in parallel with <i>C</i>?”.
-    The candidates, with the size each can really contribute:
-  </p>
+  <p>Not “why is Wheeler wrong?” but “what else is in parallel with <i>C</i>?” — each candidate sized:</p>
 
   <div class="table-wrap">
     <table>
@@ -993,121 +960,46 @@
     </table>
   </div>
 
-  <p>
-    One candidate is large enough to explain the gap on its own; every other is a few percent.
-    That is the whole discussion. Wheeler was not wrong, and neither was the capacitance
-    arithmetic: the model was right about <i>L</i> and <i>C</i> and wrong about <b>what else sits
-    across <i>C</i></b>, because the schematic draws an ideal capacitor while the bench has a probe,
-    two leads and a breadboard. A prediction is only as good as its definition of the component.
-  </p>
+  <p>One candidate explains the gap alone; every other is a few percent. Wheeler and the capacitance arithmetic were right about <i>L</i> and <i>C</i>, wrong about <b>what else sits across <i>C</i></b>: the schematic draws an ideal capacitor, the bench has probe, leads and breadboard.</p>
 
-  <p>
-    It also explains why the two notebook pages disagreed with each other (§8.6): they were most
-    likely taken with different probe settings, so they were measuring two different tanks. Table R
-    collects the comparison, and <b>L</b> is the one quantity with no bench value at all. A multimeter
-    cannot measure inductance and the lab has no LCR meter, so Wheeler’s 291.5 µH stays a
-    prediction; the only check on it is indirect, through the f<sub>0</sub> that this <i>L</i>
-    predicts.
-  </p>
+  <p>That also explains the §8.6 notebook disagreement: different probe settings meant two different tanks. Table R collects the comparison; <b>L</b> alone has no bench value — no LCR meter — so 291.5 µH stays predicted, checked only indirectly via the f<sub>0</sub> it predicts.</p>
 
   <!-- ================= 7. CHALLENGES ================= -->
   <h2 id="challenges">8 · The journey: what challenged us</h2>
-  <p class="lead">
-    Seven things cost us more time than the circuit did. None of them is in the schematic.
-  </p>
+  <p class="lead">Seven delays — none of them in the schematic.</p>
 
   <h3>8.1 · Seventy-five turns that must not touch — or cross</h3>
-  <p>
-    The coil is the one part of M1 that nobody can buy. Seventy-five turns of 0.3 mm enamelled wire on
-    a 50 mm PVC pipe, close-wound: the turns touch each other, but they never cross. Both mistakes are
-    quiet. A crossed turn makes the winding longer and the inductance lower; a gap does the reverse.
-    Neither announces itself until the measured f<sub>0</sub> refuses to match Wheeler — and by then
-    the coil is wound, taped and soldered.
-  </p>
-  <p>
-    The number that actually matters is not “75 turns” but <b>the length of the winding</b>, because
-    that is the <i>l</i> in Wheeler’s formula. 75 × 0.3 mm = 22.5 mm only if the wire is perfectly
-    tight; ours measured closer to 25 mm, and that is the value that went into Table 4.
-  </p>
+  <p>The coil cannot be bought: 75 turns of 0.3 mm enamelled wire, close-wound on a 50 mm PVC pipe — touching, never crossing. A crossed turn lengthens the winding and lowers <i>L</i>; a gap does the reverse. Neither shows until measured f<sub>0</sub> refuses to match Wheeler — by then it is taped and soldered.</p>
+  <p>What matters is winding length <i>l</i>, not turn count: 75 × 0.3 mm = 22.5 mm only if perfectly tight; ours measured ≈25 mm — the value used in Table 4.</p>
 
   <h3>8.2 · Enamel that looks scraped but is not</h3>
-  <p>
-    Enamelled wire is insulated on purpose, and the enamel has to come off exactly where the solder
-    goes and nowhere else. The failure is unpleasant because it is invisible: a half-scraped end still
-    shows copper through the transparent film, still looks right, and still reads open on the
-    multimeter. We now test every end for continuity before it goes near the board, and scrape with
-    the flat of the blade while turning the wire rather than digging at one spot.
-  </p>
+  <p>Enamel must come off exactly where solder goes — and nowhere else. A half-scraped end still shows copper through the film, looks right, and reads open. We now continuity-test every end first, and scrape with the flat of the blade while turning the wire.</p>
 
   <h3>8.3 · The probe moved the resonance</h3>
-  <p>
-    This was the surprise of M1. A ×1 probe is not a passive observer: it presents about 100 pF in
-    parallel with whatever it touches. Put that across a 130 pF tuning capacitor and the total
-    capacitance rises by three quarters.
-  </p>
+  <p>A ×1 probe is not passive: it adds ≈100 pF in parallel with whatever it touches. Across a 130 pF tuning capacitor, total <i>C</i> rises by three quarters.</p>
   <div class="eq">f ∝ 1/√C &nbsp;→&nbsp; C × 1.74 &nbsp;→&nbsp; f × 0.76</div>
-  <p>
-    That single factor accounts for the gap between Table 4 and the bench: 819 kHz × 0.76 ≈
-    <b>620 kHz</b>. The fix costs nothing — probe and channel both on <b>×10</b>, and the setting
-    written in the notebook beside every reading. A number without its probe setting is not a
-    measurement.
-  </p>
+  <p>That factor explains Table 4 vs the bench: 819 kHz × 0.76 ≈ <b>620 kHz</b>. Fix: probe and channel both on <b>×10</b>, setting noted beside every reading — a number without its probe setting is not a measurement.</p>
 
   <h3>8.4 · Finding a signal that is barely there</h3>
-  <p>
-    We have no aerial. The “station” is a five-turn loop a few centimetres from our coil, driven at
-    1 V, and the coupling is magnetic and deliberately weak: at resonance TP1 rises to a few volts
-    peak-to-peak, and a centimetre in the wrong place collapses it. The rule we settled on is to fix
-    the loop’s distance and axis <i>first</i>, then sweep frequency — never move both at once, or you
-    cannot tell which change made the difference.
-  </p>
+  <p>No aerial: our “station” is a five-turn loop a few centimetres from the coil, driven at 1 V, magnetically coupled and deliberately weak. At resonance TP1 reaches a few volts peak-to-peak; 1 cm off-axis collapses it. Fix loop distance and axis <i>first</i>, then sweep frequency — never move both at once.</p>
 
   <h3>8.5 · The detector’s dead zone</h3>
-  <p>
-    A germanium 1N60P needs roughly 0.25 – 0.3 V across it before it conducts. Below that, TP3 reads
-    zero however perfect the resonance is: the tank is working and the detector is not. That is why
-    the first rows of Table 6 can sit at zero while the later ones move, and why a dead TP3 is a
-    statement about the diode, not about the coil.
-  </p>
+  <p>A germanium 1N60P needs ≈0.25–0.3 V before it conducts. Below that, TP3 reads zero however perfect the resonance: the tank works, the detector does not. Hence Table 6’s early zeros beside later movement — a dead TP3 indicts the diode, not the coil.</p>
 
   <h3>8.6 · When the notebook disagreed with itself</h3>
-  <p>
-    The most useful hour of M1 was not spent on the bench. Two pages of our own measurements could
-    not both be right: one put f<sub>0</sub> at 620 kHz, the other at 566 kHz; one listed a −3 dB
-    point at 577 kHz — <i>above</i> its own resonance — and called 2.58 V the maximum while the same
-    page recorded 2.72 V elsewhere.
-  </p>
-  <p>
-    The circuit was fine. The record was not. What we took from it is a checking rule we now apply
-    before we blame a component: <b>f<sub>0</sub> is the largest reading in the whole table, not the
-    first large one</b>; the two −3 dB points must sit either side of it, and their mean must land on
-    it. If those three do not agree, the measurement is wrong, and no amount of theory will fix it.
-  </p>
+  <p>Our most useful hour was off the bench. Two notebook pages could not both be right: f<sub>0</sub> 620 vs 566 kHz; a −3 dB point at 577 kHz — <i>above</i> its own resonance — and “2.58 V maximum” beside 2.72 V recorded elsewhere on the same page.</p>
+  <p>The circuit was fine; the record was not. Our rule, before blaming any component: <b>f<sub>0</sub> is the largest reading in the whole table, not the first large one</b>; the −3 dB points must flank it and average to it. If those disagree, the measurement is wrong — no theory fixes it.</p>
 
   <h3>8.7 · Why the sound card could not do this job</h3>
-  <p>
-    LAB2 asked whether a sound card could stand in for our generator and our scope. Ours covers
-    20 Hz – 20 kHz; the band starts at 560 kHz, twenty-eight times higher. For a laptop the answer is
-    simply no.
-  </p>
-  <p>
-    A microcontroller is a different argument. Teams around us ran an <b>ESP8266 (NodeMCU)</b> as
-    <i>both</i> the signal source and the oscilloscope, and it works because nothing in it is tied to
-    audio rates. For our own measurements we stayed with the lab’s generator and the RIGOL DS1052E:
-    a real scope shows the waveform <i>while</i> you turn the capacitor, which is how resonance gets
-    found at all. The lesson is not that one tool is better — it is that the 20 kHz limit belongs to
-    the sound card, not to the measurement.
-  </p>
+  <p>Could a sound card replace our generator and scope? Ours covers 20 Hz–20 kHz; the band starts at 560 kHz, twenty-eight times higher. For a laptop, simply no.</p>
+  <p>A microcontroller is different: nearby teams ran an <b>ESP8266 (NodeMCU)</b> as <i>both</i> source and oscilloscope — nothing there is tied to audio rates. We stayed with the lab generator and <b>RIGOL DS1052E</b>, which shows the waveform <i>while</i> tuning, how resonance is found. The 20 kHz limit belongs to the sound card, not the measurement.</p>
 
   <div class="callout callout--muted">
     <div class="callout__title">What we would do differently</div>
-    <p>
-      One page, one session, one probe setting for the whole of Table 5 — and the loop clamped in
-      place before the first sweep. Most of §8.6 would then never have happened.
-    </p>
+    <p>One page, one session, one probe setting for all of Table 5; loop clamped before the first sweep. Most of §8.6 would never have happened.</p>
   </div>
 
-  <figure>
+  <figure class="reveal">
     <svg viewBox="0 0 760 400" role="img" aria-label="Step-by-step checklist illustration showing the M1 journey from coil to detector." style="width:100%;height:auto;display:block">
       <rect x="20" y="20" width="720" height="360" rx="12" fill="#fbfcfd" stroke="#dde3ea"/>
       <circle cx="60" cy="80" r="16" fill="#0b6e6e"/><text x="60" y="87" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">1</text>
@@ -1191,6 +1083,7 @@
 
 <script src="js/sim.js" defer></script>
 <script src="js/toc.js" defer></script>
+<script src="js/reveal.js" defer></script>
 <script src="js/theme.js" defer></script>
 </body>
 </html>
