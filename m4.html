@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="radio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#16110d">
 <title>M4 · The signal meter — Our Medium-Wave Radio</title>
 <meta name="description" content="Milestone 4 of our medium-wave AM radio: board 1′ detector DC (LEVEL) smoothed, zeroed, amplified ×11 and compared against four ladder thresholds, so four LEDs climb as we tune into a station. Predictions, build steps, measurements and challenges.">
 <meta property="og:title" content="M4 · The signal meter — Our Medium-Wave Radio">
@@ -30,7 +29,6 @@
       <a href="m3.html">M3 · Speaker</a>
       <a href="m4.html" class="is-active" aria-current="page">M4 · Meter</a>
       <a href="finale.html">Finale · Box</a>
-      <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
     </div>
   </div>
 </nav>
@@ -51,7 +49,7 @@
       <span><b>Lab</b> LAB4 · Part B</span>
       <span><b>Team</b> Mahmoud Mazen · Kareem Fareed · Jana Gamal</span>
       <span><b>Checkpoint 2</b> · Wed 16 December 2026</span>
-      <span><b>Grader</b> Dr. Asem Alaa (all groups)</span>
+      <span><b>Supervised by</b> Dr. Asem Alaa · TAs Sara Habo · Mikhail Nady Daoud</span>
     </div>
   <div class="bigstats reveal">
     <div class="bigstat"><span class="bigstat__num">18 mV</span><span class="bigstat__lbl">LEVEL rise → LED<sub>1</sub></span><span class="bigstat__sub">hand calculation, Table 5</span></div>
@@ -59,7 +57,7 @@
     <div class="bigstat"><span class="bigstat__num">×11</span><span class="bigstat__lbl">LEVEL → <i>v<sub>M</sub></i> gain</span><span class="bigstat__sub">above the zero V<sub>Z</sub></span></div>
     <div class="bigstat bigstat--amber"><span class="bigstat__num">+1.91 V</span><span class="bigstat__lbl"><i>v<sub>M</sub></i> drift if zero came from cells</span><span class="bigstat__sub">the red LED avoids it</span></div>
   </div>
-    <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted / estimated</span></p>
+    <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted</span></p>
   </header>
   <figure class="hero-visual reveal">
     <svg viewBox="0 0 880 300" role="img" aria-label="LEVEL rising in steps as a station is tuned in, crossing four thresholds that light LEDs 1 to 4 at rises of 18, 55, 136 and 278 millivolts." style="width:100%;height:auto;display:block">

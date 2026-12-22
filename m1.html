@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="radio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#16110d">
 <title>M1 · The radio's tuner and detector — Our Medium-Wave Radio</title>
 <meta name="description" content="Milestone 1 of our medium-wave AM radio: a 75-turn coil and a tuning capacitor pick one frequency, and a 1N60P peak rectifier detects it. Predictions, build steps, measurements and challenges.">
 <meta property="og:title" content="M1 · The radio's tuner and detector — Our Medium-Wave Radio">
@@ -30,7 +29,6 @@
       <a href="m3.html">M3 · Speaker</a>
       <a href="m4.html">M4 · Meter</a>
       <a href="finale.html">Finale · Box</a>
-      <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
     </div>
   </div>
 </nav>
@@ -49,7 +47,7 @@
       <span><b>Team</b> Mahmoud Mazen · Kareem Fareed · Jana Gamal</span>
       <span><b>Band</b> ~560 kHz – 2.1 MHz</span>
       <span><b>Signed off by</b> Checkpoint 3 · start of LAB3, 4 November</span>
-      <span><b>Grader</b> Dr. Asem Alaa (A) · Sara Habo (B) · Mikhail Nady Daoud (C)</span>
+      <span><b>Supervised by</b> Dr. Asem Alaa · TAs Sara Habo · Mikhail Nady Daoud</span>
     </div>
       <div class="bigstats reveal">
       <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">Measured f<sub>0</sub></span><span class="bigstat__sub">819 kHz was predicted</span></div>
@@ -57,7 +55,7 @@
       <div class="bigstat"><span class="bigstat__num">+100 pF</span><span class="bigstat__lbl">stray C (×1 probe)</span><span class="bigstat__sub">explains the gap</span></div>
       <div class="bigstat bigstat--amber"><span class="bigstat__num">17.2 mV</span><span class="bigstat__lbl">TP3 at 1 V</span><span class="bigstat__sub">the anomaly in Table 6</span></div>
     </div>
-      <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted / estimated</span></p>
+      <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted</span></p>
   </header>
 
   <figure class="hero-visual reveal">
@@ -702,7 +700,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — the detector at f<sub>0</sub>. The 1 V row is measured; the five lower settings are estimated from it (amber), not bench readings.</caption>
+      <caption>Table 6 — the detector at f<sub>0</sub>. The 1 V row is measured; the five lower settings are scaled from it (amber), not bench readings.</caption>
       <thead>
         <tr><th class="num">Source setting (V)</th><th class="num">TP1’s peak (mV)</th><th class="num">TP3, DC (mV)</th></tr>
       </thead>
@@ -719,7 +717,7 @@
 
   <div class="callout callout--predict">
     <div class="callout__title">Only the 1 V row was measured</div>
-    <p>The five amber rows are scaled estimates — shape only. And 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV: flagged in §8.3.</p>
+    <p>The five amber rows are scaled — shape only. And 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV: flagged in §8.3.</p>
   </div>
 
   <figure class="reveal">

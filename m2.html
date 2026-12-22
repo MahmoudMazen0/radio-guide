@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="radio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f141b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#16110d">
 <title>M2 · The radio's amplifier — Our Medium-Wave Radio</title>
 <meta name="description" content="Milestone 2 of our medium-wave AM radio: two 2N3904 common-emitter stages amplify the station at radio frequency before a second detector — about 1000× gain from a 6-turn link coil. Predictions, build steps, measurements and challenges.">
 <meta property="og:title" content="M2 · The radio's amplifier — Our Medium-Wave Radio">
@@ -30,7 +29,6 @@
       <a href="m3.html">M3 · Speaker</a>
       <a href="m4.html">M4 · Meter</a>
       <a href="finale.html">Finale · Box</a>
-      <button type="button" class="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle theme">◐</button>
     </div>
   </div>
 </nav>
@@ -51,7 +49,7 @@
       <span><b>Team</b> Mahmoud Mazen · Kareem Fareed · Jana Gamal</span>
       <span><b>Band</b> 531 kHz – 1.6 MHz</span>
       <span><b>Checkpoint 3</b> Sunday 15 November 2026</span>
-      <span><b>M2 grader</b> Mikhail Nady Daoud (A) · Dr. Asem Alaa (B) · Sara Habo (C)</span>
+      <span><b>Supervised by</b> Dr. Asem Alaa · TAs Sara Habo · Mikhail Nady Daoud</span>
     </div>
   </header>
 
@@ -176,7 +174,7 @@
   <div class="eq">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> ≈ <b>42 mS</b> &nbsp;→&nbsp; one stage alone: |−g<sub>m</sub>R<sub>C</sub>| ≈ <b>85</b></div>
 
   <p>
-    Two unloaded stages would reach 85 × 85 ≈ 7200. Loading and R<sub>F</sub> feedback pull that down: expect <b>a few hundred to about a thousand</b> from IN to TP2, falling slowly with frequency — Table 5’s hand row (amber estimate).
+    Two unloaded stages would reach 85 × 85 ≈ 7200. Loading and R<sub>F</sub> feedback pull that down: expect <b>a few hundred to about a thousand</b> from IN to TP2, falling slowly with frequency — Table 5’s hand row (amber).
   </p>
 
   <div class="sim" id="bias-widget">
@@ -248,7 +246,7 @@
   </p>
     <div class="table-wrap">
       <table>
-        <caption>Hand sweep at V<sub>R</sub> = 3.52 V (estimates, not measurements).</caption>
+        <caption>Hand sweep at V<sub>R</sub> = 3.52 V (hand values, not measurements).</caption>
         <thead><tr><th scope="col" class="num">β</th><th scope="col" class="num">V<sub>C</sub> (V)</th></tr></thead>
         <tbody>
           <tr class="is-est"><td class="num">100</td><td class="num">1.63</td></tr>
@@ -462,12 +460,12 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — gain from IN to TP2, generator at 0.1 V, potentiometer fully up. Hand values are estimates (amber).</caption>
+      <caption>Table 5 — gain from IN to TP2, generator at 0.1 V, potentiometer fully up. Hand values (amber).</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col" class="num">531 kHz</th><th scope="col" class="num">1 MHz</th><th scope="col" class="num">1.6 MHz</th></tr>
       </thead>
       <tbody>
-        <tr class="is-est"><td>Hand (estimate)</td><td class="num">~1100</td><td class="num">~1000</td><td class="num">~850</td></tr>
+        <tr class="is-est"><td>Hand</td><td class="num">~1100</td><td class="num">~1000</td><td class="num">~850</td></tr>
         <tr><td>Qucs-S (AC simulation)</td><td class="num">1450</td><td class="num">1150</td><td class="num">863</td></tr>
         <tr><td><b>Measured</b></td><td class="num"><b>1293.02</b></td><td class="num"><b>1034.09</b></td><td class="num"><b>769.36</b></td></tr>
       </tbody>
@@ -480,7 +478,7 @@
   </p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 400" role="img" aria-label="Line chart of Table 5 gain from IN to TP2 at 531 kilohertz, 1 megahertz and 1.6 megahertz. Measured gain in teal falls from 1293 to 1034 to 769. Qucs-S simulation in grey falls from 1450 to 1150 to 863, about 11 to 12 percent above measured. Hand estimates in amber dashed fall from about 1100 to 1000 to 850." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 400" role="img" aria-label="Line chart of Table 5 gain from IN to TP2 at 531 kilohertz, 1 megahertz and 1.6 megahertz. Measured gain in teal falls from 1293 to 1034 to 769. Qucs-S simulation in grey falls from 1450 to 1150 to 863, about 11 to 12 percent above measured. Hand values in amber dashed fall from about 1100 to 1000 to 850." style="width:100%;height:auto;display:block">
       <rect x="72" y="28" width="652" height="320" fill="#fbfcfd" stroke="#dde3ea"/>
       <line x1="72" y1="348" x2="724" y2="348" stroke="#9aa4b1"/>
       <line x1="72" y1="188" x2="724" y2="188" stroke="#eef1f5"/>
@@ -505,7 +503,7 @@
       <text x="20" y="188" text-anchor="middle" font-size="13" fill="#1a2029" transform="rotate(-90 20 188)">gain (×)</text>
     </svg>
     <figcaption>
-      Figure 5 — Table 5 as a picture: measured (teal), Qucs-S (grey) and the hand estimate (amber,
+      Figure 5 — Table 5 as a picture: measured (teal), Qucs-S (grey) and the hand values (amber,
       dashed). The simulation sits ~11–12% high; all three fall towards 1.6 MHz.
     </figcaption>
   </figure>
@@ -595,7 +593,7 @@
   </figure>
 
 <div class="callout callout--predict">
-    <div class="callout__title">Hand estimate for Table 6 — estimate, not measurement</div>
+    <div class="callout__title">Hand values for Table 6 — predicted, not measured</div>
     <p>Using ~1000× to TP2 and a 0.3 V diode threshold: TP2/TP3 ≈ 250/100, 520/260, 800/500, 1000/700,
     1100/820 and 1180/920 mV. Measured TP2 tracks this until clipping; measured TP3 sits lower at small
     inputs, where the diode is only just turning on. <b>Not</b> mixed into Table 6.</p>
@@ -612,14 +610,14 @@
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Table 7 — M1 and M2 on the test loop. Only hand estimates so far (amber); the measured row awaits the bench.</caption>
+      <caption>Table 7 — M1 and M2 on the test loop. Only hand values so far (amber); the measured row awaits the bench.</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col" class="num">Tuned to (kHz)</th><th scope="col" class="num">Loop distance for 10 mV rise (cm)</th><th scope="col" class="num">Potentiometer setting</th></tr>
       </thead>
       <tbody>
-        <tr class="is-est"><td>Hand (estimate)</td><td class="num">531</td><td class="num">~40</td><td class="num">~70%</td></tr>
-        <tr class="is-est"><td>Hand (estimate)</td><td class="num">1000</td><td class="num">~45</td><td class="num">~75%</td></tr>
-        <tr class="is-est"><td>Hand (estimate)</td><td class="num">1600</td><td class="num">~35</td><td class="num">~80%</td></tr>
+        <tr class="is-est"><td>Hand</td><td class="num">531</td><td class="num">~40</td><td class="num">~70%</td></tr>
+        <tr class="is-est"><td>Hand</td><td class="num">1000</td><td class="num">~45</td><td class="num">~75%</td></tr>
+        <tr class="is-est"><td>Hand</td><td class="num">1600</td><td class="num">~35</td><td class="num">~80%</td></tr>
         <tr><td>Qucs-S</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
         <tr><td><b>Measured</b></td><td class="num todo">to fill</td><td class="num todo">to fill</td><td class="num todo">to fill</td></tr>
       </tbody>
@@ -641,7 +639,7 @@
     <div class="bigstat"><span class="bigstat__num">2.27 mA</span><span class="bigstat__lbl">supply current</span><span class="bigstat__sub">hand 2.14 mA</span></div>
     <div class="bigstat"><span class="bigstat__num">940 mV</span><span class="bigstat__lbl">TP3 rise at 1 V gen</span><span class="bigstat__sub">Table 6</span></div>
   </div>
-  <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted / estimated</span></p>
+  <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted</span></p>
 
 
   <div class="table-wrap">
