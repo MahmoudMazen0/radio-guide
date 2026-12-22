@@ -1051,6 +1051,15 @@ table th { background: var(--surface-2); text-transform: uppercase; font-size: 0
 .tune-nav a { color: var(--neon); font-weight: 700; text-decoration: none !important; }
 .tune-nav a:hover { text-decoration: underline !important; }
 
+/* M1 bench block (Bench/Schematic tabs) */
+.bench-block { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 1rem; margin: 1rem 0; }
+.bench-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; }
+.bench-tabs button { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 8px 8px 0 0; padding: 0.45rem 1.1rem; cursor: pointer; font: inherit; font-weight: 700; }
+.bench-tabs button.is-active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.bench-panel[hidden] { display: none; }
+.bench-cap { color: var(--muted); font-size: 0.88rem; margin: 0.6rem 0 0; }
+@media print { .bench-block { border-color: #ccc; } .bench-tabs { display: none; } #schematic-panel { display: none !important; } #bench-panel { display: block !important; } }
+
 @media print { .stage-card, .roadmap__needle { display: none !important; } }
 
 /* ---------- print (proper PDF output) ---------- */

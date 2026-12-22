@@ -65,14 +65,13 @@
   <nav class="toc" id="toc" aria-label="On this page">
     <a href="#overview" data-toc="overview">1 · What M1 does</a>
     <a href="#parts" data-toc="parts">2 · Parts</a>
-    <a href="#predict" data-toc="predict">3 · Predict — Table 4</a>
-    <a href="#simulate" data-toc="simulate">4 · Simulate</a>
-    <a href="#build" data-toc="build">5 · Build</a>
-    <a href="#measure" data-toc="measure">6 · Measure</a>
-    <a href="#results" data-toc="results">7 · Results &amp; error</a>
-    <a href="#challenges" data-toc="challenges">8 · Challenges</a>
-    <a href="#checkpoint" data-toc="checkpoint">9 · Checkpoint 3</a>
-    <a href="#reading" data-toc="reading">10 · M1 in context</a>
+    <a href="#simulate" data-toc="simulate">3 · Simulate</a>
+    <a href="#build" data-toc="build">4 · Build</a>
+    <a href="#measure" data-toc="measure">5 · Measure — Tables 4 to 6</a>
+    <a href="#results" data-toc="results">6 · Results &amp; error</a>
+    <a href="#challenges" data-toc="challenges">7 · Challenges</a>
+    <a href="#checkpoint" data-toc="checkpoint">8 · Checkpoint 3</a>
+    <a href="#reading" data-toc="reading">9 · M1 in context</a>
   </nav>
 
   <!-- ================= 1. OVERVIEW ================= -->
@@ -117,68 +116,153 @@
     </table>
   </div>
 
-  <!-- ================= 3. PREDICT ================= -->
-  <h2 id="predict">3 · Predict — Table 4</h2>
+    <!-- ================= 3. SIMULATE ================= -->
+  <h2 id="simulate">3 · Simulate — the tank, live</h2>
+  <p>A poor tank dies in a cycle or two; a good one rings for Q / π cycles.</p>
 
-  <p>Wheeler’s formula gives a single-layer coil’s inductance in microhenries, with <i>n</i> its turns and
-       <i>d</i>, <i>l</i> its diameter and length in millimetres:</p>
+  <div class="bench-block">
+    <div class="bench-tabs" role="tablist" aria-label="Tank views">
+      <button type="button" class="is-active" data-bench-tab="bench" onclick="window.__benchTab&&window.__benchTab('bench')">Bench</button>
+      <button type="button" data-bench-tab="schematic" onclick="window.__benchTab&&window.__benchTab('schematic')">Schematic</button>
+    </div>
+    <div id="bench-panel" class="bench-panel">
+      <svg viewBox="0 0 880 575" role="img" aria-label="Bench drawing: a generator at 817.6 kilohertz drives a five-turn test loop a few centimetres from the 75-turn tank coil with a 20 to 280 picofarad tuning capacitor. TP1 sits on the tank, a 1N60P diode feeds TP3, then 3.3 nanofarads and 15 kilohms to ground. Below, a tuning dial shows 817.6 kilohertz inside our band from 557 kilohertz to 2.08 megahertz." style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="880" height="540" style="fill:var(--svg-bg)"/>
+        <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+          <rect x="28" y="150" width="160" height="118" rx="12" style="fill:var(--surface-2);stroke:var(--border)" stroke-width="2"/>
+          <path d="M55,195 q11,-20 22,0 t22,0 t22,0 t22,0" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+          <text x="108" y="242" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--svg-ink)">817.6 kHz</text>
+          <text x="108" y="292" text-anchor="middle" font-size="13" style="fill:var(--svg-mut)">generator</text>
+          <circle cx="198" cy="185" r="6" fill="#ef4444"/>
+          <circle cx="198" cy="225" r="6" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2"/>
+          <path d="M198,185 L234,172 q14,8 0,17 q-14,9 0,17 q14,8 0,17 L198,225" fill="none" style="stroke:var(--svg-ink)" stroke-width="3" stroke-linecap="round"/>
+          <text x="293" y="192" text-anchor="middle" font-size="12" style="fill:var(--svg-mut)">a few cm</text>
+          <line x1="268" y1="205" x2="318" y2="205" style="stroke:var(--svg-mut)" stroke-width="2"/>
+          <polygon points="318,205 308,200 308,210" style="fill:var(--svg-mut)"/>
+          <polygon points="268,205 278,200 278,210" style="fill:var(--svg-mut)"/>
+          <text x="245" y="268" text-anchor="middle" font-size="13" style="fill:var(--svg-mut)">test loop · 5 turns</text>
 
-  <div class="eq">L ≈ d² n² / (457 d + 1016 l) &nbsp;[µH]</div>
+          <rect x="332" y="140" width="200" height="84" rx="6" fill="none" style="stroke:var(--svg-ink)" stroke-width="2"/>
+          <path d="M348,140 v84 M364,140 v84 M380,140 v84 M396,140 v84 M412,140 v84 M428,140 v84 M444,140 v84 M460,140 v84 M476,140 v84 M492,140 v84 M508,140 v84" style="stroke:var(--accent-2)" stroke-width="5" opacity="0.85"/>
+          <text x="432" y="248" text-anchor="middle" font-size="14" style="fill:var(--svg-ink)">L · 75 turns, 50 mm</text>
+          <text x="432" y="270" text-anchor="middle" font-size="14" style="fill:var(--svg-ink)">C · 20–280 pF</text>
+          <line x1="432" y1="224" x2="432" y2="300" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
 
-  <p>Our coil: <b>n = 75</b> turns, close-wound on the 50 mm pipe, so <b>d = 50 mm</b> and <b>l ≈ 25 mm</b>.</p>
+          <path d="M532,140 V105 H820" fill="none" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <circle cx="575" cy="105" r="7" fill="#22c55e"/>
+          <text x="575" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#22c55e">TP1</text>
+          <rect x="650" y="93" width="58" height="24" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2"/>
+          <polygon points="658,99 658,111 678,105" style="fill:var(--svg-ink)"/>
+          <line x1="692" y1="97" x2="692" y2="113" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <text x="679" y="82" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--svg-ink)">1N60P</text>
+          <circle cx="745" cy="105" r="7" fill="#22c55e"/>
+          <text x="745" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#22c55e">TP3</text>
 
-  <ol class="steps">
-    <li><b>Inductance</b>
-      <div class="eq">
-        L ≈ (50² × 75²) / (457 × 50 + 1016 × 25)<br>
-        &nbsp;&nbsp;= 14 062 500 / (22 850 + 25 400) = 14 062 500 / 48 250<br>
-        &nbsp;&nbsp;≈ <b>291.5 µH</b>
-      </div>
-    </li>
-    <li><b>Capacitance for 819 kHz</b> — from f<sub>0</sub> = 1 / (2π√(LC)):
-      <div class="eq">
-        C = 1 / (4π² f<sub>0</sub>² L) = 1 / (4π² × (819×10³)² × 291.5×10⁻⁶) ≈ <b>129.6 pF</b>
-      </div>
-    </li>
-    <li><b>The ends of the capacitor’s range</b> — f = 1 / (2π√(LC)), so f ∝ 1/√C:
-      <div class="eq">
-        f(280 pF) = 819 × √(129.6 / 280) ≈ <b>557 kHz</b><br>
-        f(20 pF) &nbsp;= 819 × √(129.6 / 20) &nbsp;≈ <b>2.08 MHz</b>
-      </div>
-      (The statement’s own band, “about 560 kHz to 2.1 MHz”, agrees.)
-    </li>
-    <li><b>The detector’s time constant</b>:
-      <div class="eq">RC = 15 kΩ × 3.3 nF = 4.95×10⁻⁵ s ≈ <b>49.5 µs</b></div>
-    </li>
-  </ol>
+          <line x1="575" y1="105" x2="575" y2="215" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <rect x="532" y="215" width="86" height="86" rx="10" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2"/>
+          <circle cx="575" cy="258" r="26" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2"/>
+          <line x1="575" y1="258" x2="589" y2="240" style="stroke:var(--svg-ink)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="575" y1="301" x2="575" y2="300" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
 
-  <div class="table-wrap">
-    <table>
-      <caption>Table 4 — M1’s hand values: the coil of 75 turns, the tuning capacitor from 20 pF to 280 pF, and the detector.</caption>
-      <thead>
-        <tr>
-          <th class="num">L (µH)</th>
-          <th class="num">C for 819 kHz (pF)</th>
-          <th class="num">f at 280 pF (kHz)</th>
-          <th class="num">f at 20 pF (MHz)</th>
-          <th class="num">RC (µs)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="num">291.5</td>
-          <td class="num">129.6</td>
-          <td class="num">557</td>
-          <td class="num">2.08</td>
-          <td class="num">49.5</td>
-        </tr>
-      </tbody>
-    </table>
+          <line x1="745" y1="105" x2="745" y2="182" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <circle cx="745" cy="200" r="18" fill="#b45309" style="stroke:var(--svg-ink)" stroke-width="2"/>
+          <text x="718" y="205" text-anchor="end" font-size="13" style="fill:var(--svg-ink)">3.3 nF</text>
+          <line x1="745" y1="218" x2="745" y2="300" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+
+          <line x1="820" y1="105" x2="820" y2="150" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <rect x="808" y="150" width="24" height="70" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2"/>
+          <line x1="808" y1="170" x2="832" y2="170" stroke="#ef4444" stroke-width="5"/>
+          <line x1="808" y1="184" x2="832" y2="184" stroke="#22c55e" stroke-width="5"/>
+          <line x1="808" y1="198" x2="832" y2="198" stroke="#eab308" stroke-width="5"/>
+          <text x="842" y="190" font-size="13" style="fill:var(--svg-ink)">15 kΩ</text>
+          <line x1="820" y1="220" x2="820" y2="300" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+
+          <line x1="332" y1="300" x2="832" y2="300" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <line x1="414" y1="310" x2="450" y2="310" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="422" y1="318" x2="442" y2="318" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="428" y1="326" x2="436" y2="326" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+
+          <text x="440" y="408" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" style="fill:var(--svg-ink)">TUNING DIAL · OUR BAND</text>
+          <path d="M205,535 A235,235 0 0 1 675,535" fill="none" style="stroke:var(--svg-axis)" stroke-width="3"/>
+          <line x1="205" y1="535" x2="190" y2="535" style="stroke:var(--svg-axis)" stroke-width="3"/>
+          <line x1="260" y1="384" x2="250" y2="396" style="stroke:var(--svg-axis)" stroke-width="3"/>
+          <line x1="440" y1="300" x2="440" y2="282" style="stroke:var(--svg-axis)" stroke-width="3"/>
+          <line x1="620" y1="384" x2="630" y2="396" style="stroke:var(--svg-axis)" stroke-width="3"/>
+          <line x1="675" y1="535" x2="690" y2="535" style="stroke:var(--svg-axis)" stroke-width="3"/>
+          <text x="128" y="528" font-size="14" style="fill:var(--svg-mut)">557.1 kHz</text>
+          <text x="208" y="408" font-size="14" style="fill:var(--svg-mut)">774.8 kHz</text>
+          <text x="440" y="292" text-anchor="middle" font-size="14" style="fill:var(--svg-mut)">1.08 MHz</text>
+          <text x="598" y="408" font-size="14" style="fill:var(--svg-mut)">1.50 MHz</text>
+          <text x="700" y="528" font-size="14" style="fill:var(--svg-mut)">2.08 MHz</text>
+          <line x1="440" y1="535" x2="332" y2="372" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="round"/>
+          <text x="440" y="498" text-anchor="middle" font-size="36" font-weight="800" style="fill:var(--accent)">817.6 kHz</text>
+          <circle cx="440" cy="538" r="7" style="fill:var(--accent)"/>
+        </g>
+      </svg>
+    </div>
+    <div id="schematic-panel" class="bench-panel" hidden>
+      <svg viewBox="0 0 880 300" role="img" aria-label="Schematic: generator through a five-turn test loop into the parallel tank (75-turn coil in parallel with the 20 to 280 picofarad tuning capacitor) at TP1; a 1N60P diode feeds TP3, where 3.3 nanofarads in parallel with 15 kilohms goes to ground." style="width:100%;height:auto;display:block">
+        <rect x="0" y="0" width="880" height="300" style="fill:var(--svg-bg)"/>
+        <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+          <rect x="24" y="100" width="120" height="84" rx="10" style="fill:var(--surface-2);stroke:var(--border)" stroke-width="2"/>
+          <path d="M44,136 q9,-16 18,0 t18,0 t18,0" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+          <text x="84" y="168" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--svg-ink)">817.6 kHz</text>
+          <line x1="144" y1="122" x2="196" y2="122" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="144" y1="162" x2="196" y2="162" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <path d="M196,122 q10,10 0,20 q-10,10 0,20" fill="none" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="206" y1="142" x2="268" y2="142" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="268" y1="142" x2="268" y2="102" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="206" y1="162" x2="268" y2="162" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <text x="237" y="182" text-anchor="middle" font-size="12" style="fill:var(--svg-mut)">test loop · 5 turns</text>
+
+          <line x1="268" y1="102" x2="700" y2="102" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="268" y1="250" x2="832" y2="250" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <circle cx="340" cy="102" r="6" fill="#22c55e"/>
+          <text x="340" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#22c55e">TP1</text>
+
+          <line x1="410" y1="102" x2="410" y2="128" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <path d="M410,128 a16,16 0 0 1 0,32 a16,16 0 0 1 0,32 a16,16 0 0 1 0,32" fill="none" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="410" y1="224" x2="410" y2="250" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <text x="390" y="165" text-anchor="end" font-size="14" style="fill:var(--svg-ink)">L · 75 turns</text>
+
+          <line x1="500" y1="102" x2="500" y2="148" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="472" y1="152" x2="528" y2="152" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <line x1="472" y1="166" x2="528" y2="166" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <line x1="500" y1="166" x2="500" y2="250" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="484" y1="182" x2="520" y2="150" style="stroke:var(--accent-2)" stroke-width="2.5"/>
+          <polygon points="520,150 514,160 524,160" style="fill:var(--accent-2)"/>
+          <text x="500" y="205" text-anchor="middle" font-size="14" style="fill:var(--svg-ink)">C · 20–280 pF</text>
+
+          <polygon points="712,90 712,114 736,102" style="fill:var(--svg-ink)"/>
+          <line x1="747" y1="92" x2="747" y2="112" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <line x1="700" y1="102" x2="712" y2="102" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="747" y1="102" x2="832" y2="102" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <text x="729" y="84" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--svg-ink)">1N60P</text>
+          <circle cx="790" cy="102" r="6" fill="#22c55e"/>
+          <text x="790" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#22c55e">TP3</text>
+
+          <line x1="790" y1="102" x2="790" y2="140" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="766" y1="144" x2="814" y2="144" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <line x1="766" y1="158" x2="814" y2="158" style="stroke:var(--svg-ink)" stroke-width="3"/>
+          <line x1="790" y1="158" x2="790" y2="250" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <text x="756" y="155" text-anchor="end" font-size="13" style="fill:var(--svg-ink)">3.3 nF</text>
+
+          <line x1="832" y1="102" x2="832" y2="150" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <path d="M832,150 l-12,10 24,10 -24,10 24,10 -12,10" fill="none" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="832" y1="200" x2="832" y2="250" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <text x="876" y="180" text-anchor="end" font-size="13" style="fill:var(--svg-ink)">15 kΩ</text>
+
+          <line x1="482" y1="260" x2="518" y2="260" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="489" y1="268" x2="511" y2="268" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+          <line x1="495" y1="276" x2="505" y2="276" style="stroke:var(--svg-ink)" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+    <p class="bench-cap">The bench as built: generator → 5-turn test loop → 75-turn tank (L) with the variable capacitor (C), detector 1N60P into TP3, RC = 3.3 nF + 15 kΩ to ground. The dial shows where resonance sits in our band.</p>
   </div>
 
-  <!-- ================= 4. SIMULATE ================= -->
-  <h2 id="simulate">4 · Simulate — the tank, live</h2>
-  <p>The hand values above, run live: a parallel <i>LC</i> driven by the current the test loop induces, in your browser. Move the sliders and watch resonance move.</p>
+
+  <p>Run the hand values live: a parallel <i>LC</i> driven by the current the test loop induces, in your browser. Move the sliders and watch resonance move.</p>
 
   <div class="sim">
     <div class="sim__head">
@@ -463,7 +547,7 @@
     </div>
   </div>
 
-  <h2 id="build">5 · Build</h2>
+  <h2 id="build">4 · Build</h2>
 
   <ol class="steps">
     <li><b>Wind the coil.</b> Tape the wire’s start to the pipe, wind <b>75 turns side by side</b> with no gaps
@@ -559,10 +643,71 @@
       <figcaption>The detector on the breadboard — tank, diode, 15 kΩ and 3.3 nF at TP3.</figcaption>
     </figure>
 
-  <!-- ================= 6. MEASURE ================= -->
-  <h2 id="measure">6 · Measure</h2>
+    <!-- ================= 5. MEASURE ================= -->
+  <h2 id="measure">5 · Measure — Tables 4 to 6</h2>
 
-  <h3>6.1 · Resonance and bandwidth → Table 5</h3>
+  <h3>Hand values</h3>
+
+
+  <p>Wheeler’s formula gives a single-layer coil’s inductance in microhenries, with <i>n</i> its turns and
+       <i>d</i>, <i>l</i> its diameter and length in millimetres:</p>
+
+  <div class="eq">L ≈ d² n² / (457 d + 1016 l) &nbsp;[µH]</div>
+
+  <p>Our coil: <b>n = 75</b> turns, close-wound on the 50 mm pipe, so <b>d = 50 mm</b> and <b>l ≈ 25 mm</b>.</p>
+
+  <ol class="steps">
+    <li><b>Inductance</b>
+      <div class="eq">
+        L ≈ (50² × 75²) / (457 × 50 + 1016 × 25)<br>
+        &nbsp;&nbsp;= 14 062 500 / (22 850 + 25 400) = 14 062 500 / 48 250<br>
+        &nbsp;&nbsp;≈ <b>291.5 µH</b>
+      </div>
+    </li>
+    <li><b>Capacitance for 819 kHz</b> — from f<sub>0</sub> = 1 / (2π√(LC)):
+      <div class="eq">
+        C = 1 / (4π² f<sub>0</sub>² L) = 1 / (4π² × (819×10³)² × 291.5×10⁻⁶) ≈ <b>129.6 pF</b>
+      </div>
+    </li>
+    <li><b>The ends of the capacitor’s range</b> — f = 1 / (2π√(LC)), so f ∝ 1/√C:
+      <div class="eq">
+        f(280 pF) = 819 × √(129.6 / 280) ≈ <b>557 kHz</b><br>
+        f(20 pF) &nbsp;= 819 × √(129.6 / 20) &nbsp;≈ <b>2.08 MHz</b>
+      </div>
+      (The statement’s own band, “about 560 kHz to 2.1 MHz”, agrees.)
+    </li>
+    <li><b>The detector’s time constant</b>:
+      <div class="eq">RC = 15 kΩ × 3.3 nF = 4.95×10⁻⁵ s ≈ <b>49.5 µs</b></div>
+    </li>
+  </ol>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 4 — M1’s hand values: the coil of 75 turns, the tuning capacitor from 20 pF to 280 pF, and the detector.</caption>
+      <thead>
+        <tr>
+          <th class="num">L (µH)</th>
+          <th class="num">C for 819 kHz (pF)</th>
+          <th class="num">f at 280 pF (kHz)</th>
+          <th class="num">f at 20 pF (MHz)</th>
+          <th class="num">RC (µs)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">291.5</td>
+          <td class="num">129.6</td>
+          <td class="num">557</td>
+          <td class="num">2.08</td>
+          <td class="num">49.5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+
+  <h3>5.1 · Resonance and bandwidth → Table 5</h3>
   <ol class="steps">
     <li>At <b>half travel</b>, find where TP1 (or TP3) peaks: f<sub>0</sub>. At <b>each end</b> of travel, find the peak again — the band ends.</li>
     <li>Back at f<sub>0</sub>, find where TP1 (roughly TP3 DC) falls to <b>0.7× peak</b> below and above f<sub>0</sub>: f<sub>low</sub>, f<sub>high</sub>. Then Q = f<sub>0</sub> / (f<sub>high</sub> − f<sub>low</sub>).</li>
@@ -570,7 +715,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — tank at TP1, test-loop driven. Upper row: Table 4 hand values. Lower row: bench values (×1 probe still on TP1, §8.2).</caption>
+      <caption>Table 5 — tank at TP1, test-loop driven. Upper row: Table 4 hand values. Lower row: bench values (×1 probe still on TP1, §7.2).</caption>
       <thead>
         <tr>
           <th class="num">Band’s low end (kHz)</th>
@@ -606,7 +751,7 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">Where each number in Table 5 comes from</div>
-    <p><b>427 kHz / 0.671 MHz</b>: direct capacitor-end peaks. <b>623 kHz</b>: fitted sweep maximum (TP1 3.48 V at 620 and 621.3 kHz; fit 623.1 ± 0.9 kHz). <b>f<sub>low</sub> / f<sub>high</sub> / Q</b>: same seven points (residuals ≤26 mV, 0.8%); page 2’s symmetry check gives Q = 7.2. Wheeler gives no f<sub>low</sub>, f<sub>high</sub> or Q — hence the dashes. All with the ×1 probe, ≈100 pF included (§8.2); ends and sweep were not one session — re-take the ends on ×10 first.</p>
+    <p><b>427 kHz / 0.671 MHz</b>: direct capacitor-end peaks. <b>623 kHz</b>: fitted sweep maximum (TP1 3.48 V at 620 and 621.3 kHz; fit 623.1 ± 0.9 kHz). <b>f<sub>low</sub> / f<sub>high</sub> / Q</b>: same seven points (residuals ≤26 mV, 0.8%); page 2’s symmetry check gives Q = 7.2. Wheeler gives no f<sub>low</sub>, f<sub>high</sub> or Q — hence the dashes. All with the ×1 probe, ≈100 pF included (§7.2); ends and sweep were not one session — re-take the ends on ×10 first.</p>
   </div>
 
   <figure class="reveal">
@@ -691,7 +836,7 @@
     </figcaption>
   </figure>
 
-  <h3>6.2 · The detector → Table 6</h3>
+  <h3>5.2 · The detector → Table 6</h3>
     <p>
     At f<sub>0</sub>, record TP1’s peak and TP3’s DC at six source settings, from the weakest that moves TP3 to the strongest: 0.05, 0.1, 0.2, 0.3, 0.5 and 1 V.
   </p>
@@ -715,7 +860,7 @@
 
   <div class="callout callout--predict">
     <div class="callout__title">Only the 1 V row is on the bench</div>
-    <p>The five amber rows are scaled — shape only. And 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV: flagged in §8.3.</p>
+    <p>The five amber rows are scaled — shape only. And 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV: flagged in §7.3.</p>
   </div>
 
   <figure class="reveal">
@@ -758,7 +903,7 @@
   </figure>
 
   <!-- ================= 7. RESULTS ================= -->
-  <h2 id="results">7 · Results and approximation error</h2>
+  <h2 id="results">6 · Results and approximation error</h2>
   <p>
     Every approximation error is reported as
     <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (hand − bench) / bench</span>.
@@ -812,7 +957,7 @@
       </g>
     </svg>
     <figcaption>
-    Figure 6 — hand (amber) vs bench (copper), each pair scaled to its hand value; the ×1 probe’s ≈100 pF explains the gap (§8.2).
+    Figure 6 — hand (amber) vs bench (copper), each pair scaled to its hand value; the ×1 probe’s ≈100 pF explains the gap (§7.2).
   </figcaption>
   </figure>
 
@@ -842,13 +987,13 @@
   </p>
 
   <!-- ================= 8. CHALLENGES ================= -->
-  <h2 id="challenges">8 · Challenges</h2>
+  <h2 id="challenges">7 · Challenges</h2>
     <p class="lead">Three delays — none of them in the schematic.</p>
 
-  <h3>8.1 · Wire, turns and enamel</h3>
-  <p>75 turns × 0.3 mm must land tight, side by side, never crossed: a crossing lowers <i>L</i>, a gap raises it, and neither shows until f<sub>0</sub> misses Wheeler. Perfectly tight, <i>l</i> would be 22.5 mm; ours came out ≈25 mm — the value used in §3. Enamel comes off only where solder goes: a half-scraped end looks right and still reads open.</p>
+  <h3>7.1 · Wire, turns and enamel</h3>
+  <p>75 turns × 0.3 mm must land tight, side by side, never crossed: a crossing lowers <i>L</i>, a gap raises it, and neither shows until f<sub>0</sub> misses Wheeler. Perfectly tight, <i>l</i> would be 22.5 mm; ours came out ≈25 mm — the value used in §5. Enamel comes off only where solder goes: a half-scraped end looks right and still reads open.</p>
 
-  <h3>8.2 · The probe moved the resonance</h3>
+  <h3>7.2 · The probe moved the resonance</h3>
   <p>A ×1 probe adds ≈100 pF across whatever it touches. Across 130 pF of tuning <i>C</i> that makes 230 pF, so f drops by √(130/230) ≈ 0.76 — 819 kHz becomes ≈<b>620 kHz</b>. That factor, not Wheeler, explains the bench. The same trap split our notebook: two pages read f<sub>0</sub> 620 vs 566 kHz because the probe setting changed between sessions.</p>
 
   <figure class="reveal">
@@ -881,8 +1026,8 @@
     <div class="rule"><b>f<sub>0</sub> is the largest reading</b><span class="rule__txt">Flanked by its −3 dB points; if they disagree, re-run the sweep.</span></div>
   </div>
 
-  <h3>8.3 · The detector’s dead zone</h3>
-  <p>A 1N60P needs ≈0.25–0.3 V before it conducts: below that TP3 reads zero however perfect the resonance — a dead TP3 indicts the diode, not the coil (Table 6’s early zeros). And the 1 V row still doesn’t add up: 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV (flagged at §6.2).</p>
+  <h3>7.3 · The detector’s dead zone</h3>
+  <p>A 1N60P needs ≈0.25–0.3 V before it conducts: below that TP3 reads zero however perfect the resonance — a dead TP3 indicts the diode, not the coil (Table 6’s early zeros). And the 1 V row still doesn’t add up: 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV (flagged at §5.2).</p>
 
   <h3>Troubleshooting — what to check when it does not work</h3>
   <div class="table-wrap">
@@ -899,7 +1044,7 @@
   </div>
 
   <!-- ================= 9. CHECKPOINT ================= -->
-  <h2 id="checkpoint">9 · Checkpoint 3 — the sign-off</h2>
+  <h2 id="checkpoint">8 · Checkpoint 3 — the sign-off</h2>
   <div class="callout callout--good">
     <div class="callout__title">What the grader wants to see</div>
     <p>By the start of our group’s LAB3 at the latest:</p>
@@ -919,7 +1064,7 @@
   </a>
 
   <!-- ================= 10. READING ================= -->
-  <h2 id="reading">10 · M1 in context</h2>
+  <h2 id="reading">9 · M1 in context</h2>
   <p>Same two circuits elsewhere: ultrasound keeps each echo’s envelope; a cochlear implant powers itself through skin with a tuned coil and diode–capacitor pair; radar envelopes each return; a bank card’s coil is tuned to 13.56 MHz.</p>
   <div class="chips">
     <span class="badge badge--soon">1874 · Braun crystal contact</span>
@@ -946,6 +1091,7 @@
 </footer>
 
 <script src="js/sim.js" defer></script>
+<script src="js/bench.js" defer></script>
 <script src="js/toc.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/theme.js" defer></script>
