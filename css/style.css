@@ -1084,6 +1084,78 @@ body.page-home .nav__inner, body.page-home .footer__inner { max-width: var(--max
 .radio3d__status { flex-basis: 100%; color: var(--muted); font-size: 0.82rem; min-height: 1.1em; }
 .radio3d__cap { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 0.5rem; }
 
+/* ---------- bespoke instrument chrome ---------- */
+.bigstat__num, .freq-strip, .hero__kicker, td.num, th.num, .tune-nav, .roadmap__ruler, .roadmap__card span, .stage-link, .case-kicker {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+h2 { text-transform: uppercase; letter-spacing: 0.01em; }
+.page-head {
+  background: var(--glass-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 16px; padding: 1.3rem 1.4rem;
+  box-shadow: var(--shadow), 0 0 26px var(--neon-glow);
+}
+table th { background: var(--surface-2); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+.bench-grid {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* hero platform */
+.hero2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2rem; align-items: center; margin: 0.5rem 0 1.5rem; }
+.hero2__text h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); text-transform: uppercase; line-height: 1.05; margin: 0.4rem 0 0.8rem; }
+.hero2__stats { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; color: var(--muted); margin-top: 1.1rem; }
+.hero2__stats b { color: var(--text); }
+.btn-neon { display: inline-block; background: var(--neon); color: #1a120c !important; font-weight: 800; padding: 0.65rem 1.3rem; border-radius: 999px; margin: 0.4rem 0.5rem 0 0; text-decoration: none !important; box-shadow: 0 0 22px var(--neon-glow); }
+.btn-ghost { display: inline-block; border: 1px solid var(--border); color: var(--text) !important; padding: 0.65rem 1.2rem; border-radius: 999px; font-weight: 700; margin-top: 0.4rem; text-decoration: none !important; background: var(--glass-bg); }
+.hero2 .radio3d { margin: 0; min-width: 0; }
+.stage-wrap { position: relative; }
+.stage-card {
+  position: absolute; z-index: 3; background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border); border-left: 3px solid var(--neon); border-radius: 10px;
+  padding: 0.45rem 0.7rem; font-size: 0.8rem; line-height: 1.35; box-shadow: var(--shadow); max-width: 195px;
+}
+.stage-card b { display: block; font-size: 0.82rem; }
+.stage-card span { color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.sc1 { top: 5%; left: -14px; } .sc2 { top: 30%; right: -14px; } .sc3 { bottom: 25%; left: -14px; } .sc4 { bottom: 5%; right: -14px; }
+@media (max-width: 980px) { .hero2 { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .stage-card { position: static; display: inline-block; margin: 0.35rem 0.3rem 0 0; max-width: none; }
+}
+
+/* dial roadmap */
+.roadmap { margin: 2.2rem 0; }
+.roadmap__ruler { position: relative; display: flex; justify-content: space-between; border-top: 2px solid var(--border); padding-top: 0.5rem; font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.roadmap__ruler span { position: relative; }
+.roadmap__ruler span::before { content: ""; position: absolute; top: -0.5rem; left: 50%; width: 2px; height: 0.5rem; background: var(--neon); }
+.roadmap__needle { position: absolute; top: -9px; left: 0; width: 2px; height: 14px; background: var(--neon); box-shadow: 0 0 10px var(--neon-glow); transition: left 0.12s linear; }
+.roadmap__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; margin-top: 1rem; }
+.roadmap__card { text-decoration: none !important; background: var(--glass-bg); border: 1px solid var(--border); border-top: 3px solid var(--neon); border-radius: 12px; padding: 0.8rem 0.9rem; color: var(--text); }
+.roadmap__card:hover { border-color: var(--neon); box-shadow: 0 8px 24px var(--neon-glow); }
+.roadmap__card b { display: block; margin-bottom: 0.25rem; }
+.roadmap__card span { color: var(--muted); font-size: 0.85rem; }
+
+/* stage cards + case panel */
+.stage-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+.stage-card2 { text-decoration: none !important; color: var(--text); background: var(--glass-bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem 1.3rem; box-shadow: var(--shadow); }
+.stage-card2:hover { border-color: var(--neon); box-shadow: 0 10px 30px var(--neon-glow); }
+.stage-card2 svg { width: 34px; height: 34px; stroke: var(--neon); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.6rem; }
+.stage-card2 h3 { margin: 0.2rem 0 0.4rem; }
+.stage-card2 p { color: var(--muted); margin: 0 0 0.6rem; }
+.stage-link { font-weight: 800; color: var(--neon); }
+.case-panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.6rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; margin: 2rem 0; box-shadow: var(--shadow), 0 0 30px var(--neon-glow); }
+.case-panel img { width: 100%; border-radius: 12px; display: block; }
+.case-kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 700; color: var(--neon); }
+.case-panel p { color: var(--muted); }
+@media (max-width: 860px) { .case-panel { grid-template-columns: 1fr; } }
+
+/* prev/next along the band */
+.tune-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 2.2rem 0 0; font-size: 0.9rem; }
+.tune-nav a { color: var(--neon); font-weight: 700; text-decoration: none !important; }
+.tune-nav a:hover { text-decoration: underline !important; }
+
+@media print { .stage-card, .roadmap__needle { display: none !important; } }
+
 /* ---------- print (proper PDF output) ---------- */
 @media print {
   .nav, .footer, .toc, .progress, .theme-toggle { display: none !important; }
