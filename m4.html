@@ -48,7 +48,7 @@
       LM339 comparators against ladder taps <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub> — one more LED per rung.
     </p>
     <div class="meta-row">
-      <span><b>Lab</b> LAB5 · Part B</span>
+      <span><b>Lab</b> LAB4 · Part B</span>
       <span><b>Team</b> Mahmoud Mazen · Kareem Fareed · Jana Gamal</span>
       <span><b>Checkpoint 2</b> · Wed 16 December 2026</span>
       <span><b>Grader</b> Dr. Asem Alaa (all groups)</span>
@@ -122,7 +122,7 @@
   </div>
 
   <p>
-    LAB5 Part A used the same pattern — zero, gain, compare — on Wi-Fi bursts. M4 runs it at DC: an LM358
+    LAB4 Part A used the same pattern — zero, gain, compare — on Wi-Fi bursts. M4 runs it at DC: an LM358
     follower for the zero and a gain of 11, four LM339 comparators. The red reference LED sets the zero
     <i>and</i> is the power light.
   </p>
@@ -148,13 +148,13 @@
   <!-- ================= 2. PARTS ================= -->
   <h2 id="parts">2 · Parts</h2>
     <p>
-    The LAB5 Part B kit; ours is the larger orange board in Figure 3 — same circuit, bigger board. Each row
+    The LAB4 Part B kit; ours is the larger orange board in Figure 3 — same circuit, bigger board. Each row
     gives the part’s role, so the three 10 kΩ and five 1 kΩ resistors aren’t miscounted.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table P — the M4 meter kit (LAB5 Part B), with each value’s role.</caption>
+      <caption>Table P — the M4 meter kit (LAB4 Part B), with each value’s role.</caption>
       <thead>
         <tr><th scope="col">Part</th><th scope="col">Value</th><th scope="col">Qty</th><th scope="col">Role in the meter</th></tr>
       </thead>
@@ -196,7 +196,7 @@
       Four hand calculations: the LED reference branch and the span of <i>V<sub>Z</sub></i>; the
       <i>V<sub>Z</sub></i> that puts <i>v<sub>M</sub></i> at 0.2&nbsp;V when LEVEL rests at 1.06&nbsp;V; the ladder
       taps <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub>; and the LEVEL rise that lights each LED. Take the red LED’s
-      drop as 1.8&nbsp;V and the supply as 6&nbsp;V, as LAB5 asks.
+      drop as 1.8&nbsp;V and the supply as 6&nbsp;V, as LAB4 asks.
     </p>
   </div>
 
@@ -259,13 +259,13 @@
     That creep would sweep <i>v<sub>M</sub></i> past <i>T</i><sub>1</sub>–<i>T</i><sub>3</sub> with no station at
     all. From the red LED, node A moves only ~10&nbsp;mV over 6&nbsp;V → 5&nbsp;V (LED current 4.2 → ~3.2&nbsp;mA;
     a diode’s drop moves ~25&nbsp;mV per ln of the ratio), so <i>V<sub>Z</sub></i> moves ~6&nbsp;mV and
-    <i>v<sub>M</sub></i> only ~60&nbsp;mV. LAB5 asks for the cells-divided number: by hand <b>+1.91&nbsp;V</b> —
+    <i>v<sub>M</sub></i> only ~60&nbsp;mV. LAB4 asks for the cells-divided number: by hand <b>+1.91&nbsp;V</b> —
     the ×10 in <i>v<sub>M</sub></i> is exactly the danger.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 4 — the meter at rest (LAB5). Hand row computed above; Measured row to fill from §6.</caption>
+      <caption>Table 4 — the meter at rest (LAB4). Hand row computed above; Measured row to fill from §6.</caption>
       <thead>
         <tr>
           <th scope="col"></th><th scope="col">Red LED (V)</th><th scope="col"><i>V<sub>Z</sub></i> lowest (V)</th><th scope="col"><i>V<sub>Z</sub></i> highest (V)</th>
@@ -281,7 +281,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB5). Hand row from (d); Measured row to fill from §6.</caption>
+      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB4). Hand row from (d); Measured row to fill from §6.</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col">LED<sub>1</sub> (mV)</th><th scope="col">LED<sub>2</sub> (mV)</th><th scope="col">LED<sub>3</sub> (mV)</th><th scope="col">LED<sub>4</sub> (mV)</th></tr>
       </thead>
@@ -337,7 +337,7 @@
   <!-- ================= 4. THE METER, DRAWN ================= -->
   <h2 id="board">4 · The meter, drawn</h2>
   <p>
-    Figure 1 redraws LAB5’s Figure 3 in simplified form: LED reference at left, zero and gain in the middle,
+    Figure 1 redraws LAB4’s Figure 3 in simplified form: LED reference at left, zero and gain in the middle,
     ladder at right, and one LM339 comparator worked out.
   </p>
 
@@ -455,7 +455,7 @@
         <text x="612" y="317" font-size="11" fill="#b45309">LED from V+</text>
       </g>
     </svg>
-    <figcaption><b>Figure 1 — the meter, drawn</b> (after LAB5’s Figure 3): red-LED reference branch (1 kΩ, node A ≈ 1.8 V; 6.8 kΩ + zero pot + 15 kΩ → A1 follower → <i>V<sub>Z</sub></i>); LEVEL → 100 kΩ / 1 µF → A2 (gain 11, <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i>); 68/39/22/10/10 kΩ ladder, taps <i>T</i><sub>4</sub>..<i>T</i><sub>1</sub>; one LM339 comparator (open-collector output: V+ → 1 kΩ → LED → output lights when <i>v<sub>M</sub></i> &gt; <i>T<sub>k</sub></i>).</figcaption>
+    <figcaption><b>Figure 1 — the meter, drawn</b> (after LAB4’s Figure 3): red-LED reference branch (1 kΩ, node A ≈ 1.8 V; 6.8 kΩ + zero pot + 15 kΩ → A1 follower → <i>V<sub>Z</sub></i>); LEVEL → 100 kΩ / 1 µF → A2 (gain 11, <i>v<sub>M</sub></i> = 11·LEVEL − 10·<i>V<sub>Z</sub></i>); 68/39/22/10/10 kΩ ladder, taps <i>T</i><sub>4</sub>..<i>T</i><sub>1</sub>; one LM339 comparator (open-collector output: V+ → 1 kΩ → LED → output lights when <i>v<sub>M</sub></i> &gt; <i>T<sub>k</sub></i>).</figcaption>
   </figure>
 
   <p>
@@ -502,7 +502,7 @@
   <figure class="gallery fig--narrow reveal">
     <img src="images/m4-meter.jpg" width="787" height="1400"
          alt="Our soldered M4 meter on an orange dot board, viewed from above: a 14-pin LM339 socket at the top with four meter LEDs — blue, green, yellow and red — standing to its left; an 8-pin LM358 socket below it; a red reference LED at lower left; the zero potentiometer at lower right; a five-pin header along the bottom edge; and one electrolytic capacitor standing off the board at right.">
-    <figcaption><b>Figure 3 — the meter as soldered</b> (our board, 16 December): orange dot board (larger than LAB5’s ~5 × 7&nbsp;cm) with the 14-pin LM339 socket and four meter LEDs (blue, green, yellow, red) at top, 8-pin LM358 socket below, red reference LED at lower left, zero pot at lower right, five-pin header along the bottom. Chips sit in sockets.</figcaption>
+    <figcaption><b>Figure 3 — the meter as soldered</b> (our board, 16 December): orange dot board (larger than LAB4’s ~5 × 7&nbsp;cm) with the 14-pin LM339 socket and four meter LEDs (blue, green, yellow, red) at top, 8-pin LM358 socket below, red reference LED at lower left, zero pot at lower right, five-pin header along the bottom. Chips sit in sockets.</figcaption>
   </figure>
 
   <figure class="video-fig reveal">
@@ -566,7 +566,7 @@
         <text x="380" y="312" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Board 1′ V+ is NEVER jumpered — it would tie 3 cells to 4</text>
       </g>
     </svg>
-    <figcaption>Figure 4 — the three-board jumper rule (after LAB5 Figure 4): LEVEL and GND from board 1′, V+ from the audio board.</figcaption>
+    <figcaption>Figure 4 — the three-board jumper rule (after LAB4 Figure 4): LEVEL and GND from board 1′, V+ from the audio board.</figcaption>
   </figure>
 
 <div class="callout callout--predict">
@@ -644,7 +644,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — stations on the meter (LAB5). Fill in the radio, §6 step 3.</caption>
+      <caption>Table 6 — stations on the meter (LAB4). Fill in the radio, §6 step 3.</caption>
       <thead>
         <tr>
           <th scope="col">Tuning setting</th><th scope="col">LEDs lit</th><th scope="col">LEVEL (V)</th><th scope="col">What you heard</th>
@@ -713,7 +713,7 @@
   <div class="callout callout--predict">
     <div class="callout__title">Expected deviation — our M2 bench rest level</div>
     <p>
-      Our M2 bench measured LEVEL at rest as <b>0.77&nbsp;V</b> (TP3, M2), not LAB5’s 1.06&nbsp;V. The
+      Our M2 bench measured LEVEL at rest as <b>0.77&nbsp;V</b> (TP3, M2), not LAB4’s 1.06&nbsp;V. The
       <i>V<sub>Z</sub></i> for <i>v<sub>M</sub></i> = 0.2&nbsp;V would be (11 × 0.77 − 0.2)/10 = <b>0.827&nbsp;V</b> —
       just <b>below the pot’s 0.85&nbsp;V floor</b>. Zeroed as low as the pot goes, <i>v<sub>M</sub></i> at rest is
       11 × 0.77 − 10 × 0.849 ≈ <b>−0.02&nbsp;V</b>, so LED<sub>1</sub>’s rise grows from 18&nbsp;mV to
@@ -781,7 +781,7 @@
       <li>the <b>LEDs climbing as you tune into a station</b>.</li>
     </ol>
     <p>
-      M4 goes into this guide instead of the LAB5 report sheet (still submitted for Part A). <b>Keep all
+      M4 goes into this guide instead of the LAB4 report sheet (still submitted for Part A). <b>Keep all
       three boards</b> — board 1′, the audio board and the meter.
     </p>
   </div>
@@ -790,7 +790,7 @@
   <!-- ================= 10. READING ================= -->
   <h2 id="reading">10 · M4 in context</h2>
   <p>
-    LAB5 Part A hid the same pattern in a Wi-Fi detector: Schottky diode, LM324 zero, gain 101, a hold, one
+    LAB4 Part A hid the same pattern in a Wi-Fi detector: Schottky diode, LM324 zero, gain 101, a hold, one
     comparator, one LED. M4 compresses it to DC rates — LM358 zero, gain 11, four LM339 comparators, a LEVEL
     that rises by millivolts instead of millisecond RF bursts. Recognising the pattern twice is most of what
     this lab teaches.
