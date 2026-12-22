@@ -1,6 +1,9 @@
 # Neon Dial Redesign — Design
 
-Date: 2026-12-22 · Status: Draft for approval · Direction: **A · Neon Dial Landing**
+Date: 2026-12-22 · Status: Draft v2 for approval · Direction: **A · Neon Dial Landing**
+Owner refinements folded in (2026-12-22): colours close to the physical radio;
+current live version frozen as backup; interactive 3D radio added, adapted to
+the site themes.
 
 ## Intent and why
 
@@ -14,16 +17,28 @@ tuning-dial and VU-meter motifs, waveform accents. Success = a visitor feels
 the radio before reading a word, but a grader can still find every table,
 number, and widget exactly where it is today.
 
+## Backup (done)
+
+Current live version frozen before any redesign work:
+
+- Branch `backup/pre-neon-dial` and tag `pre-neon-dial-2026-12-22`, both at
+  `d3736bc` (the pushed cleanup commit), pushed to origin.
+- Restore at any time: `git checkout pre-neon-dial-2026-12-22` (view) or
+  `git reset --hard pre-neon-dial-2026-12-22` on a scratch branch (revert).
+- This tag is also the regression baseline for all checks below.
+
 ## Goals
 
-- Home page becomes a landing: oversized headline with one amber accent word,
+- Home page becomes a landing: oversized headline with one neon accent word,
   finished-radio photo as the hero object with a soft glow, a frequency-scale
   strip (531 kHz – 1.6 MHz) as a signature motif, glass KPI cards
   (623 kHz · 1293× · 167× · 18→278 mV · 30×20×15), and milestone cards upgraded
   to bento/glass tiles with line-icon motifs (coil, transistor, speaker, LED).
+- An interactive 3D radio (spin/zoom, working knobs, switch, LED presets,
+  live stations) embedded on the home page, lazy-loaded, themed to the site.
 - Milestone pages adopt the same language in their headers, `.bigstat` KPI
   row, `.rule` cards, and pipeline — structure, tables, equations, and widget
-  markup/ids stay byte-identical in behavior.
+  markup/ids stay intact.
 - All three themes (light / dark / radio) keep working in every figure;
   the Radio theme becomes the "signature" look the references point to.
 
@@ -32,12 +47,12 @@ number, and widget exactly where it is today.
 - No content changes: no new claims, no edited measurements. Measured data
   stays bold/verbatim; estimates stay amber (`is-est`); `todo` "to fill" rows
   stay as-is.
-- No frameworks, no build step, no new dependencies: hand-written
-  HTML/CSS/JS on GitHub Pages, as today.
+- No frameworks, no build step, no new dependencies beyond the 3D viewer's
+  Three.js (CDN, lazy-loaded, with a poster fallback).
 - Not a dark-only poster site (approach C was rejected: it weakens table
   readability and print, and strains the three-theme system).
 - Failure = a page that looks great but hides a table, breaks a widget id,
-  overlaps an SVG label, or fails in light theme.
+  overlaps an SVG label, fails in light theme, or slows first paint with 3D.
 
 ## Constraints
 
@@ -52,62 +67,120 @@ number, and widget exactly where it is today.
 ## Approaches considered
 
 - **A · Neon Dial (picked).** Landing-style home + the same visual language
-  applied to milestone headers/KPIs/cards. Strongest first impression from
-  the references, lowest risk to content pages. Static CSS tokens + a few
-  home-only components.
+  applied to milestone headers/KPIs/cards, plus the interactive 3D radio.
+  Strongest first impression from the references, lowest risk to content pages.
 - **B · Glass polish (rejected).** Evolutionary polish of the current layout.
   Fastest and safest, but the visual payoff is small next to the references.
 - **C · Dark neon poster (rejected).** Reference-faithful black/neon everywhere.
   Boldest, but hurts readability/print and forces three-theme compromises.
 
-## The design (as picked)
+## Colour architecture (close to the physical radio)
 
-**Home (index.html).** Hero: kicker line, oversized uppercase headline with
-one amber word (e.g. "one milestone at a time" with «radio» accented),
-one-line sub, pill CTAs ("Watch it work" → Finale video, "Start at M1").
-Right/behind: `images/radio-hero.jpg` in a glowing glass frame with a soft
-amber radial glow. Under it: a frequency-scale strip (531 · 623 · 1000 ·
-1293 · 1600 kHz ticks) doubling as a section divider motif. KPI row becomes
-glass stat cards with oversized numerals and one amber card. Milestone
-entries become bento tiles: photo top, badge, headline figure in bold,
-one-line outcome; finale tile highlighted. Signal-chain SVG hero and the
-narrow hero photo are retired or folded into the flow (no content loss:
-the chain is already explained on M1).
+Palette sampled from the box itself: near-black panel, the neon RADIO sign
+(orange-red → amber), and the four LED colours used only as tiny accents.
 
-**Milestone pages (m1–m4, finale).** Header keeps badge/H1/lead/meta-row/
-bigstats, restyled: H1 larger with the theme accent on one word, bigstats as
-glass KPI cards, a thin amber rule + frequency-tick divider under the header.
-Photo hero stays (`.hero-visual`); SVGs keep current palettes via tokens.
-`.rule` cards get the glow treatment; tables and callouts keep current
-semantics, only spacing/radius/token polish.
+- **Semantic tokens stay untouched.** `--accent` (teal in light/dark,
+  orange in radio) still means links/interactive/measured; `--accent-2`
+  (amber/yellow) still means estimates/warnings (`is-est`, legends, sims).
+  No measured/estimate coding changes, so no repaint-map risk.
+- **New decorative token `--neon`** for the hero accent word, glows, the
+  frequency strip, and glass highlights:
+  light `#c2570b` (burnt copper, printable), dark `#ff9e45`,
+  radio `#ff8a3d` with amber `#ffc857` secondary. In the radio theme this
+  matches the existing `--accent`/`--accent-2` pair, so the signature look
+  is coherent there; in light/dark the neon is decorative only and never
+  carries meaning.
 
-**Tokens & themes.** Extend CSS variables (type scale, glow, glass surface,
-accent) per theme in `css/style.css`; Radio theme is the signature (warm
-near-black, amber neon). Light theme gets a paper-panel interpretation of the
-same components (no neon wash). Dark theme stays blue-neutral.
+## Freeze inventory (what must not move)
 
-**Motion.** Existing reveal + `flowdash` only; no new animation libraries.
-Respect `prefers-reduced-motion`.
+- **Verbatim & in place:** every table body, equation, and number; widget
+  HTML, ids, and scripts; figure numbering and caption texts (restyle only);
+  nav links, footer, team order; meta-row facts; tile LAB/date lines.
+- **May condense to one line:** home hero sub-line and milestone tile
+  sublines (meaning and figures unchanged).
+- **May move/retire (home only):** the signal-chain SVG hero (its content
+  already lives on M1) and the narrow hero photo (superseded by the 3D
+  section + poster). Nothing on milestone pages moves.
+- **Regression snapshot (Phase 0, before any edit):** extract from the
+  `pre-neon-dial-2026-12-22` tag, per page: table texts, all ids, figure
+  numbers, and visible text. Compare after each page restyle.
 
-## Parts left to the builder
+## Layout width & default theme (decisions)
 
-- Exact headline copy/size steps and KPI card grid breakpoints.
-- Glow intensity per theme; whether the frequency strip is SVG or CSS ticks.
-- Whether `index.html` keeps its signal-chain SVG as a small strip under
-  the hero or drops it.
-- Open content question (separate from redesign): M4 still says LAB5 while
-  the last lab was said to be LAB4 — confirm before any label change.
+- **Width:** home breaks out to a wider landing frame (`--maxw-wide: 1140px`)
+  for hero, KPI row, 3D section, and bento tiles. Milestone articles, nav,
+  and TOC stay at the current 880px reading measure so tables never stretch.
+- **Default theme:** unchanged (`theme.js` untouched: saved choice, else
+  OS-dark, else light; radio stays the third toggle stop). "Signature" means
+  design language, not default — first paint stays grader/print-safe.
 
-## Verification (per page, as in the cleanup)
+## Print rule
 
-- `check_page.py` (tables identical, no dup/missing ids, figure numbering),
-  `verify_all.py`, `page_stats.py`.
+`@media print` forces a paper-light rendering from *any* active theme:
+glass/glow/gradients stripped, surfaces reset to white with dark text, SVG
+panels reset light, 3D canvas hidden (poster shown instead). Print is
+spot-checked from the radio theme as well as light.
+
+## Interactive 3D radio (adapted from `radio-3d.html`)
+
+The supplied file is a self-contained Three.js viewer of our exact box:
+embedded photo textures (front/top/left/right/glow), orbit controls,
+clickable rocker switch, VOL/TUNING/TONE knobs, four LED preset lights +
+power light, pulsing speaker cone, tuning hiss (WebAudio), and three live
+station streams plus one empty slot.
+
+Adaptation to the site:
+
+- **Placement (recommended):** its own full-width section on the home page
+  after the KPI row — "Spin the finished radio" — not inside the hero
+  (avoids scroll-hijack on touch) and not replacing the Finale video.
+  A text link from `finale.html` §1 points to it.
+- **Lazy & light:** Three.js (jsDelivr, pinned 0.170.0) and the texture
+  module load only when the section nears the viewport or its button is
+  pressed; until then the radio photo poster shows. Rendering pauses when
+  the section is off-screen. First paint never waits for WebGL.
+- **Theme fit:** canvas stays transparent over the site surface; the
+  control bar (station name, status, prev/play/next, volume) is restyled
+  with site tokens and `--neon`; theme switches need no JS recolour (scene
+  lights are theme-neutral). Light-theme container gets a paper panel so
+  the black box still reads as the hero object.
+- **Fallbacks:** no WebGL / CDN unreachable → poster photo + caption, no
+  broken layout. Audio starts only on user press (browser policy), with
+  the existing "station not responding" handling kept.
+- **Accessibility:** canvas `aria-label`, labelled bar controls (already in
+  the file), keyboard-operable bar, `prefers-reduced-motion` respected
+  (no auto-rotation is introduced).
+
+## The design (milestone pages)
+
+Header keeps badge/H1/lead/meta-row/bigstats, restyled: H1 larger with the
+neon accent on one word, bigstats as glass KPI cards, a thin neon rule +
+frequency-tick divider under the header. Photo hero stays (`.hero-visual`);
+SVGs keep current palettes via tokens. `.rule` cards get the glow treatment;
+tables and callouts keep current semantics, only spacing/radius/token polish.
+
+## Verification (baseline = backup tag `pre-neon-dial-2026-12-22`)
+
+- Local scripts (kept outside the repo): `check_page.py`, `verify_all.py`,
+  `page_stats.py` in
+  `C:\Users\mmmah\AppData\Local\Temp\opencode\` — Phase 0 rebuilds the
+  snapshot harness from the tag if a fresh machine lacks them.
+- Per page: tables identical to baseline, no dup/missing ids, figure
+  numbering sequential, visible-text diff reviewed.
 - Browser in light/dark/radio: no SVG text overlap/outside, sim defaults
-  sane, no horizontal overflow, screenshots at hero + each figure.
+  sane, 3D section lazy-loads and plays, no horizontal overflow,
+  screenshots at hero + each figure + print preview from radio theme.
 - Push, confirm Pages `built` at the new sha, spot-check live pages.
+
+## Open items for approval
+
+1. 3D placement: home section (recommended) vs. Finale §1 vs. home hero.
+2. Default theme unchanged (above) — say if first visit should open in Radio.
+3. Content question (separate): M4 still says LAB5 while the last lab was
+   said to be LAB4 — confirm before any label change.
 
 ## Approval gate
 
 Nothing is built until this doc is approved. After approval: invoke
-writing-plans, then implement in phases — tokens/home first, then milestone
-headers/cards, then per-page rollout with the checks above.
+writing-plans, then implement in phases — tokens/home + 3D section first,
+then milestone headers/cards page by page with the checks above.
