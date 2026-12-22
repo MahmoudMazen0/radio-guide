@@ -71,7 +71,7 @@
           (IC * 1e3).toFixed(2) + ' mA</span> (board total <span class="hi">' + (Itot * 1e3).toFixed(2) +
           ' mA</span>) and sits at <span class="hi">' + VC.toFixed(2) + ' V</span>. ' +
           'The bench instead read 2.27 mA total but VC1 = 0.98 V — almost the same current, ' +
-          'very different voltage. That is the β story in §7.';
+          'very different voltage. That is the β story in §6.';
       } else if (isBenchLike) {
         out.story.innerHTML = '<b>Bench-like region.</b> At the bench rail of 3.52 V, ' +
           'β ≈ 450 lands on VC = <span class="hi">' + VC.toFixed(2) + ' V</span>, the bench VC1. ' +

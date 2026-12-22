@@ -66,7 +66,7 @@
         out.story.innerHTML = '<b>Our M2 bench rest was 0.77 V, not the 1.06 V design value.</b> ' +
           'The zero pot stops at VZ = 0.849 V, so vM cannot reach 0.20 V at that rest — it sits near ' +
           '<span class="hi">' + vm.toFixed(2) + ' V</span>. In the radio, zero between stations until LED1 ' +
-          'just goes out (§7) instead of chasing 0.20 V exactly.';
+          'just goes out (§6) instead of chasing 0.20 V exactly.';
       } else if (lit === 0) {
         out.story.innerHTML = '<b>No LED yet.</b> vM = <span class="hi">' + vm.toFixed(2) + ' V</span> is below T1; ' +
           'LED1 needs a further LEVEL rise of about <span class="hi">' + Math.round((T[0] - vm) / 11 * 1000) +

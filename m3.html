@@ -109,14 +109,13 @@
   <nav class="toc" id="toc" aria-label="On this page">
     <a href="#overview" data-toc="overview">1 · What M3 does</a>
     <a href="#parts" data-toc="parts">2 · Parts</a>
-    <a href="#predict" data-toc="predict">3 · Predict — Table 5</a>
-    <a href="#board" data-toc="board">4 · The boards, drawn</a>
-    <a href="#build" data-toc="build">5 · Build</a>
-    <a href="#measure" data-toc="measure">6 · Measure — Tables 4 to 6</a>
-    <a href="#results" data-toc="results">7 · Results &amp; error</a>
-    <a href="#challenges" data-toc="challenges">8 · Challenges</a>
-    <a href="#checkpoint" data-toc="checkpoint">9 · Checkpoint 2 — the sign-off</a>
-    <a href="#reading" data-toc="reading">10 · M3 in context</a>
+    <a href="#simulate" data-toc="simulate">3 · Simulate</a>
+    <a href="#build" data-toc="build">4 · Build</a>
+    <a href="#measure" data-toc="measure">5 · Measure — Tables 4 to 6</a>
+    <a href="#results" data-toc="results">6 · Results &amp; error</a>
+    <a href="#challenges" data-toc="challenges">7 · Challenges</a>
+    <a href="#checkpoint" data-toc="checkpoint">8 · Checkpoint 2 — the sign-off</a>
+    <a href="#reading" data-toc="reading">9 · M3 in context</a>
   </nav>
 
   <!-- ================= 1. OVERVIEW ================= -->
@@ -158,7 +157,7 @@
   <h2 id="parts">2 · Parts</h2>
   <div class="table-wrap">
     <table>
-      <caption>Table P — the Part B kit for M3. Ours are the soldered boards in the photographs of §4.</caption>
+      <caption>Table P — the Part B kit for M3. Ours are the soldered boards in the photographs of §3.</caption>
       <thead>
         <tr><th scope="col">Part</th><th scope="col">Value</th><th scope="col">Where it goes</th></tr>
       </thead>
@@ -171,7 +170,7 @@
         <tr><td>Holder for four AA cells, with switch if available, + cells</td><td class="num">6 V</td><td>audio supply: red lead to pin 6, black to GND</td></tr>
         <tr><td>Volume pot (from Part A)</td><td class="num">10 kΩ</td><td>OUT at the top, GND at the bottom, wiper to the input resistor</td></tr>
         <tr><td>Capacitor (from Part A)</td><td class="num">220 µF</td><td>output coupling to the speaker, + at the filter node</td></tr>
-        <tr><td>Speaker (from Part A)</td><td class="num">8 Ω</td><td>ours is labelled <b>YD66-2, 3 W, 8 Ω</b> in the photograph of §4</td></tr>
+        <tr><td>Speaker (from Part A)</td><td class="num">8 Ω</td><td>ours is labelled <b>YD66-2, 3 W, 8 Ω</b> in the photograph of §3</td></tr>
         <tr><td>Capacitors</td><td class="num">10 µF × 2</td><td>across pins 1–8 (sets gain 200), and pin 7 to GND (bypass)</td></tr>
         <tr><td>Capacitors</td><td class="num">0.1 µF × 2</td><td>pin 3 to GND (data-sheet advice); pin 6 supply decoupling to GND</td></tr>
         <tr><td>Capacitor</td><td class="num">47 nF</td><td>output filter, filter node to GND</td></tr>
@@ -191,100 +190,9 @@
     </p>
   </div>
 
-  <!-- ================= 3. PREDICT ================= -->
-  <h2 id="predict">3 · Predict — Table 5</h2>
-
-  <div class="callout callout--predict">
-    <div class="callout__title">Before we touch anything</div>
-    <p>
-      The LM386’s gain is <b>200</b> from the 10 µF across pins 1 and 8; its input is <b>50 kΩ</b> (pin 2
-      to pin 3, pin 3 at AC ground through 0.1 µF). On the bench we drive OUT through the test divider —
-      10 kΩ from the generator, 10 Ω to GND — so about a millivolt reaches the board per generator volt.
-    </p>
-  </div>
-
-  <p>With a generator amplitude of 1 V and the volume control fully up:</p>
-
-  <div class="eq">
-    V<sub>at board</sub> = V<sub>gen</sub> × 10 Ω / (10 kΩ + 10 Ω)<br>
-    &nbsp;&nbsp;= 1 V × 10 / 10 010 ≈ <b>1.00 mV</b>
-  </div>
-  <div class="eq">
-    V<sub>pin 2</sub> = V<sub>at board</sub> × 50 kΩ / (10 kΩ + 50 kΩ)<br>
-    &nbsp;&nbsp;= 1.00 mV × 50 / 60 ≈ <b>0.83 mV</b>
-  </div>
-  <div class="eq">
-    V<sub>speaker</sub> = 200 × V<sub>pin 2</sub> ≈ 200 × 0.83 mV<br>
-    &nbsp;&nbsp;≈ <b>167 mV ≈ 0.167 V peak</b>
-  </div>
-
-  <p>
-    Three gains describe one stage. Header node to speaker is <b>167</b> (<b>44.4 dB</b>); the chip
-    alone, pin 2 to speaker, is <b>200</b> (<b>46.0 dB</b>), losing 10 kΩ against its 50 kΩ input; generator
-    to speaker is only <b>0.167 (−15.6 dB)</b>, because the test divider attenuates by 1000 on purpose.
-    Speaker power at this tone is <i>V</i>²/(16 Ω) ≈ <b>1.7 mW</b> — quiet and safe.
-  </p>
-
-  <figure class="reveal">
-    <svg viewBox="0 0 760 320" role="img" aria-label="Gain staircase: generator 1 volt, divided by one thousand to 1.00 millivolts at the header, shared between 10 kilo-ohms and the 50 kilo-ohm chip input to 0.83 millivolts at pin 2, then multiplied by 200 in the LM386 to 0.167 volts at the speaker.">
-      <rect x="6" y="6" width="748" height="308" fill="#fbfcfd" stroke="#dde3ea"/>
-      <!-- step 1: generator, top left -->
-      <rect x="28" y="28" width="206" height="58" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
-      <text x="131" y="54" text-anchor="middle" fill="#1a2029" font-size="14">Generator</text>
-      <text x="131" y="76" text-anchor="middle" fill="#1a2029" font-size="17" font-weight="700">1 V</text>
-      <!-- down to divider -->
-      <path class="flowdash" d="M234,57 H268 V112"/>
-      <path d="M261,110 l14,0 -7,12 Z" fill="#0b6e6e"/>
-      <!-- step 2: divider -->
-      <rect x="168" y="114" width="252" height="58" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
-      <text x="294" y="140" text-anchor="middle" fill="#1a2029" font-size="14">÷1000 test divider →</text>
-      <text x="294" y="162" text-anchor="middle" fill="#1a2029" font-size="16" font-weight="700">1.00 mV at header</text>
-      <!-- down to share -->
-      <path class="flowdash" d="M420,143 H454 V198"/>
-      <path d="M447,196 l14,0 -7,12 Z" fill="#0b6e6e"/>
-      <!-- step 3: share -->
-      <rect x="354" y="200" width="252" height="58" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
-      <text x="480" y="226" text-anchor="middle" fill="#1a2029" font-size="14">10k/50k share →</text>
-      <text x="480" y="248" text-anchor="middle" fill="#1a2029" font-size="16" font-weight="700">0.83 mV at pin 2</text>
-      <!-- jump up x200 -->
-      <path class="flowdash flowdash--amber" d="M606,229 H652 V88"/>
-      <path d="M645,90 l14,0 -7,-12 Z" fill="#b45309"/>
-      <!-- step 4: speaker, high right -->
-      <rect x="496" y="28" width="236" height="58" fill="#fbfcfd" stroke="#b45309" stroke-width="3"/>
-      <text x="614" y="54" text-anchor="middle" fill="#1a2029" font-size="14">×200 LM386 → speaker</text>
-      <text x="614" y="76" text-anchor="middle" fill="#b45309" font-size="17" font-weight="700">0.167 V speaker</text>
-      <text x="380" y="298" text-anchor="middle" fill="#5b6675" font-size="13">header → speaker: 167× (44.4 dB) · chip alone: 200× (46.0 dB)</text>
-    </svg>
-    <figcaption>Figure 1 — where 167× comes from: 1 V → ÷1000 divider → 1.00 mV at the header → 10k/50k share → 0.83 mV at pin 2 → ×200 → 0.167 V at the speaker.</figcaption>
-  </figure>
-
-  <div class="table-wrap">
-    <table>
-      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up. “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
-      <thead>
-        <tr>
-          <th scope="col"></th>
-          <th scope="col" class="num">Generator (V)</th>
-          <th scope="col" class="num">At the board (mV)</th>
-          <th scope="col" class="num">Speaker (V)</th>
-          <th scope="col" class="num">Gain</th>
-          <th scope="col" class="num">Gain (dB)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Hand</td>
-          <td class="num">1</td>
-          <td class="num">1.00</td>
-          <td class="num">0.167</td>
-          <td class="num">167</td>
-          <td class="num">44.4</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- ================= AUDIO WIDGET ================= -->
+    <!-- ================= 3. SIMULATE ================= -->
+  <h2 id="simulate">3 · Simulate</h2>
+<!-- ================= AUDIO WIDGET ================= -->
   <div class="sim" id="audio-widget">
     <div class="sim__head">
       <h3>Audio gain, live — divider, volume and the gain capacitor</h3>
@@ -338,8 +246,7 @@
     </small>
   </p>
 
-  <!-- ================= 4. BOARDS DRAWN ================= -->
-  <h2 id="board">4 · The boards, drawn</h2>
+  
   <p>
     Figure 2 is the audio board simplified from LAB4’s Figure 3; Figure 3 is board 1′ planned for the dot
     board. The photographs that follow are the boards as built.
@@ -510,7 +417,7 @@
   </div>
 
   <!-- ================= 5. BUILD ================= -->
-  <h2 id="build">5 · Build</h2>
+  <h2 id="build">4 · Build</h2>
 
   <div class="callout callout--predict">
     <div class="callout__title">Soldering safely, and well</div>
@@ -564,8 +471,104 @@
     <figcaption>Figure 8 — the build order that prevents the classic faults.</figcaption>
   </figure>
 
-  <!-- ================= 6. MEASURE ================= -->
-  <h2 id="measure">6 · Measure — Tables 4 to 6</h2>
+  
+  <!-- ================= 5. MEASURE ================= -->
+  <h2 id="measure">5 · Measure — Tables 4 to 6</h2>
+
+  <h3>Hand values</h3>
+
+
+  <div class="callout callout--predict">
+    <div class="callout__title">Before we touch anything</div>
+    <p>
+      The LM386’s gain is <b>200</b> from the 10 µF across pins 1 and 8; its input is <b>50 kΩ</b> (pin 2
+      to pin 3, pin 3 at AC ground through 0.1 µF). On the bench we drive OUT through the test divider —
+      10 kΩ from the generator, 10 Ω to GND — so about a millivolt reaches the board per generator volt.
+    </p>
+  </div>
+
+  <p>With a generator amplitude of 1 V and the volume control fully up:</p>
+
+  <div class="eq">
+    V<sub>at board</sub> = V<sub>gen</sub> × 10 Ω / (10 kΩ + 10 Ω)<br>
+    &nbsp;&nbsp;= 1 V × 10 / 10 010 ≈ <b>1.00 mV</b>
+  </div>
+  <div class="eq">
+    V<sub>pin 2</sub> = V<sub>at board</sub> × 50 kΩ / (10 kΩ + 50 kΩ)<br>
+    &nbsp;&nbsp;= 1.00 mV × 50 / 60 ≈ <b>0.83 mV</b>
+  </div>
+  <div class="eq">
+    V<sub>speaker</sub> = 200 × V<sub>pin 2</sub> ≈ 200 × 0.83 mV<br>
+    &nbsp;&nbsp;≈ <b>167 mV ≈ 0.167 V peak</b>
+  </div>
+
+  <p>
+    Three gains describe one stage. Header node to speaker is <b>167</b> (<b>44.4 dB</b>); the chip
+    alone, pin 2 to speaker, is <b>200</b> (<b>46.0 dB</b>), losing 10 kΩ against its 50 kΩ input; generator
+    to speaker is only <b>0.167 (−15.6 dB)</b>, because the test divider attenuates by 1000 on purpose.
+    Speaker power at this tone is <i>V</i>²/(16 Ω) ≈ <b>1.7 mW</b> — quiet and safe.
+  </p>
+
+  <figure class="reveal">
+    <svg viewBox="0 0 760 320" role="img" aria-label="Gain staircase: generator 1 volt, divided by one thousand to 1.00 millivolts at the header, shared between 10 kilo-ohms and the 50 kilo-ohm chip input to 0.83 millivolts at pin 2, then multiplied by 200 in the LM386 to 0.167 volts at the speaker.">
+      <rect x="6" y="6" width="748" height="308" fill="#fbfcfd" stroke="#dde3ea"/>
+      <!-- step 1: generator, top left -->
+      <rect x="28" y="28" width="206" height="58" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="131" y="54" text-anchor="middle" fill="#1a2029" font-size="14">Generator</text>
+      <text x="131" y="76" text-anchor="middle" fill="#1a2029" font-size="17" font-weight="700">1 V</text>
+      <!-- down to divider -->
+      <path class="flowdash" d="M234,57 H268 V112"/>
+      <path d="M261,110 l14,0 -7,12 Z" fill="#0b6e6e"/>
+      <!-- step 2: divider -->
+      <rect x="168" y="114" width="252" height="58" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="294" y="140" text-anchor="middle" fill="#1a2029" font-size="14">÷1000 test divider →</text>
+      <text x="294" y="162" text-anchor="middle" fill="#1a2029" font-size="16" font-weight="700">1.00 mV at header</text>
+      <!-- down to share -->
+      <path class="flowdash" d="M420,143 H454 V198"/>
+      <path d="M447,196 l14,0 -7,12 Z" fill="#0b6e6e"/>
+      <!-- step 3: share -->
+      <rect x="354" y="200" width="252" height="58" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
+      <text x="480" y="226" text-anchor="middle" fill="#1a2029" font-size="14">10k/50k share →</text>
+      <text x="480" y="248" text-anchor="middle" fill="#1a2029" font-size="16" font-weight="700">0.83 mV at pin 2</text>
+      <!-- jump up x200 -->
+      <path class="flowdash flowdash--amber" d="M606,229 H652 V88"/>
+      <path d="M645,90 l14,0 -7,-12 Z" fill="#b45309"/>
+      <!-- step 4: speaker, high right -->
+      <rect x="496" y="28" width="236" height="58" fill="#fbfcfd" stroke="#b45309" stroke-width="3"/>
+      <text x="614" y="54" text-anchor="middle" fill="#1a2029" font-size="14">×200 LM386 → speaker</text>
+      <text x="614" y="76" text-anchor="middle" fill="#b45309" font-size="17" font-weight="700">0.167 V speaker</text>
+      <text x="380" y="298" text-anchor="middle" fill="#5b6675" font-size="13">header → speaker: 167× (44.4 dB) · chip alone: 200× (46.0 dB)</text>
+    </svg>
+    <figcaption>Figure 1 — where 167× comes from: 1 V → ÷1000 divider → 1.00 mV at the header → 10k/50k share → 0.83 mV at pin 2 → ×200 → 0.167 V at the speaker.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up. “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col" class="num">Generator (V)</th>
+          <th scope="col" class="num">At the board (mV)</th>
+          <th scope="col" class="num">Speaker (V)</th>
+          <th scope="col" class="num">Gain</th>
+          <th scope="col" class="num">Gain (dB)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hand</td>
+          <td class="num">1</td>
+          <td class="num">1.00</td>
+          <td class="num">0.167</td>
+          <td class="num">167</td>
+          <td class="num">44.4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
   <p>
     Run each board from its own cells (3 AA; 4 AA). For board 1′’s current, feed header V+/GND from a
     4.5 V supply, limit near 20 mA, through the multimeter on milliamperes.
@@ -627,7 +630,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up (hand row = §3 hand values). “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
+      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up (hand row = §5 hand values). “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
       <thead>
         <tr>
           <th scope="col"></th>
@@ -707,7 +710,7 @@
   </div>
 
   <!-- ================= 7. RESULTS ================= -->
-  <h2 id="results">7 · Results &amp; error</h2>
+  <h2 id="results">6 · Results &amp; error</h2>
   <p>
     Error convention, as on earlier milestones:
     <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (hand − bench) / bench</span>
@@ -759,7 +762,7 @@
     far from M2’s points to a soldering fault — cold joint, bridge, wrong value.
   </p>
   <p>
-    If audio gain is not 167, check in order: volume fully up (§3 assumes it), then the gain-cap stripe
+    If audio gain is not 167, check in order: volume fully up (§5 assumes it), then the gain-cap stripe
     (stripe on pin 8, + on pin 1 — without it gain drops to 20), then divider loading.
   </p>
 
@@ -772,7 +775,7 @@
   </div>
 
   <!-- ================= 8. CHALLENGES ================= -->
-  <h2 id="challenges">8 · Challenges</h2>
+  <h2 id="challenges">7 · Challenges</h2>
 
   <div class="grid grid--3 reveal">
     <div class="rule"><b>Bridges and cold joints</b><span class="rule__txt">Pads sit a millimetre apart: a bridge or a dull cold joint silences a board. Check against the light for shiny cones, no blobs.</span></div>
@@ -800,7 +803,7 @@
         <tr>
           <td>Hiss only, on the bench carrier</td>
           <td>Expected: a bare carrier has no programme on it to hear</td>
-          <td>Nothing to fix — take the radio to a window, as in §6</td>
+          <td>Nothing to fix — take the radio to a window, as in §5</td>
         </tr>
         <tr>
           <td>Board 1′ soldered draws no current</td>
@@ -820,7 +823,7 @@
   </div>
 
   <!-- ================= 9. CHECKPOINT ================= -->
-  <h2 id="checkpoint">9 · Checkpoint 2 — the sign-off</h2>
+  <h2 id="checkpoint">8 · Checkpoint 2 — the sign-off</h2>
   <div class="callout callout--good">
     <div class="callout__title">What the grader wants to see</div>
     <p>By the start of LAB4 on <b>Wednesday 2 December</b>, show Dr. Asem Alaa:</p>
@@ -842,7 +845,7 @@
   </div>
 
   <!-- ================= 10. READING ================= -->
-  <h2 id="reading">10 · M3 in context</h2>
+  <h2 id="reading">9 · M3 in context</h2>
   <p>
     M3 completes the tuned-RF receiver — tuned circuit (M1), RF gain and detector (M2), audio amp and speaker
     (M3): millivolts from kilohms at the detector, volts into 8 Ω. Every radio since the 1920s ends this way.

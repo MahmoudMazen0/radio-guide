@@ -62,14 +62,13 @@
   <nav class="toc" id="toc" aria-label="On this page">
     <a href="#overview" data-toc="overview">1 · What M2 does</a>
     <a href="#parts" data-toc="parts">2 · Parts</a>
-    <a href="#predict" data-toc="predict">3 · Predict — Tables 4 &amp; 5</a>
-    <a href="#board" data-toc="board">4 · The board, drawn</a>
-    <a href="#build" data-toc="build">5 · Build</a>
-    <a href="#measure" data-toc="measure">6 · Measure — Tables 6 &amp; 7</a>
-    <a href="#results" data-toc="results">7 · Results &amp; error</a>
-    <a href="#challenges" data-toc="challenges">8 · Challenges</a>
-    <a href="#checkpoint" data-toc="checkpoint">9 · Checkpoint 3</a>
-    <a href="#reading" data-toc="reading">10 · M2 in context</a>
+    <a href="#simulate" data-toc="simulate">3 · Simulate</a>
+    <a href="#build" data-toc="build">4 · Build</a>
+    <a href="#measure" data-toc="measure">5 · Measure — Tables 4 to 7</a>
+    <a href="#results" data-toc="results">6 · Results &amp; error</a>
+    <a href="#challenges" data-toc="challenges">7 · Challenges</a>
+    <a href="#checkpoint" data-toc="checkpoint">8 · Checkpoint 3</a>
+    <a href="#reading" data-toc="reading">9 · M2 in context</a>
   </nav>
 
   <!-- ================= 1. OVERVIEW ================= -->
@@ -145,38 +144,9 @@
     cells + Schottky with a 4.35 V source — every simulated number carries that substitution.</p>
   </div>
 
-  <!-- ================= 3. PREDICT ================= -->
-  <h2 id="predict">3 · Predict — Tables 4 &amp; 5</h2>
-
-  <div class="callout callout--predict">
-    <div class="callout__title">One resistor instead of four</div>
-    <p>Each stage biases itself with one resistor R<sub>F</sub> = 100 kΩ from collector back to base,
-    replacing lecture L05’s four-resistor divider. Rounding the loop from rail V<sub>R</sub> through
-    R<sub>C</sub> and R<sub>F</sub> to the emitter:</p>
-  </div>
-
-  <div class="eq">V<sub>R</sub> = R<sub>C</sub>(I<sub>C</sub> + I<sub>B</sub>) + R<sub>F</sub>I<sub>B</sub> + V<sub>BE</sub></div>
-  <div class="eq">I<sub>E</sub> = (V<sub>R</sub> − V<sub>BE</sub>) / (R<sub>C</sub> + R<sub>F</sub>/(β+1))</div>
-  <div class="eq">V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub></div>
-
-  <p>
-    The bias holds itself: if I<sub>C</sub> grows, V<sub>C</sub> falls, so I<sub>B</sub> falls too. R<sub>F</sub> sets the DC bias and feeds part of the AC output back to the base — less gain, more stability.
-  </p>
-
-  <p>
-    By hand: β = 100, V<sub>BE</sub> = 0.7 V, V<sub>T</sub> = 25 mV, R<sub>C</sub> = 2 kΩ, R<sub>F</sub> = 100 kΩ, rail V<sub>R</sub> = 3.9 V (1N5819 ≈ 0.15 V, 220 Ω ≈ 0.5 V at this current).
-  </p>
-
-  <div class="eq">I<sub>B</sub> = (3.9 − 0.7) / (101 × 2000 + 100000) = <b>10.6 µA</b></div>
-  <div class="eq">I<sub>C</sub> = βI<sub>B</sub> ≈ <b>1.06 mA</b> &nbsp;→&nbsp; total for two stages ≈ <b>2.14 mA</b></div>
-  <div class="eq">V<sub>C</sub> = 0.7 + 100 kΩ × 10.6 µA ≈ <b>1.77 V</b> (both stages, identical by hand)</div>
-  <div class="eq">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> ≈ <b>42 mS</b> &nbsp;→&nbsp; one stage alone: |−g<sub>m</sub>R<sub>C</sub>| ≈ <b>85</b></div>
-
-  <p>
-    Two unloaded stages would reach 85 × 85 ≈ 7200. Loading and R<sub>F</sub> feedback pull that down: expect <b>a few hundred to about a thousand</b> from IN to TP2, falling slowly with frequency — Table 5’s hand row (amber).
-  </p>
-
-  <div class="sim" id="bias-widget">
+    <!-- ================= 3. SIMULATE ================= -->
+  <h2 id="simulate">3 · Simulate</h2>
+<div class="sim" id="bias-widget">
     <div class="sim__head">
       <h3>Bias, live — move β and watch V<sub>C</sub></h3>
       <span class="badge">hand model</span>
@@ -186,7 +156,7 @@
       <label class="ctrl">
         <span class="ctrl__label">Rail V<sub>R</sub> <output id="bias_vr_out">3.90 V</output></span>
         <input type="range" id="bias_vr" min="3.0" max="4.5" step="0.01" value="3.9">
-        <span class="ctrl__hint">Rail after the 1N5819 and the 220 Ω. 3.9 V is the hand assumption; the bench rail sat lower (§7).</span>
+        <span class="ctrl__hint">Rail after the 1N5819 and the 220 Ω. 3.9 V is the hand assumption; the bench rail sat lower (§6).</span>
       </label>
       <label class="ctrl">
         <span class="ctrl__label">Current gain β <output id="bias_beta_out">100</output></span>
@@ -262,12 +232,11 @@
   <div class="callout callout--predict">
     <div class="callout__title">The rail is not 4.5 V</div>
     <p>
-    From the cells: 4.5 V − ~0.50 V (220 Ω at 2.27 mA) − ~0.25 V (Schottky) ≈ <b>3.75 V</b>. Bench: 3.52 V — cells sagged ~0.23 V more. Hand 3.9 V was ~0.38 V optimistic: most of Table 4’s error (§7).
+    From the cells: 4.5 V − ~0.50 V (220 Ω at 2.27 mA) − ~0.25 V (Schottky) ≈ <b>3.75 V</b>. Bench: 3.52 V — cells sagged ~0.23 V more. Hand 3.9 V was ~0.38 V optimistic: most of Table 4’s error (§6).
   </p>
   </div>
 
-  <!-- ================= 4. BOARD, DRAWN ================= -->
-  <h2 id="board">4 · The board, drawn</h2>
+  
 
   <figure class="reveal">
     <svg viewBox="0 0 760 400" role="img" aria-label="Simplified schematic of board 1 prime: 4.5 volt cells through a 1N5819 Schottky diode and 220 ohm resistor to the supply rail, decoupled by 10 microfarad and 100 nanofarad to ground. The rail feeds two common-emitter stages, Q1 and Q2, each a 2N3904 with 2 kilo-ohm collector resistor and 100 kilo-ohm collector-to-base feedback; emitters go to ground. A 6-turn link coil and 1 kilo-ohm potentiometer feed IN through a 10 nanofarad capacitor to Q1 base; a second 10 nanofarad couples Q1 collector to Q2 base. Q2 collector is TP2, with a dashed 15 picofarad capacitor to ground for the times-10 probe. TP2 drives a 1N4148 detector to TP3 and LEVEL, with 15 kilo-ohm and 3.3 nanofarad to ground, and a 1 microfarad capacitor to OUT." style="width:100%;height:auto;display:block">
@@ -397,7 +366,7 @@
   </figure>
 
   <!-- ================= 5. BUILD ================= -->
-  <h2 id="build">5 · Build</h2>
+  <h2 id="build">4 · Build</h2>
   <ol class="steps">
     <li>
       <b>Lay out in a line.</b> IN and the pot at one end, then Q1, Q2, and the detector and OUT at the
@@ -447,8 +416,42 @@
     <figcaption>Figure 4 — board 1′ laid out in a line: IN at one end, detector and OUT at the other; ≥10 rows between Q1’s base and Q2’s collector so the board cannot oscillate. Short, flat leads — no wire from the OUT end back past Q1.</figcaption>
   </figure>
 
-  <!-- ================= 6. MEASURE INTRO + TABLE 5 ================= -->
-  <h2 id="measure">6 · Measure — Tables 6 &amp; 7</h2>
+  
+  <!-- ================= 5. MEASURE ================= -->
+  <h2 id="measure">5 · Measure — Tables 4 to 7</h2>
+
+  <h3>Hand values</h3>
+
+
+  <div class="callout callout--predict">
+    <div class="callout__title">One resistor instead of four</div>
+    <p>Each stage biases itself with one resistor R<sub>F</sub> = 100 kΩ from collector back to base,
+    replacing lecture L05’s four-resistor divider. Rounding the loop from rail V<sub>R</sub> through
+    R<sub>C</sub> and R<sub>F</sub> to the emitter:</p>
+  </div>
+
+  <div class="eq">V<sub>R</sub> = R<sub>C</sub>(I<sub>C</sub> + I<sub>B</sub>) + R<sub>F</sub>I<sub>B</sub> + V<sub>BE</sub></div>
+  <div class="eq">I<sub>E</sub> = (V<sub>R</sub> − V<sub>BE</sub>) / (R<sub>C</sub> + R<sub>F</sub>/(β+1))</div>
+  <div class="eq">V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub></div>
+
+  <p>
+    The bias holds itself: if I<sub>C</sub> grows, V<sub>C</sub> falls, so I<sub>B</sub> falls too. R<sub>F</sub> sets the DC bias and feeds part of the AC output back to the base — less gain, more stability.
+  </p>
+
+  <p>
+    By hand: β = 100, V<sub>BE</sub> = 0.7 V, V<sub>T</sub> = 25 mV, R<sub>C</sub> = 2 kΩ, R<sub>F</sub> = 100 kΩ, rail V<sub>R</sub> = 3.9 V (1N5819 ≈ 0.15 V, 220 Ω ≈ 0.5 V at this current).
+  </p>
+
+  <div class="eq">I<sub>B</sub> = (3.9 − 0.7) / (101 × 2000 + 100000) = <b>10.6 µA</b></div>
+  <div class="eq">I<sub>C</sub> = βI<sub>B</sub> ≈ <b>1.06 mA</b> &nbsp;→&nbsp; total for two stages ≈ <b>2.14 mA</b></div>
+  <div class="eq">V<sub>C</sub> = 0.7 + 100 kΩ × 10.6 µA ≈ <b>1.77 V</b> (both stages, identical by hand)</div>
+  <div class="eq">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> ≈ <b>42 mS</b> &nbsp;→&nbsp; one stage alone: |−g<sub>m</sub>R<sub>C</sub>| ≈ <b>85</b></div>
+
+  <p>
+    Two unloaded stages would reach 85 × 85 ≈ 7200. Loading and R<sub>F</sub> feedback pull that down: expect <b>a few hundred to about a thousand</b> from IN to TP2, falling slowly with frequency — Table 5’s hand row (amber).
+  </p>
+
+  
   <p>
     Power from three AA cells, or a 4.5 V supply limited to ~20 mA. For the operating-point, oscillation,
     gain and detector steps the link comes off IN and a generator drives IN through the test divider —
@@ -472,7 +475,7 @@
   </div>
   <p>
     Qucs-S is read from the AC gain plot at 528.874 kHz, 1.011 MHz and 1.606 MHz — about 11–12% above the
-    bench (error convention in §7): ideal transistor models, no board parasitics. Gain falls with frequency
+    bench (error convention in §6): ideal transistor models, no board parasitics. Gain falls with frequency
     as transistor and stray capacitance shunt more of the signal.
   </p>
 
@@ -628,7 +631,7 @@
   </p>
 
   <!-- ================= 7. RESULTS ================= -->
-  <h2 id="results">7 · Results &amp; error</h2>
+  <h2 id="results">6 · Results &amp; error</h2>
   <p>Error convention throughout:</p>
   <div class="eq">error % = 100 × (hand − bench) / bench</div>
   <p>Positive means the hand value was high; negative, low.</p>
@@ -693,7 +696,7 @@
   </div>
 
   <!-- ================= 8. CHALLENGES ================= -->
-  <h2 id="challenges">8 · Challenges</h2>
+  <h2 id="challenges">7 · Challenges</h2>
 
   <div class="grid grid--3 reveal">
     <div class="rule"><b>The β surprise</b><span class="rule__txt">β = 100 gave V<sub>C</sub> ≈ 1.77 V; the bench gave 0.98 V. At the 3.52 V rail, β ≈ 450 matches — far above textbook 100.</span></div>
@@ -717,7 +720,7 @@
   </div>
 
   <!-- ================= 9. CHECKPOINT ================= -->
-  <h2 id="checkpoint">9 · Checkpoint 3</h2>
+  <h2 id="checkpoint">8 · Checkpoint 3</h2>
   <div class="callout callout--good">
     <div class="callout__title">What the grader wants to see</div>
     <p>By Sunday 15 November 2026 at the latest, show the M2 grader:</p>
@@ -738,7 +741,7 @@
   </div>
 
   <!-- ================= 10. READING ================= -->
-  <h2 id="reading">10 · M2 in context</h2>
+  <h2 id="reading">9 · M2 in context</h2>
   <p>
     A station arrives as millivolts, often microvolts — too small for a diode. So radios amplify at the
     station’s frequency first, then detect: tuned circuit → gain → detector, the 1920s TRF order board 1′
