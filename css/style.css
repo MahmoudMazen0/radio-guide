@@ -18,6 +18,10 @@
   --accent-2-soft: #fdf3e7;
   --good: #16794a;
   --good-soft: #e7f5ee;
+  --neon: #c2570b;          /* decorative copper from the box sign */
+  --neon-2: #b45309;
+  --neon-glow: rgba(194, 87, 11, 0.25);
+  --glass-bg: rgba(255, 255, 255, 0.82);
   --code-bg: #f0f2f5;
 
   /* inline-SVG palette — every drawn element reads these, so the
@@ -31,6 +35,7 @@
 
   /* layout */
   --maxw: 880px;
+  --maxw-wide: 1140px;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(16, 24, 40, 0.06);
 }
@@ -49,6 +54,10 @@
   --good: #4ade80;
   --good-soft: #173621;
   --code-bg: #1f2935;
+  --neon: #ff9e45;
+  --neon-2: #ffc857;
+  --neon-glow: rgba(255, 158, 69, 0.35);
+  --glass-bg: rgba(23, 30, 39, 0.78);
   --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.4);
 
   --svg-bg: #1f2935;
@@ -77,6 +86,10 @@
   --good: #86e3a1;
   --good-soft: #1d3a24;
   --code-bg: #2e2317;
+  --neon: #ff8a3d;
+  --neon-2: #ffc857;
+  --neon-glow: rgba(255, 138, 61, 0.4);
+  --glass-bg: rgba(34, 26, 19, 0.8);
   --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.45);
 
   --svg-bg: #251c14;
@@ -1015,6 +1028,27 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
 /* ---------- smooth anchor offset (sticky nav) ---------- */
 h2[id] { scroll-margin-top: 70px; }
 
+/* ---------- Neon Dial redesign: wide home frame, freq strip, glows ---------- */
+body.page-home .nav__inner, body.page-home .footer__inner { max-width: var(--maxw-wide); }
+.wrap--wide { max-width: var(--maxw-wide); }
+.neon-word { color: var(--neon); }
+.freq-strip {
+  display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+  margin: 0.4rem 0 1.1rem; padding-top: 0.55rem; border-top: 2px solid var(--border);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--muted);
+  text-transform: uppercase;
+}
+.freq-strip span { position: relative; text-align: center; }
+.freq-strip span::before {
+  content: ""; position: absolute; top: -0.55rem; left: 50%; width: 2px; height: 0.5rem;
+  background: var(--neon);
+}
+[data-theme="dark"] .rule, [data-theme="radio"] .rule {
+  border-left-color: var(--neon); box-shadow: 0 0 18px var(--neon-glow);
+}
+.milestone { transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+.milestone:hover { border-color: var(--neon); box-shadow: 0 8px 28px var(--neon-glow); }
+
 /* ---------- print (proper PDF output) ---------- */
 @media print {
   .nav, .footer, .toc, .progress, .theme-toggle { display: none !important; }
@@ -1026,6 +1060,10 @@ h2[id] { scroll-margin-top: 70px; }
   a { color: #000; text-decoration: none; }
   a[href]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
   .milestone { border-color: #ccc; }
+  .bigstat, .card, .rule, .milestone, figure, .callout, table, .sim { background: #fff !important; color: #111 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .neon-word { color: #111 !important; text-shadow: none !important; }
+  #radio3d-stage, #radio3d canvas, .radio3d__bar { display: none !important; }
+  .radio3d__poster { display: block !important; }
   h2 { break-after: avoid; }
 }
 
@@ -1039,9 +1077,11 @@ h2[id] { scroll-margin-top: 70px; }
   margin: 1.25rem 0;
 }
 .bigstat {
-  background: var(--surface);
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
+  border-top: 4px solid var(--neon);
   border-radius: var(--radius);
   padding: 0.85rem 0.9rem;
   box-shadow: var(--shadow);
