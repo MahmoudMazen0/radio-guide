@@ -39,101 +39,104 @@
 <main class="wrap wrap--wide">
 
   <!-- ================= HERO ================= -->
-  <header class="hero">
-    <div class="hero__kicker">ELEG103 · Analog and Digital Electronics · Fall 2026</div>
-    <h1>Building a medium-wave <span class="neon-word">radio</span>, one milestone at a time</h1>
-    <p>
-      What we did, how we predicted it, what we measured, and where we stumbled —
-      one page per milestone, from tuner to the boxed radio.
-    </p>
-    <div class="hero__meta">
-      <span class="chip">Team of three</span>
-      <span class="chip">531 kHz – 1.6 MHz measured</span>
-      <a class="chip" href="finale.html#overview">▶ Watch it work — 10 s video</a>
+  <header class="hero2">
+    <div class="hero2__text">
+      <div class="hero__kicker">ELEG103 · Analog and Digital Electronics · Fall 2026</div>
+      <h1>Building a medium-wave <span class="neon-word">radio</span>, one milestone at a time</h1>
+      <p>
+        What we did, how we predicted it, what we measured, and where we stumbled —
+        one page per milestone, from tuner to the boxed radio.
+      </p>
+      <p>
+        <a class="btn-neon" href="m1.html">Start at M1</a>
+        <a class="btn-ghost" href="finale.html#overview">&#9654; Watch it work — 10 s video</a>
+      </p>
+      <p class="hero2__stats"><b>623 kHz</b> resonance · <b>1293×</b> RF gain · <b>167×</b> audio · <b>18→278 mV</b> meter range</p>
+    </div>
+    <div id="radio3d" class="hero2__stage radio3d reveal" aria-label="Interactive 3D model of the finished radio">
+      <div class="stage-wrap">
+        <div id="r3d-stage">
+          <img class="radio3d__poster" src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished boxed radio straight-on: speaker left, five lit LEDs, three knobs and the rocker switch (photo)" loading="lazy">
+        </div>
+        <div class="stage-card sc1"><b>Tank · M1</b><span>623 kHz measured</span></div>
+        <div class="stage-card sc2"><b>RF gain · M2</b><span>1293× at 531 kHz</span></div>
+        <div class="stage-card sc3"><b>Speaker · M3</b><span>167× audio gain</span></div>
+        <div class="stage-card sc4"><b>Signal meter · M4</b><span>4 LEDs · 18→278 mV</span></div>
+      </div>
+      <div class="radio3d__bar">
+        <span id="r3d-name" class="radio3d__name" dir="auto" style="margin-right:auto;font-weight:700">Radio</span>
+        <button id="r3d-load" type="button" class="radio3d__load">Load the 3D radio</button>
+        <button id="r3d-prev" type="button" aria-label="Previous station">&#9664;&#9664;</button>
+        <button id="r3d-play" type="button" aria-label="Power">&#9654;</button>
+        <button id="r3d-next" type="button" aria-label="Next station">&#9654;&#9654;</button>
+        <input id="r3d-vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+        <span id="r3d-status" class="radio3d__status">Press &#9654; or the power switch on the radio — drag the box to spin it</span>
+      </div>
     </div>
   </header>
 
-    <figure class="hero-visual reveal">
-    <svg viewBox="0 0 880 300" role="img" aria-label="The whole radio as a signal chain: waves from the air feed the tuned circuit (M1), then RF gain (M2), the detector (M2), audio gain (M3) and the speaker. A branch from the detector's LEVEL output feeds the signal meter (M4) with its four LEDs." style="width:100%;height:auto;display:block">
-      <rect x="0" y="0" width="880" height="300" style="fill:var(--svg-bg)"/>
-      <path d="M28,84 q10,-14 20,0 q10,14 20,0" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
-      <path d="M28,102 q10,-14 20,0 q10,14 20,0" fill="none" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-      <text x="52" y="132" text-anchor="middle" class="sch-val" style="font-size:12px">from the air · µV</text>
-      <path class="flowdash" d="M112,102 L146,102"/>
-      <path class="flowdash" d="M262,102 L296,102"/>
-      <path class="flowdash" d="M412,102 L446,102"/>
-      <path class="flowdash" d="M562,102 L596,102"/>
-      <path class="flowdash" d="M712,102 L742,102"/>
-      <path class="flowdash flowdash--amber" d="M504,138 L504,196"/>
-      <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
-        <rect x="150" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
-        <text x="206" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">Tuned</text>
-        <text x="206" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M1 · coil + C</text>
+    
 
-        <rect x="300" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
-        <text x="356" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">RF gain</text>
-        <text x="356" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M2 · Q1 Q2</text>
+  
 
-        <rect x="450" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
-        <text x="506" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">Detector</text>
-        <text x="506" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M2 · 1N4148</text>
-
-        <rect x="600" y="70" width="112" height="64" rx="12" style="fill:var(--svg-bg);stroke:var(--accent)" stroke-width="2.5"/>
-        <text x="656" y="98" text-anchor="middle" class="sch-lbl" style="font-size:16px">Audio</text>
-        <text x="656" y="120" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent)">M3 · LM386</text>
-
-        <circle cx="792" cy="102" r="26" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2.5"/>
-        <circle cx="792" cy="102" r="10" fill="none" style="stroke:var(--svg-ink)" stroke-width="2"/>
-        <path d="M828,86 q12,16 0,32 M842,76 q20,26 0,52" fill="none" style="stroke:var(--accent-2)" stroke-width="3" stroke-linecap="round"/>
-        <text x="792" y="152" text-anchor="middle" class="sch-val" style="font-size:12px">speaker · sound</text>
-
-        <rect x="410" y="200" width="188" height="62" rx="12" style="fill:var(--accent-2-soft);stroke:var(--accent-2)" stroke-width="2.5"/>
-        <circle cx="462" cy="212" r="5" fill="#3b82f6"/>
-        <circle cx="478" cy="212" r="5" fill="#22c55e"/>
-        <circle cx="494" cy="212" r="5" fill="#eab308"/>
-        <circle cx="510" cy="212" r="5" fill="#ef4444"/>
-        <text x="504" y="238" text-anchor="middle" class="sch-lbl" style="font-size:15px">Signal meter</text>
-        <text x="504" y="256" text-anchor="middle" class="sch-lbl" style="font-size:12px;fill:var(--accent-2)">M4 · LEVEL → 4 LEDs</text>
-      </g>
-    </svg>
-    <figcaption style="padding:0 1rem 0.8rem">Visual — the whole radio in one line: select, amplify, detect, amplify again, speak — with LEVEL tapped off to the meter.</figcaption>
-  </figure>
-
-  <div class="freq-strip" aria-label="Tuning band: 531 kilohertz to 1.6 megahertz">
-    <span>531 kHz</span><span>623 kHz measured</span><span>1000 kHz</span><span>1293× gain</span><span>1.6 MHz</span>
-  </div>
-
-  <figure class="fig--narrow reveal">
-    <img src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished radio in its black foam box on a table: front panel with five lit LEDs and control knobs, lid open beside it" loading="lazy">
-    <figcaption>The finished radio — front panel straight-on, all five LEDs lit at full scale. Watch it work in the <a href="finale.html#overview">Finale video</a>.</figcaption>
-  </figure>
-
-  <div class="bigstats reveal">
-    <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">M1 tank resonance</span><span class="bigstat__sub">819 predicted — stray C</span></div>
-    <div class="bigstat"><span class="bigstat__num">1293×</span><span class="bigstat__lbl">RF gain at 531 kHz</span><span class="bigstat__sub">M2, measured</span></div>
-    <div class="bigstat"><span class="bigstat__num">167×</span><span class="bigstat__lbl">audio gain</span><span class="bigstat__sub">header → speaker, M3 hand</span></div>
-    <div class="bigstat"><span class="bigstat__num">18→278 mV</span><span class="bigstat__lbl">meter LED range</span><span class="bigstat__sub">LEVEL rise, M4 hand</span></div>
-    <div class="bigstat bigstat--amber"><span class="bigstat__num">30×20×15</span><span class="bigstat__lbl">boxed radio (cm)</span><span class="bigstat__sub">foam box, Finale</span></div>
-  </div>
-
+  
 
   <!-- ================= 3D RADIO ================= -->
-  <section id="radio3d" class="radio3d reveal" aria-label="Interactive 3D model of the finished radio">
-    <h2>Spin the finished radio</h2>
-    <p>Drag to turn the box — the rocker switch, the three knobs and the five LEDs all work, and &#9654; plays real stations.</p>
-    <div id="r3d-stage">
-      <img class="radio3d__poster" src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished boxed radio straight-on: speaker left, five lit LEDs, three knobs and the rocker switch (photo)" loading="lazy">
+  
+
+  <!-- ================= DIAL ROADMAP ================= -->
+  <section class="roadmap" aria-label="Milestones along the tuning band">
+    <div class="roadmap__ruler">
+      <span>531 kHz</span><span>800</span><span>1000</span><span>1300</span><span>1.6 MHz</span>
+      <i class="roadmap__needle" id="dial-needle" aria-hidden="true"></i>
     </div>
-    <div class="radio3d__bar">
-      <span id="r3d-name" class="radio3d__name" dir="auto" style="margin-right:auto;font-weight:700">Radio</span>
-      <button id="r3d-load" type="button" class="radio3d__load">Load the 3D radio</button>
-      <button id="r3d-prev" type="button" aria-label="Previous station">&#9664;&#9664;</button>
-      <button id="r3d-play" type="button" aria-label="Power">&#9654;</button>
-      <button id="r3d-next" type="button" aria-label="Next station">&#9654;&#9654;</button>
-      <input id="r3d-vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
-      <span id="r3d-status" class="radio3d__status">Press &#9654; or the power switch on the radio</span>
+    <div class="roadmap__cards">
+      <a class="roadmap__card" href="m1.html"><b>M1 · Tuner</b><span>623 kHz measured</span></a>
+      <a class="roadmap__card" href="m2.html"><b>M2 · Amplifier</b><span>1293× at 531 kHz</span></a>
+      <a class="roadmap__card" href="m3.html"><b>M3 · Speaker</b><span>167× audio gain</span></a>
+      <a class="roadmap__card" href="m4.html"><b>M4 · Meter</b><span>18→278 mV · 4 LEDs</span></a>
+      <a class="roadmap__card" href="finale.html"><b>Finale · Box</b><span>30×20×15 cm foam box</span></a>
     </div>
-    <p class="radio3d__cap">The boxed radio in 3D, textured from its own posters ? drag to spin it; the switch, knobs and LEDs are live.</p>
+  </section>
+
+  <!-- ================= STAGES ================= -->
+  <div class="stage-cards">
+    <a class="stage-card2 reveal" href="m1.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12v24M16 12v24M24 12v24M32 12v24M8 24h24M40 18v12"/></svg>
+      <h3>Select</h3>
+      <p>A coil and tuning capacitor pick one station; a 1N60P peak rectifier follows its peaks.</p>
+      <span class="stage-link">M1 · 623 kHz →</span>
+    </a>
+    <a class="stage-card2 reveal" href="m3.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h8M14 12v24l20-12zM34 24h8"/></svg>
+      <h3>Amplify</h3>
+      <p>Two CE stages lift the station before detection; an LM386 then drives the speaker.</p>
+      <span class="stage-link">M2 · 1293× → M3 · 167×</span>
+    </a>
+    <a class="stage-card2 reveal" href="m4.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36M12 38V26M22 38V18M32 38V30M42 38V22"/></svg>
+      <h3>Show</h3>
+      <p>LEVEL’s rise, amplified ×11 above an LED-referenced zero, climbs four threshold LEDs.</p>
+      <span class="stage-link">M4 · 18→278 mV →</span>
+    </a>
+  </div>
+
+  <!-- ================= CASE PANEL ================= -->
+  <section class="case-panel reveal">
+    <img src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished radio in its black foam box: front panel with five lit LEDs and control knobs" loading="lazy">
+    <div>
+      <span class="case-kicker">Finished build</span>
+      <h2 style="margin:.4rem 0 .6rem">From loose boards to one boxed radio</h2>
+      <p>Speaker, five LEDs, switch, both potentiometers and the tuning shaft come out through the front panel — and a Type-C socket in the side replaced every AA pack.</p>
+      <div class="chips">
+        <span class="badge badge--done">M1 · tuner · 623 kHz</span>
+        <span class="badge badge--done">M2 · amplifier · 1293×</span>
+        <span class="badge badge--done">M3 · speaker · 167×</span>
+        <span class="badge badge--done">M4 · meter · 18→278 mV</span>
+        <span class="badge badge--done">Finale · 30 × 20 × 15 cm</span>
+      </div>
+      <p><a class="btn-neon" href="finale.html">See the finished build</a></p>
+    </div>
   </section>
 
   <!-- ================= MILESTONES ================= -->
@@ -217,5 +220,6 @@
 <script src="js/reveal.js" defer></script>
 <script src="js/theme.js" defer></script>
 <script src="js/radio3d-loader.js" defer></script>
+<script src="js/dial.js" defer></script>
 </body>
 </html>
