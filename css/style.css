@@ -1071,6 +1071,7 @@ h2[id] { scroll-margin-top: 70px; }
 figure.hero-visual { padding: 0; overflow: hidden; }
 figure.hero-visual svg { width: 100%; display: block; }
 figure.hero-visual img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 42%; display: block; border: none; border-radius: 0; }
+figure.hero-visual--natural img { aspect-ratio: 4 / 3; object-position: center; }
 .viz-note {
   font-size: 0.82rem;
   color: var(--muted);
