@@ -320,12 +320,15 @@
     Every AA pack is gone. Two 3.7&nbsp;V lithium cells sit in parallel inside the box, with the
     Type-C charging module wired straight across them — they charge from the side socket whatever
     the front switch does. The rocker sits <i>after</i> the charger, on the load side: from the
-    switched rail the audio board (M3) runs directly, and an L7805CV regulator feeds board 1′
-    (M2) and the meter (M4).
+    switched rail the audio board (M3) runs directly. Board 1′ (M2) and the meter (M4) are fed
+    through an L7805CV from that same 3.7 V rail — below the ~7 V a 7805 needs to hold 5 V, so
+    it sits in dropout and passes most of the battery rail (minus its dropout) rather than a
+    stiff regulated 5 V. Both boards run from that rail as built, and the meter is re-zeroed
+    in the radio (M4, §5 step 3).
   </p>
 
     <figure class="reveal">
-    <svg viewBox="0 0 760 360" role="img" aria-label="Power diagram: a Type-C charger wired across two parallel 3.7 volt lithium cells, then a front rocker switch, then a split to the M3 audio board directly and through an L7805CV regulator to board 1 prime and the meter." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 360" role="img" aria-label="Power diagram: a Type-C charger wired across two parallel 3.7 volt lithium cells, then a front rocker switch, then a split to the M3 audio board directly and through an L7805CV in dropout on the 3.7 volt rail to board 1 prime and the meter." style="width:100%;height:auto;display:block">
       <rect x="0" y="0" width="760" height="360" style="fill:var(--svg-bg)"/>
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
         <rect x="24" y="70" width="150" height="84" rx="12" style="fill:var(--accent-2-soft);stroke:var(--accent-2)" stroke-width="2.5"/>
@@ -351,7 +354,7 @@
         <rect x="584" y="220" width="152" height="76" rx="12" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2.5"/>
         <text x="660" y="250" text-anchor="middle" class="sch-lbl" style="font-size:15px">M2 + M4</text>
         <text x="660" y="270" text-anchor="middle" class="sch-val" style="font-size:12px">board 1′ + meter</text>
-        <text x="660" y="287" text-anchor="middle" class="sch-val" style="font-size:12px">regulated output</text>
+        <text x="660" y="287" text-anchor="middle" class="sch-val" style="font-size:12px">dropout — battery rail</text>
 
         <path class="flowdash" d="M174,112 L204,112"/>
         <path class="flowdash" d="M354,112 L384,112"/>
@@ -362,7 +365,7 @@
         <text x="189" y="340" text-anchor="middle" class="sch-lbl" style="font-size:13px;fill:var(--accent-2)">charger across the cells — charges with the switch OFF</text>
       </g>
     </svg>
-    <figcaption>Figure 9 — the final power topology: charger across the cells, switch after it, audio direct, regulator feeding M2 + M4.</figcaption>
+    <figcaption>Figure 9 — the final power topology: charger across the cells, switch after it, audio direct, 7805 in dropout feeding M2 + M4.</figcaption>
   </figure>
 
   <div class="grid grid--2">
@@ -376,7 +379,7 @@
     </figure>
     <figure class="gallery reveal">
       <img src="images/power-regulator.jpg" width="619" height="1100" alt="Close-up of an L7805CV voltage regulator in a TO-220 package standing on a green board, held between fingers" loading="lazy">
-      <figcaption>Figure 12 — the L7805CV regulator; its output feeds board 1′ (M2) and the meter (M4).</figcaption>
+      <figcaption>Figure 12 — the L7805CV regulator; fed from the 3.7 V pack it sits in dropout, and its output feeds board 1′ (M2) and the meter (M4).</figcaption>
     </figure>
     <figure class="reveal">
       <img src="images/power-switch.jpg" width="1100" height="733" alt="Black rocker switch marked I and O held between fingers" loading="lazy">
