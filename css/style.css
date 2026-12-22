@@ -1033,6 +1033,11 @@ h2[id] { scroll-margin-top: 70px; }
 body.page-home .nav__inner, body.page-home .footer__inner { max-width: var(--maxw-wide); }
 .wrap--wide { max-width: var(--maxw-wide); }
 .neon-word { color: var(--neon); }
+.page-head h1 {
+  font-size: clamp(2.1rem, 5vw, 3rem); padding-bottom: 0.55rem; border-bottom: 2px solid var(--border);
+  background: repeating-linear-gradient(to right, var(--neon) 0 2px, transparent 2px 26px) left bottom / 100% 7px no-repeat;
+}
+@media print { .page-head h1 { background: none !important; } }
 .freq-strip {
   display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
   margin: 0.4rem 0 1.1rem; padding-top: 0.55rem; border-top: 2px solid var(--border);
