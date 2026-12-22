@@ -1050,6 +1050,31 @@ body.page-home .nav__inner, body.page-home .footer__inner { max-width: var(--max
 .milestone { transition: border-color 0.18s ease, box-shadow 0.18s ease; }
 .milestone:hover { border-color: var(--neon); box-shadow: 0 8px 28px var(--neon-glow); }
 
+/* ---------- interactive 3D radio (home) ---------- */
+.radio3d { margin: 2rem 0; }
+#r3d-stage {
+  position: relative; aspect-ratio: 16 / 10; max-height: 560px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--shadow), 0 0 34px var(--neon-glow);
+}
+.radio3d__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; border: none; }
+.radio3d.is-ready .radio3d__poster { display: none; }
+.radio3d__canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; cursor: grab; }
+.radio3d__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; margin-top: 0.7rem;
+  background: var(--glass-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.9rem;
+}
+.radio3d__bar button {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.35rem 0.8rem; cursor: pointer; font: inherit; font-size: 0.9rem;
+}
+.radio3d__bar button:hover { border-color: var(--neon); color: var(--neon); }
+.radio3d__load { border-color: var(--neon) !important; color: var(--neon) !important; font-weight: 700; }
+.radio3d__bar input { accent-color: var(--neon); width: 110px; }
+.radio3d__status { flex-basis: 100%; color: var(--muted); font-size: 0.82rem; min-height: 1.1em; }
+.radio3d__cap { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 0.5rem; }
+
 /* ---------- print (proper PDF output) ---------- */
 @media print {
   .nav, .footer, .toc, .progress, .theme-toggle { display: none !important; }

@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/">
 <link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" as="style" href="css/style.css">
 </head>
@@ -116,6 +117,25 @@
   </div>
 
 
+  <!-- ================= 3D RADIO ================= -->
+  <section id="radio3d" class="radio3d reveal" aria-label="Interactive 3D model of the finished radio">
+    <h2>Spin the finished radio</h2>
+    <p>Drag to turn the box — the rocker switch, the three knobs and the five LEDs all work, and &#9654; plays real stations.</p>
+    <div id="r3d-stage">
+      <img class="radio3d__poster" src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished boxed radio straight-on: speaker left, five lit LEDs, three knobs and the rocker switch (photo)" loading="lazy">
+    </div>
+    <div class="radio3d__bar">
+      <span id="r3d-name" class="radio3d__name" dir="auto" style="margin-right:auto;font-weight:700">Radio</span>
+      <button id="r3d-load" type="button" class="radio3d__load">Load the 3D radio</button>
+      <button id="r3d-prev" type="button" aria-label="Previous station">&#9664;&#9664;</button>
+      <button id="r3d-play" type="button" aria-label="Power">&#9654;</button>
+      <button id="r3d-next" type="button" aria-label="Next station">&#9654;&#9654;</button>
+      <input id="r3d-vol" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+      <span id="r3d-status" class="radio3d__status">Press &#9654; or the power switch on the radio</span>
+    </div>
+    <p class="radio3d__cap">The boxed radio in 3D, textured from its own posters ? drag to spin it; the switch, knobs and LEDs are live.</p>
+  </section>
+
   <!-- ================= MILESTONES ================= -->
   <h2>The milestones</h2>
 
@@ -196,5 +216,6 @@
 
 <script src="js/reveal.js" defer></script>
 <script src="js/theme.js" defer></script>
+<script src="js/radio3d-loader.js" defer></script>
 </body>
 </html>
