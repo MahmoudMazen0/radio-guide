@@ -6,66 +6,66 @@
 :root {
   color-scheme: light;
   /* palette */
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --text: #1a2029;
-  --muted: #5b6675;
-  --border: #dde3ea;
-  --accent: #0b6e6e;        /* teal — the radio */
-  --accent-soft: #e3f2f2;
+  --bg: #f8f3ec;
+  --surface: #fffdf8;
+  --surface-2: #f0e7d8;
+  --text: #211711;
+  --muted: #6f5f4c;
+  --border: #e2d3bd;
+  --accent: #8f2d12;        /* teal — the radio */
+  --accent-soft: #f9e7d7;
   --accent-2: #b45309;      /* amber — predictions / warnings */
-  --accent-2-soft: #fdf3e7;
+  --accent-2-soft: #fdf0dd;
   --good: #16794a;
-  --good-soft: #e7f5ee;
+  --good-soft: #e9f4e4;
   --neon: #c2570b;          /* decorative copper from the box sign */
   --neon-2: #b45309;
   --neon-glow: rgba(194, 87, 11, 0.25);
   --glass-bg: rgba(255, 255, 255, 0.82);
-  --code-bg: #f0f2f5;
+  --code-bg: #f3ece0;
 
   /* inline-SVG palette — every drawn element reads these, so the
      dark theme comes for free without per-colour attribute rules */
-  --svg-bg: #fbfcfd;
-  --svg-grid: #eef1f5;
-  --svg-axis: #9aa4b1;
-  --svg-line: #dde3ea;
-  --svg-ink: #1a2029;
-  --svg-mut: #5b6675;
+  --svg-bg: #fdfaf4;
+  --svg-grid: #f0e7d8;
+  --svg-axis: #a08b6f;
+  --svg-line: #e2d3bd;
+  --svg-ink: #211711;
+  --svg-mut: #6f5f4c;
 
   /* layout */
   --maxw: 880px;
   --maxw-wide: 1140px;
   --radius: 10px;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 16px rgba(16, 24, 40, 0.06);
+  --shadow: 0 1px 2px rgba(80, 50, 20, 0.05), 0 4px 16px rgba(80, 50, 20, 0.07);
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f141b;
-  --surface: #171e27;
-  --surface-2: #1f2935;
-  --text: #e6ebf2;
-  --muted: #9aa7b8;
-  --border: #2a3644;
-  --accent: #3dbfb8;
-  --accent-soft: #173a39;
-  --accent-2: #f0a04b;
-  --accent-2-soft: #3d2b17;
+  --bg: #171310;
+  --surface: #221a14;
+  --surface-2: #2e241b;
+  --text: #f5ead6;
+  --muted: #bfa07d;
+  --border: #443626;
+  --accent: #ff8a3d;
+  --accent-soft: #3a2410;
+  --accent-2: #ffc857;
+  --accent-2-soft: #40300f;
   --good: #4ade80;
   --good-soft: #173621;
-  --code-bg: #1f2935;
+  --code-bg: #2e241b;
   --neon: #ff9e45;
   --neon-2: #ffc857;
   --neon-glow: rgba(255, 158, 69, 0.35);
-  --glass-bg: rgba(23, 30, 39, 0.78);
+  --glass-bg: rgba(34, 26, 19, 0.8);
   --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.4);
 
-  --svg-bg: #1f2935;
-  --svg-grid: #26313e;
-  --svg-axis: #7a879a;
-  --svg-line: #2a3644;
-  --svg-ink: #e6ebf2;
-  --svg-mut: #9aa7b8;
+  --svg-bg: #251c14;
+  --svg-grid: #382a1b;
+  --svg-axis: #a98a5f;
+  --svg-line: #4a3823;
+  --svg-ink: #f5ead6;
+  --svg-mut: #c9ab7d;
 }
 
 /* radio theme — warm dark variant (the boxed radio's black/amber look).
@@ -100,6 +100,10 @@
   --svg-mut: #c9ab7d;
 }
 
+/* SVGs drawn with the old teal hex follow the active accent in every theme */
+.wrap svg [fill="#0b6e6e"] { fill: var(--accent); }
+.wrap svg [stroke="#0b6e6e"] { stroke: var(--accent); }
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -125,7 +129,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(253, 250, 244, 0.92);
   backdrop-filter: saturate(180%) blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -171,7 +175,7 @@ a:hover { text-decoration: underline; }
   left: 0;
   height: 3px;
   width: 0;
-  background: linear-gradient(90deg, var(--accent), #34a37f);
+  background: linear-gradient(90deg, var(--accent), var(--neon-2));
   z-index: 60;
   transition: width 60ms linear;
 }
@@ -203,7 +207,7 @@ a:hover { text-decoration: underline; }
 .toc a.is-current {
   color: var(--accent);
   background: var(--accent-soft);
-  border-color: rgba(11, 110, 110, 0.3);
+  border-color: var(--accent);
   font-weight: 600;
 }
 .toc__home { color: var(--muted); }
@@ -233,7 +237,7 @@ p { margin: 0.7rem 0; }
 
 /* ---------- hero (home) ---------- */
 .hero {
-  background: linear-gradient(135deg, #0b3d4f 0%, #0b6e6e 55%, #14807a 100%);
+  background: linear-gradient(135deg, #1a120c 0%, #3a2410 55%, #7a4413 100%);
   color: #fff;
   border-radius: 16px;
   padding: 2.5rem 2rem;
@@ -243,13 +247,13 @@ p { margin: 0.7rem 0; }
 }
 .hero h1 { color: #fff; margin-top: 0; font-size: clamp(1.9rem, 4.5vw, 3.1rem); text-transform: uppercase; letter-spacing: -0.01em; }
 .hero .neon-word { color: #ffb35c; text-shadow: 0 0 18px rgba(255, 138, 61, 0.55); }
-.hero p { color: #d7ecec; }
+.hero p { color: #f3e2c4; }
 .hero__kicker {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #8fd6d1;
+  color: #ffc857;
 }
 .hero__meta {
   display: flex;
@@ -260,7 +264,7 @@ p { margin: 0.7rem 0; }
 .chip {
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  color: #eaf6f5;
+  color: #f8ecd7;
   font-size: 0.8rem;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
@@ -324,7 +328,7 @@ p { margin: 0.7rem 0; }
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(11, 110, 110, 0.25);
+  border: 1px solid var(--accent);
 }
 .badge--soon { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
 .badge--done { background: var(--good-soft); color: var(--good); border-color: rgba(22,121,74,.3); }
@@ -575,7 +579,7 @@ a.milestone:hover {
 .seg__b.is-on, .chip.is-on {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: rgba(11, 110, 110, .35);
+  border-color: var(--accent);
   font-weight: 700;
 }
 .seg__b:focus-visible, .chip:focus-visible, .ghost:focus-visible {
@@ -861,7 +865,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.stat--hero { background: var(--accent-soft); border-color: rgba(11, 110, 110, 0.3); }
+.stat--hero { background: var(--accent-soft); border-color: var(--accent); }
 .stat--hero span { color: var(--accent); font-size: 1.2rem; }
 .stat span.is-ok  { color: var(--good); }
 .stat span.is-off { color: var(--accent-2); }
@@ -973,10 +977,10 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
   flex: 0 0 auto;
 }
 .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-[data-theme="dark"] .nav { background: rgba(23,30,39,0.92); }
+[data-theme="dark"] .nav { background: rgba(23,18,13,0.92); }
 [data-theme="dark"] tbody tr:nth-child(even) { background: #1a232f; }
 [data-theme="dark"] figure img { border-color: var(--border); }
-[data-theme="dark"] .hero { background: linear-gradient(135deg, #0a2e3a 0%, #0b3d3a 55%, #144e4a 100%); }
+[data-theme="dark"] .hero { background: linear-gradient(135deg, #1a120c 0%, #3a2410 55%, #7a4413 100%); }
 
 /* ---------- dark mode: inline SVG palette ----------
    Every figure and the simulator draw with hardcoded light-theme hex values as
@@ -1004,8 +1008,8 @@ button.ghost:hover { border-color: var(--accent); color: var(--accent); }
 [data-theme="dark"] .wrap svg [stroke="#eef1f5"] { stroke: #26313e; }
 [data-theme="dark"] .wrap svg [stroke="#cbd5e1"] { stroke: #3a4756; }
 
-[data-theme="dark"] .wrap svg [fill="#0b6e6e"] { fill: #3dbfb8; }
-[data-theme="dark"] .wrap svg [stroke="#0b6e6e"] { stroke: #3dbfb8; }
+[data-theme="dark"] .wrap svg [fill="#0b6e6e"] { fill: #ff8a3d; }
+[data-theme="dark"] .wrap svg [stroke="#0b6e6e"] { stroke: #ff8a3d; }
 [data-theme="dark"] .wrap svg [fill="#b45309"] { fill: #f0a04b; }
 [data-theme="dark"] .wrap svg [stroke="#b45309"] { stroke: #f0a04b; }
 [data-theme="dark"] .wrap svg [fill="#16794a"] { fill: #4ade80; }
