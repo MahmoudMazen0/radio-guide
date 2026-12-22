@@ -760,12 +760,17 @@
 
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">6 · Results and approximation error</h2>
+
+  <div class="glance"><span class="glance__chip"><b>819 → 623 kHz</b> f<sub>0</sub></span><span class="glance__chip"><b>+31.5%</b> error</span><span class="glance__chip"><b>Q 6.9</b> bench sweep</span></div>
   <p>
     Every approximation error is reported as
     <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (hand − bench) / bench</span>.
   </p>
 
-  <div class="table-wrap">
+  <details class="results-details">
+    <summary>Full results tables</summary>
+
+    <div class="table-wrap">
     <table>
       <caption>Table R — hand versus bench, with the error of each.</caption>
       <thead>
@@ -843,6 +848,8 @@
   </p>
 
   <!-- ================= 8. CHALLENGES ================= -->
+    </details>
+
   <h2 id="challenges">7 · Challenges</h2>
     <p class="lead">Three delays — none of them in the schematic.</p>
 

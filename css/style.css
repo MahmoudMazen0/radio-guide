@@ -1054,6 +1054,25 @@ table th { background: var(--surface-2); text-transform: uppercase; font-size: 0
 
 @media print { .stage-card, .roadmap__needle { display: none !important; } }
 
+/* ---------- results at a glance + collapsible full tables ---------- */
+.glance { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 1.1rem; }
+.glance__chip {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums;
+  font-size: 0.85rem; color: var(--muted); background: var(--glass-bg); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); border: 1px solid var(--border); border-top: 3px solid var(--neon);
+  border-radius: 10px; padding: 0.5rem 0.8rem;
+}
+.glance__chip b { color: var(--text); }
+details.results-details { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); margin: 1rem 0; }
+details.results-details > summary {
+  cursor: pointer; padding: 0.7rem 1rem; font-weight: 700; color: var(--neon);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem;
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+details.results-details > *:not(summary) { margin-left: 1rem; margin-right: 1rem; }
+details.results-details > summary { margin-left: 0; margin-right: 0; }
+@media print { details.results-details:not([open]) > *:not(summary) { display: block !important; } }
+
 /* ---------- print (proper PDF output) ---------- */
 @media print {
   .nav, .footer, .toc, .progress, .theme-toggle { display: none !important; }
