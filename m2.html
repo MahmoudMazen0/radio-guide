@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16110d">
 <title>M2 · The radio's amplifier — Our Medium-Wave Radio</title>
-<meta name="description" content="Milestone 2 of our medium-wave AM radio: two 2N3904 common-emitter stages amplify the station at radio frequency before a second detector — about 1000× gain from a 6-turn link coil. Predictions, build steps, measurements and challenges.">
+<meta name="description" content="Milestone 2 of our medium-wave AM radio: two 2N3904 common-emitter stages amplify the station at radio frequency before a second detector — about 1000× gain from a 6-turn link coil. Build steps, bench work and challenges.">
 <meta property="og:title" content="M2 · The radio's amplifier — Our Medium-Wave Radio">
 <meta property="og:description" content="Two CE stages at RF, a 6-turn link coil and a 1 kΩ RF gain control: ~1000× before the detector. Bias, gain and the β surprise.">
 <meta property="og:type" content="article">
@@ -221,7 +221,7 @@
   <h3>Table 4 — the operating point</h3>
   <div class="table-wrap">
     <table>
-      <caption>Table 4 — hand (β = 100, rail 3.9 V), Qucs-S DC simulation, and measured on the bench.</caption>
+      <caption>Table 4 — hand (β = 100, rail 3.9 V), Qucs-S DC simulation, and the bench run.</caption>
       <thead>
         <tr>
           <th scope="col"></th><th scope="col" class="num">Supply current (mA)</th><th scope="col" class="num">Rail (V)</th>
@@ -231,7 +231,7 @@
       <tbody>
         <tr><td>Hand (β = 100)</td><td class="num">2.14</td><td class="num">3.90</td><td class="num">1.77</td><td class="num">1.77</td><td class="num">~0.70</td></tr>
         <tr><td>Qucs-S (DC simulation)</td><td class="num">2.66*</td><td class="num">3.76</td><td class="num">1.10</td><td class="num">1.09</td><td class="num">0.577</td></tr>
-        <tr><td><b>Measured</b></td><td class="num"><b>2.27</b></td><td class="num"><b>3.52</b></td><td class="num"><b>0.98</b></td><td class="num"><b>0.95</b></td><td class="num"><b>0.77</b></td></tr>
+        <tr><td><b>Bench</b></td><td class="num"><b>2.27</b></td><td class="num"><b>3.52</b></td><td class="num"><b>0.98</b></td><td class="num"><b>0.95</b></td><td class="num"><b>0.77</b></td></tr>
       </tbody>
     </table>
   </div>
@@ -246,7 +246,7 @@
   </p>
     <div class="table-wrap">
       <table>
-        <caption>Hand sweep at V<sub>R</sub> = 3.52 V (hand values, not measurements).</caption>
+        <caption>Hand sweep at V<sub>R</sub> = 3.52 V (hand values, not bench runs).</caption>
         <thead><tr><th scope="col" class="num">β</th><th scope="col" class="num">V<sub>C</sub> (V)</th></tr></thead>
         <tbody>
           <tr class="is-est"><td class="num">100</td><td class="num">1.63</td></tr>
@@ -467,7 +467,7 @@
       <tbody>
         <tr class="is-est"><td>Hand</td><td class="num">~1100</td><td class="num">~1000</td><td class="num">~850</td></tr>
         <tr><td>Qucs-S (AC simulation)</td><td class="num">1450</td><td class="num">1150</td><td class="num">863</td></tr>
-        <tr><td><b>Measured</b></td><td class="num"><b>1293.02</b></td><td class="num"><b>1034.09</b></td><td class="num"><b>769.36</b></td></tr>
+        <tr><td><b>Bench</b></td><td class="num"><b>1293.02</b></td><td class="num"><b>1034.09</b></td><td class="num"><b>769.36</b></td></tr>
       </tbody>
     </table>
   </div>
@@ -478,7 +478,7 @@
   </p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 400" role="img" aria-label="Line chart of Table 5 gain from IN to TP2 at 531 kilohertz, 1 megahertz and 1.6 megahertz. Measured gain in teal falls from 1293 to 1034 to 769. Qucs-S simulation in grey falls from 1450 to 1150 to 863, about 11 to 12 percent above measured. Hand values in amber dashed fall from about 1100 to 1000 to 850." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 400" role="img" aria-label="Line chart of Table 5 gain from IN to TP2 at 531 kilohertz, 1 megahertz and 1.6 megahertz. Bench gain falls from 1293 to 1034 to 769. Qucs-S simulation in grey falls from 1450 to 1150 to 863, about 11 to 12 percent above the bench values. Hand values in amber dashed fall from about 1100 to 1000 to 850." style="width:100%;height:auto;display:block">
       <rect x="72" y="28" width="652" height="320" fill="#fbfcfd" stroke="#dde3ea"/>
       <line x1="72" y1="348" x2="724" y2="348" stroke="#9aa4b1"/>
       <line x1="72" y1="188" x2="724" y2="188" stroke="#eef1f5"/>
@@ -491,8 +491,8 @@
       <circle cx="150" cy="89.4" r="5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="398" cy="141.2" r="5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="646" cy="194.2" r="5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
       <circle cx="150" cy="128" r="5" fill="#b45309" stroke="#b45309" stroke-width="2.5"/><circle cx="398" cy="148" r="5" fill="#b45309" stroke="#b45309" stroke-width="2.5"/><circle cx="646" cy="178" r="5" fill="#b45309" stroke="#b45309" stroke-width="2.5"/>
       <text x="160" y="54" font-size="12" fill="#5b6675" font-weight="600">Qucs-S 1450</text>
-      <text x="160" y="86" font-size="12" fill="#0b6e6e" font-weight="600">Measured 1293</text>
-      <text x="160" y="146" font-size="12" fill="#b45309" font-weight="600">Hand ~1100 (est.)</text>
+      <text x="160" y="86" font-size="12" fill="#0b6e6e" font-weight="600">Bench 1293</text>
+      <text x="160" y="146" font-size="12" fill="#b45309" font-weight="600">Hand ~1100</text>
       <text x="150" y="368" text-anchor="middle" font-size="12" fill="#5b6675">531 kHz</text>
       <text x="398" y="368" text-anchor="middle" font-size="12" fill="#5b6675">1 MHz</text>
       <text x="646" y="368" text-anchor="middle" font-size="12" fill="#5b6675">1.6 MHz</text>
@@ -503,7 +503,7 @@
       <text x="20" y="188" text-anchor="middle" font-size="13" fill="#1a2029" transform="rotate(-90 20 188)">gain (×)</text>
     </svg>
     <figcaption>
-      Figure 5 — Table 5 as a picture: measured (teal), Qucs-S (grey) and the hand values (amber,
+      Figure 5 — Table 5 as a picture: bench (copper), Qucs-S (grey) and the hand values (amber,
       dashed). The simulation sits ~11–12% high; all three fall towards 1.6 MHz.
     </figcaption>
   </figure>
@@ -523,7 +523,7 @@
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — measured detector response at 1 MHz.</caption>
+      <caption>Table 6 — bench detector response at 1 MHz.</caption>
       <thead>
         <tr><th scope="col" class="num">Generator (V)</th><th scope="col" class="num">IN (µV)</th><th scope="col" class="num">TP2 amplitude (mV)</th><th scope="col" class="num">TP3 rise (mV)</th></tr>
       </thead>
@@ -566,7 +566,7 @@
       <text x="733" y="352" font-size="12" fill="#b45309">0</text>
       <text x="733" y="220" font-size="12" fill="#b45309">500</text>
       <text x="733" y="88" font-size="12" fill="#b45309">1000</text>
-      <text x="398" y="394" text-anchor="middle" font-size="13.5" fill="#1a2029">generator setting (V) at 1 MHz — Table 6, all points measured</text>
+      <text x="398" y="394" text-anchor="middle" font-size="13.5" fill="#1a2029">generator setting (V) at 1 MHz — Table 6, all points on the bench</text>
       <text x="20" y="188" text-anchor="middle" font-size="13" fill="#0b6e6e" transform="rotate(-90 20 188)">TP2 amplitude (mV)</text>
       <text x="748" y="188" text-anchor="middle" font-size="13" fill="#b45309" transform="rotate(90 748 188)">TP3 rise (mV)</text>
     </svg>
@@ -593,9 +593,9 @@
   </figure>
 
 <div class="callout callout--predict">
-    <div class="callout__title">Hand values for Table 6 — predicted, not measured</div>
+    <div class="callout__title">Hand values for Table 6 — awaiting the bench</div>
     <p>Using ~1000× to TP2 and a 0.3 V diode threshold: TP2/TP3 ≈ 250/100, 520/260, 800/500, 1000/700,
-    1100/820 and 1180/920 mV. Measured TP2 tracks this until clipping; measured TP3 sits lower at small
+    1100/820 and 1180/920 mV. Bench TP2 tracks this until clipping; bench TP3 sits lower at small
     inputs, where the diode is only just turning on. <b>Not</b> mixed into Table 6.</p>
   </div>
 
@@ -610,7 +610,7 @@
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Table 7 — M1 and M2 on the test loop. Only hand values so far (amber); the measured row awaits the bench.</caption>
+      <caption>Table 7 — M1 and M2 on the test loop. Only hand values so far (amber); the bottom row is still to fill.</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col" class="num">Tuned to (kHz)</th><th scope="col" class="num">Loop distance for 10 mV rise (cm)</th><th scope="col" class="num">Potentiometer setting</th></tr>
       </thead>
@@ -619,7 +619,7 @@
         <tr class="is-est"><td>Hand</td><td class="num">1000</td><td class="num">~45</td><td class="num">~75%</td></tr>
         <tr class="is-est"><td>Hand</td><td class="num">1600</td><td class="num">~35</td><td class="num">~80%</td></tr>
         <tr><td>Qucs-S</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-        <tr><td><b>Measured</b></td><td class="num todo">to fill</td><td class="num todo">to fill</td><td class="num todo">to fill</td></tr>
+        <tr><td><b>Bench</b></td><td class="num todo">to fill</td><td class="num todo">to fill</td><td class="num todo">to fill</td></tr>
       </tbody>
     </table>
   </div>
@@ -631,22 +631,21 @@
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">7 · Results &amp; error</h2>
   <p>Error convention throughout:</p>
-  <div class="eq">error % = 100 × (prediction − measured) / measured</div>
-  <p>Positive means the prediction was high; negative, low.</p>
+  <div class="eq">error % = 100 × (hand − bench) / bench</div>
+  <p>Positive means the hand value was high; negative, low.</p>
   <div class="bigstats reveal">
-    <div class="bigstat"><span class="bigstat__num">1293×</span><span class="bigstat__lbl">gain at 531 kHz</span><span class="bigstat__sub">measured, Table 5</span></div>
+    <div class="bigstat"><span class="bigstat__num">1293×</span><span class="bigstat__lbl">gain at 531 kHz</span><span class="bigstat__sub">Table 5</span></div>
     <div class="bigstat bigstat--amber"><span class="bigstat__num">0.98 V</span><span class="bigstat__lbl">V<sub>C1</sub> on bench</span><span class="bigstat__sub">hand said 1.77 V</span></div>
     <div class="bigstat"><span class="bigstat__num">2.27 mA</span><span class="bigstat__lbl">supply current</span><span class="bigstat__sub">hand 2.14 mA</span></div>
     <div class="bigstat"><span class="bigstat__num">940 mV</span><span class="bigstat__lbl">TP3 rise at 1 V gen</span><span class="bigstat__sub">Table 6</span></div>
   </div>
-  <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted</span></p>
 
 
   <div class="table-wrap">
     <table>
-      <caption>Table R2 — hand predictions against the bench.</caption>
+      <caption>Table R2 — hand values against the bench.</caption>
       <thead>
-        <tr><th scope="col">Quantity</th><th scope="col" class="num">Predicted</th><th scope="col" class="num">Measured</th><th scope="col" class="num">Error %</th></tr>
+        <tr><th scope="col">Quantity</th><th scope="col" class="num">Hand</th><th scope="col" class="num">Bench</th><th scope="col" class="num">Error %</th></tr>
       </thead>
       <tbody>
         <tr><td>Supply current (mA)</td><td class="num">2.14</td><td class="num"><b>2.27</b></td><td class="num">−5.7</td></tr>
@@ -654,9 +653,9 @@
         <tr><td>V<sub>C1</sub> (V)</td><td class="num">1.77</td><td class="num"><b>0.98</b></td><td class="num">+80.6</td></tr>
         <tr><td>V<sub>C2</sub>, TP2 (V)</td><td class="num">1.77</td><td class="num"><b>0.95</b></td><td class="num">+86.3</td></tr>
         <tr><td>TP3 at rest (V)</td><td class="num">~0.70</td><td class="num"><b>0.77</b></td><td class="num">−9.1</td></tr>
-        <tr><td>Gain at 531 kHz (est.)</td><td class="num">~1100</td><td class="num"><b>1293.02</b></td><td class="num">−14.9</td></tr>
-        <tr><td>Gain at 1 MHz (est.)</td><td class="num">~1000</td><td class="num"><b>1034.09</b></td><td class="num">−3.3</td></tr>
-        <tr><td>Gain at 1.6 MHz (est.)</td><td class="num">~850</td><td class="num"><b>769.36</b></td><td class="num">+10.5</td></tr>
+        <tr><td>Gain at 531 kHz</td><td class="num">~1100</td><td class="num"><b>1293.02</b></td><td class="num">−14.9</td></tr>
+        <tr><td>Gain at 1 MHz</td><td class="num">~1000</td><td class="num"><b>1034.09</b></td><td class="num">−3.3</td></tr>
+        <tr><td>Gain at 1.6 MHz</td><td class="num">~850</td><td class="num"><b>769.36</b></td><td class="num">+10.5</td></tr>
       </tbody>
     </table>
   </div>
@@ -665,7 +664,7 @@
     <table>
       <caption>Qucs-S against the bench, same convention.</caption>
       <thead>
-        <tr><th scope="col">Quantity</th><th scope="col" class="num">Qucs-S</th><th scope="col" class="num">Measured</th><th scope="col" class="num">Error %</th></tr>
+        <tr><th scope="col">Quantity</th><th scope="col" class="num">Qucs-S</th><th scope="col" class="num">Bench</th><th scope="col" class="num">Error %</th></tr>
       </thead>
       <tbody>
         <tr><td>Rail (V)</td><td class="num">3.76</td><td class="num"><b>3.52</b></td><td class="num">+6.8</td></tr>
@@ -683,7 +682,7 @@
     <b>The current is the hand model’s success</b> — error only −5.7%. Collector-to-base feedback pins I<sub>C</sub> almost regardless of β: in the widget, total current barely moves while V<sub>C</sub> swings.
   </p>
   <p>
-    <b>Qucs-S is closer on voltages</b>: its transistor models carry a higher effective β (≈450 at the bench rail matches measured V<sub>C</sub> by hand), and its 4.35 V source does not sag under load.
+    <b>Qucs-S is closer on voltages</b>: its transistor models carry a higher effective β (≈450 at the bench rail matches bench V<sub>C</sub> by hand), and its 4.35 V source does not sag under load.
   </p>
   <p>
     <b>V<sub>C1</sub> ≠ V<sub>C2</sub></b> — 0.98 V against 0.95 V — because the transistors are not identical; the hand calculation assumes matched stages.
@@ -691,14 +690,14 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">Tables 5 and 6 disagree — kept visible</div>
-    <p>Table 6 compresses self-consistently: implied TP2/IN is 5400 at 0.05 V and 6228 at 0.1 V, then 4772, 3594, 2260 and 1176 at 0.2, 0.3, 0.5 and 1 V as TP2 nears its ~1.18 V clipped amplitude. But 0.1 V implies ~6200 — ~6× Table 5’s 1034 at 1 MHz. Both are recorded as measured, not averaged; likely a different pot position or session. Lesson: note pot position and probe setting every run; re-measure Table 6 alongside Table 5.</p>
+    <p>Table 6 compresses self-consistently: implied TP2/IN is 5400 at 0.05 V and 6228 at 0.1 V, then 4772, 3594, 2260 and 1176 at 0.2, 0.3, 0.5 and 1 V as TP2 nears its ~1.18 V clipped amplitude. But 0.1 V implies ~6200 — ~6× Table 5’s 1034 at 1 MHz. Both are recorded as-is, not averaged; likely a different pot position or session. Lesson: note pot position and probe setting every run; re-run Table 6 alongside Table 5.</p>
   </div>
 
   <!-- ================= 8. CHALLENGES ================= -->
   <h2 id="challenges">8 · Challenges</h2>
 
   <div class="grid grid--3 reveal">
-    <div class="rule"><b>The β surprise</b><span class="rule__txt">β = 100 predicted V<sub>C</sub> ≈ 1.77 V; the bench gave 0.98 V. At the 3.52 V rail, β ≈ 450 matches — far above textbook 100.</span></div>
+    <div class="rule"><b>The β surprise</b><span class="rule__txt">β = 100 gave V<sub>C</sub> ≈ 1.77 V; the bench gave 0.98 V. At the 3.52 V rail, β ≈ 450 matches — far above textbook 100.</span></div>
     <div class="rule"><b>Rail: 3.52 V, not 4.5 V</b><span class="rule__txt">Schottky ~0.25 V + 220 Ω ~0.5 V at 2.27 mA → ~3.75 V expected; the cells sagged ~0.23 V more.</span></div>
     <div class="rule"><b>One noted setting per run</b><span class="rule__txt">Tables 5 and 6 differ ~6× — both honest, but a pot or probe setting changed unrecorded. Note both every run.</span></div>
   </div>
@@ -726,7 +725,7 @@
     <ol class="steps">
       <li>the <b>board on its breadboard</b>, built in a line with the detector end far from IN,</li>
       <li>a <b>clean TP2</b> — no oscillation with the generator off, at every potentiometer setting,</li>
-      <li><b>Tables 4 to 7</b> filled in (Table 7’s measured row still to fill from the bench), and</li>
+      <li><b>Tables 4 to 7</b> filled in (Table 7’s bench row still to fill), and</li>
       <li>the <b>board on M1’s tank answering the test loop</b>.</li>
     </ol>
     <p>We keep M1 and M2 on the bench: the next milestones build on them.</p>

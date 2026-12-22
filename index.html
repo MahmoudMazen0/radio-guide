@@ -8,7 +8,7 @@
 <title>Our Medium-Wave Radio — a DIY guide · ELEG103</title>
 <meta name="description" content="Our medium-wave AM radio in five pages: tuner, RF amplifier, speaker, signal meter — and the finished boxed set, filmed working. ELEG103, Fall 2026, Cairo University.">
 <meta property="og:title" content="Our Medium-Wave Radio — a DIY guide · ELEG103">
-<meta property="og:description" content="Tuner → RF gain → detector → audio → boxed radio: predictions, measurements and challenges, with the finished set on video.">
+<meta property="og:description" content="Tuner → RF gain → detector → audio → boxed radio: bench work and challenges, with the finished set on video.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/">
 <link rel="stylesheet" href="css/style.css">
@@ -42,7 +42,7 @@
       <div class="hero__kicker">ELEG103 · Analog and Digital Electronics · Fall 2026</div>
       <h1>Building a medium-wave <span class="neon-word">radio</span>, one milestone at a time</h1>
       <p>
-        What we did, how we predicted it, what we measured, and where we stumbled —
+        What we did, how we worked it out, what the bench gave, and where we stumbled —
         one page per milestone, from tuner to the boxed radio.
       </p>
       <p>
@@ -56,7 +56,7 @@
         <div id="r3d-stage">
           <img class="radio3d__poster" src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished boxed radio straight-on: speaker left, five lit LEDs, three knobs and the rocker switch (photo)" loading="lazy">
         </div>
-        <div class="stage-card sc1"><b>Tank · M1</b><span>623 kHz measured</span></div>
+        <div class="stage-card sc1"><b>Tank · M1</b><span>623 kHz</span></div>
         <div class="stage-card sc2"><b>RF gain · M2</b><span>1293× at 531 kHz</span></div>
         <div class="stage-card sc3"><b>Speaker · M3</b><span>167× audio gain</span></div>
         <div class="stage-card sc4"><b>Signal meter · M4</b><span>4 LEDs · 18→278 mV</span></div>
@@ -89,7 +89,7 @@
       <i class="roadmap__needle" id="dial-needle" aria-hidden="true"></i>
     </div>
     <div class="roadmap__cards">
-      <a class="roadmap__card" href="m1.html"><b>M1 · Tuner</b><span>623 kHz measured</span></a>
+      <a class="roadmap__card" href="m1.html"><b>M1 · Tuner</b><span>623 kHz</span></a>
       <a class="roadmap__card" href="m2.html"><b>M2 · Amplifier</b><span>1293× at 531 kHz</span></a>
       <a class="roadmap__card" href="m3.html"><b>M3 · Speaker</b><span>167× audio gain</span></a>
       <a class="roadmap__card" href="m4.html"><b>M4 · Meter</b><span>18→278 mV · 4 LEDs</span></a>
@@ -146,7 +146,7 @@
     <h3>A coil, a tuning capacitor and a peak rectifier</h3>
     <p>
       A 75-turn coil and tuning capacitor pick one station; a 1N60P follows its peaks.
-      Bench <b>f<sub>0</sub> 623 kHz</b> vs 819 predicted — stray capacitance explains it.
+      Bench <b>f<sub>0</sub> 623 kHz</b> vs 819 on paper — stray capacitance explains it.
     </p>
     <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB2 · Checkpoint 3 sign-off</p>
   </a>
@@ -157,7 +157,7 @@
     <h3>Two CE stages before the detector</h3>
     <p>
       Link coil + two CE stages lift a station roughly <b>1000×</b> before the detector.
-      Measured gains <b>1293 / 1034 / 769</b> across the band.
+      Gains <b>1293 / 1034 / 769</b> across the band.
     </p>
     <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB3 · Checkpoint 3 · 15 Nov</p>
   </a>
@@ -206,6 +206,9 @@
     </p>
     <p style="margin:.35rem 0 0;color:var(--muted)">
       Supervised by <b>Dr. Asem Alaa</b> · TAs <b>Sara Habo</b> · <b>Mikhail Nady Daoud</b>
+    </p>
+    <p style="margin:.7rem 0 0;padding-left:.8rem;border-left:3px solid var(--neon)">
+      Thank you, Dr. Asem Alaa — and our TAs Sara Habo and Mikhail Nady Daoud — for seeing us through this build. We came away understanding every stage of the radio in front of us, grateful for the guidance and patience throughout.
     </p>
   </div>
 

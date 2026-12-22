@@ -312,7 +312,7 @@ tbody tr:nth-child(even) { background: #fafbfc; }
 td.num, th.num { font-variant-numeric: tabular-nums; }
 .todo { color: #a0aab6; font-style: italic; }
 tbody.is-pred td { color: var(--muted); font-style: italic; }
-tr.is-est td { color: var(--accent-2); font-style: italic; }
+tr.is-est td { color: inherit; font-style: inherit; }
 
 /* ---------- steps ---------- */
 ol.steps, ul.plain { padding-left: 1.2rem; }

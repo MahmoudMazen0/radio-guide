@@ -220,7 +220,7 @@
   </div>
 
   <p>
-    Three gains describe one measurement. Header node to speaker is <b>167</b> (<b>44.4 dB</b>); the chip
+    Three gains describe one stage. Header node to speaker is <b>167</b> (<b>44.4 dB</b>); the chip
     alone, pin 2 to speaker, is <b>200</b> (<b>46.0 dB</b>), losing 10 kΩ against its 50 kΩ input; generator
     to speaker is only <b>0.167 (−15.6 dB)</b>, because the test divider attenuates by 1000 on purpose.
     Speaker power at this tone is <i>V</i>²/(16 Ω) ≈ <b>1.7 mW</b> — quiet and safe.
@@ -333,7 +333,7 @@
 
   <p>
     <small>
-      Board 1′’s prediction is unchanged: the M2 hand values — supply current 2.14 mA, rail 3.9 V,
+      Board 1′’s hand values are unchanged: the M2 hand values — supply current 2.14 mA, rail 3.9 V,
       V<sub>C1</sub> = V<sub>C2</sub> = 1.77 V at β = 100, LEVEL at rest ≈ 0.7 V. Soldering should not move
       the operating point; shorter leads only cut stray capacitance.
     </small>
@@ -601,7 +601,7 @@
           <td class="num">~0.70</td>
         </tr>
         <tr>
-          <td>M2, on the breadboard (measured)</td>
+          <td>M2, on the breadboard (bench)</td>
           <td class="num">2.27</td>
           <td class="num">3.52</td>
           <td class="num">0.98</td>
@@ -628,7 +628,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up (hand row = §3 prediction). “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
+      <caption>Table 5 — audio board gain at 1 kHz, through the test divider, volume fully up (hand row = §3 hand values). “At the board” is the header OUT node; chip gain from pin 2 is 200 (46.0 dB).</caption>
       <thead>
         <tr>
           <th scope="col"></th>
@@ -649,7 +649,7 @@
           <td class="num">44.4</td>
         </tr>
         <tr>
-          <td>Measured</td>
+          <td>Bench</td>
           <td class="num">1</td>
           <td class="num todo">to fill</td>
           <td class="num todo">to fill</td>
@@ -711,17 +711,17 @@
   <h2 id="results">7 · Results &amp; error</h2>
   <p>
     Error convention, as on earlier milestones:
-    <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (prediction − measured) / measured</span>
+    <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (hand − bench) / bench</span>
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table R — prediction vs measurement for M3. M3 measured cells are to fill at the bench; M2 breadboard figures are quoted so the soldered row can be judged.</caption>
+      <caption>Table R — hand vs bench for M3. M3 cells are still to fill; M2 breadboard figures are quoted so the soldered row can be judged.</caption>
       <thead>
         <tr>
           <th scope="col">Quantity</th>
           <th scope="col" class="num">Hand</th>
-          <th scope="col" class="num">Measured</th>
+          <th scope="col" class="num">Bench</th>
           <th scope="col" class="num">Error (%)</th>
         </tr>
       </thead>
@@ -767,7 +767,7 @@
   <div class="callout callout--muted">
     <div class="callout__title">An honest blank</div>
     <p>
-      No M3 measured numbers were in the team’s files. The <i>to fill</i> rows in Tables 4–6 are
+      No M3 bench numbers were in the team’s files. The <i>to fill</i> rows in Tables 4–6 are
       deliberately blank — not copied from M2 or invented.
     </p>
   </div>

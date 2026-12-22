@@ -73,10 +73,10 @@
           'The bench instead read 2.27 mA total but VC1 = 0.98 V — almost the same current, ' +
           'very different voltage. That is the β story in §7.';
       } else if (isBenchLike) {
-        out.story.innerHTML = '<b>Bench-like region.</b> At the measured rail of 3.52 V, ' +
+        out.story.innerHTML = '<b>Bench-like region.</b> At the bench rail of 3.52 V, ' +
           'β ≈ 450 lands on VC = <span class="hi">' + VC.toFixed(2) + ' V</span>, the bench VC1. ' +
           'Notice the current barely moved: the feedback resistor holds IC while β moves VC. ' +
-          '<span class="ok">This is an inference from the hand model, not a transistor measurement.</span>';
+          '<span class="ok">This is an inference from the hand model, not a transistor bench reading.</span>';
       } else {
         out.story.innerHTML = 'At VR = <span class="hi">' + VR.toFixed(2) + ' V</span> and β = <span class="hi">' +
           Math.round(beta) + '</span>, VC = <span class="hi">' + VC.toFixed(2) + ' V</span> per stage. ' +

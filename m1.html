@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16110d">
 <title>M1 · The radio's tuner and detector — Our Medium-Wave Radio</title>
-<meta name="description" content="Milestone 1 of our medium-wave AM radio: a 75-turn coil and a tuning capacitor pick one frequency, and a 1N60P peak rectifier detects it. Predictions, build steps, measurements and challenges.">
+<meta name="description" content="Milestone 1 of our medium-wave AM radio: a 75-turn coil and a tuning capacitor pick one frequency, and a 1N60P peak rectifier detects it. Build steps, bench work and challenges.">
 <meta property="og:title" content="M1 · The radio's tuner and detector — Our Medium-Wave Radio">
 <meta property="og:description" content="Wheeler, a hand-wound 75-turn coil, f0 620 kHz instead of 819, Q 6.9, and the stray capacitance that explains it.">
 <meta property="og:type" content="article">
@@ -50,12 +50,11 @@
       <span><b>Supervised by</b> Dr. Asem Alaa · TAs Sara Habo · Mikhail Nady Daoud</span>
     </div>
       <div class="bigstats reveal">
-      <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">Measured f<sub>0</sub></span><span class="bigstat__sub">819 kHz was predicted</span></div>
+      <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">Bench f<sub>0</sub></span><span class="bigstat__sub">819 kHz on paper</span></div>
       <div class="bigstat"><span class="bigstat__num">6.9</span><span class="bigstat__lbl">Q</span><span class="bigstat__sub">578–668 kHz (−3 dB)</span></div>
       <div class="bigstat"><span class="bigstat__num">+100 pF</span><span class="bigstat__lbl">stray C (×1 probe)</span><span class="bigstat__sub">explains the gap</span></div>
       <div class="bigstat bigstat--amber"><span class="bigstat__num">17.2 mV</span><span class="bigstat__lbl">TP3 at 1 V</span><span class="bigstat__sub">the anomaly in Table 6</span></div>
     </div>
-      <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted</span></p>
   </header>
 
   <figure class="hero-visual reveal">
@@ -156,7 +155,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 4 — M1’s predictions: the coil of 75 turns, the tuning capacitor from 20 pF to 280 pF, and the detector.</caption>
+      <caption>Table 4 — M1’s hand values: the coil of 75 turns, the tuning capacitor from 20 pF to 280 pF, and the detector.</caption>
       <thead>
         <tr>
           <th class="num">L (µH)</th>
@@ -180,7 +179,7 @@
 
   <!-- ================= 4. SIMULATE ================= -->
   <h2 id="simulate">4 · Simulate — the tank, live</h2>
-  <p>The hand prediction above, run live: a parallel <i>LC</i> driven by the current the test loop induces, in your browser. Move the sliders and watch resonance move.</p>
+  <p>The hand values above, run live: a parallel <i>LC</i> driven by the current the test loop induces, in your browser. Move the sliders and watch resonance move.</p>
 
   <div class="sim">
     <div class="sim__head">
@@ -229,7 +228,7 @@
       <label class="ctrl">
         <span class="ctrl__label">Quality factor Q <output id="valQ">6.9</output></span>
         <input type="range" id="inQ" min="1" max="300" step="0.1" value="6.9">
-        <span class="ctrl__hint">6.9 is what our sweep actually measured.</span>
+        <span class="ctrl__hint">6.9 is what our sweep actually gave.</span>
       </label>
     </div>
 
@@ -572,7 +571,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — tank at TP1, test-loop driven. Upper row: Table 4 prediction. Lower row: measured (×1 probe still on TP1, §8.2).</caption>
+      <caption>Table 5 — tank at TP1, test-loop driven. Upper row: Table 4 hand values. Lower row: bench values (×1 probe still on TP1, §8.2).</caption>
       <thead>
         <tr>
           <th class="num">Band’s low end (kHz)</th>
@@ -612,7 +611,7 @@
   </div>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 440" role="img" aria-label="Measured TP1 peak versus frequency: a fitted parallel-tank curve with seven bench points. The seven points cluster near the peak; the curve peaks at 623 kHz with Vmax 3.473 volts, and the -3 dB points are 578 and 668 kHz, giving Q 6.9." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 440" role="img" aria-label="TP1 peak versus frequency: a fitted parallel-tank curve with seven bench points. The seven points cluster near the peak; the curve peaks at 623 kHz with Vmax 3.473 volts, and the -3 dB points are 578 and 668 kHz, giving Q 6.9." style="width:100%;height:auto;display:block">
       <!-- frame -->
       <rect x="72" y="28" width="652" height="332" fill="#fbfcfd" stroke="#dde3ea"/>
       <!-- horizontal grid -->
@@ -639,7 +638,7 @@
       <text x="369.9" y="44" font-size="12.5" fill="#0b6e6e" font-weight="600">f₀ 623.1 kHz · Vmax 3.473 V</text>
       <!-- fitted curve -->
       <polyline points="72.0,289.8 81.3,282.6 90.6,275.2 99.9,267.5 109.3,259.6 118.6,251.5 127.9,243.2 137.2,234.6 146.5,225.8 155.8,216.7 165.1,207.5 174.5,198.1 183.8,188.5 193.1,178.8 202.4,169.0 211.7,159.1 221.0,149.2 230.3,139.3 239.7,129.6 249.0,120.0 258.3,110.6 267.6,101.5 276.9,92.9 286.2,84.8 295.5,77.2 304.9,70.4 314.2,64.3 323.5,59.1 332.8,54.9 342.1,51.6 351.4,49.4 360.7,48.2 370.1,48.2 379.4,49.2 388.7,51.3 398.0,54.4 407.3,58.4 416.6,63.2 425.9,68.9 435.3,75.3 444.6,82.3 453.9,89.8 463.2,97.7 472.5,106.0 481.8,114.5 491.1,123.2 500.5,132.1 509.8,141.0 519.1,150.0 528.4,158.9 537.7,167.7 547.0,176.4 556.3,185.1 565.7,193.5 575.0,201.8 584.3,209.9 593.6,217.8 602.9,225.6 612.2,233.1 621.5,240.4 630.9,247.5 640.2,254.4 649.5,261.1 658.8,267.7 668.1,274.0 677.4,280.1 686.7,286.0 696.1,291.8 705.4,297.4 714.7,302.8 724.0,308.0" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <!-- measured points -->
+      <!-- bench points -->
       <circle cx="258.3" cy="110.2" r="4.5" fill="#fff" stroke="#1a2029" stroke-width="2.4"/>
       <circle cx="304.9" cy="72.3" r="4.5" fill="#fff" stroke="#1a2029" stroke-width="2.4"/>
       <circle cx="334.9" cy="53.3" r="4.5" fill="#fff" stroke="#1a2029" stroke-width="2.4"/>
@@ -687,9 +686,9 @@
   </figure>
 
   <figure class="fig--narrow reveal">
-    <img src="images/tp1-scope.png" width="792" height="750" alt="Scope screenshot of TP1 at resonance on the RIGOL DS1052E, showing about four cycles of a sine wave with the scope’s measurement table open" loading="lazy">
+    <img src="images/tp1-scope.png" width="792" height="750" alt="Scope screenshot of TP1 at resonance on the RIGOL DS1052E, showing about four cycles of a sine wave with the scope’s readings table open" loading="lazy">
     <figcaption>
-      Figure 4 — TP1 at f<sub>0</sub>, with the scope’s own measurement table open.
+      Figure 4 — TP1 at f<sub>0</sub>, with the scope’s own readings table open.
     </figcaption>
   </figure>
 
@@ -700,7 +699,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — the detector at f<sub>0</sub>. The 1 V row is measured; the five lower settings are scaled from it (amber), not bench readings.</caption>
+      <caption>Table 6 — the detector at f<sub>0</sub>. The 1 V row is on the bench; the five lower settings are scaled from it (amber), not bench readings.</caption>
       <thead>
         <tr><th class="num">Source setting (V)</th><th class="num">TP1’s peak (mV)</th><th class="num">TP3, DC (mV)</th></tr>
       </thead>
@@ -716,7 +715,7 @@
   </div>
 
   <div class="callout callout--predict">
-    <div class="callout__title">Only the 1 V row was measured</div>
+    <div class="callout__title">Only the 1 V row is on the bench</div>
     <p>The five amber rows are scaled — shape only. And 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV: flagged in §8.3.</p>
   </div>
 
@@ -763,14 +762,14 @@
   <h2 id="results">7 · Results and approximation error</h2>
   <p>
     Every approximation error is reported as
-    <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (prediction − measured) / measured</span>.
+    <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (hand − bench) / bench</span>.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table R — prediction versus measurement, with the error of each.</caption>
+      <caption>Table R — hand versus bench, with the error of each.</caption>
       <thead>
-        <tr><th>Quantity</th><th class="num">Predicted</th><th class="num">Measured</th><th class="num">Error (%)</th></tr>
+        <tr><th>Quantity</th><th class="num">Hand</th><th class="num">Bench</th><th class="num">Error (%)</th></tr>
       </thead>
       <tbody>
         <tr><td>f<sub>0</sub> at half travel</td><td class="num">819 kHz</td><td class="num"><b>623 kHz</b></td><td class="num"><b>+31.5</b></td></tr>
@@ -783,16 +782,16 @@
     </table>
   </div>
 
-  <p><small>‘Measured’: f<sub>0</sub> = fitted sweep peak; band ends = direct readings; <i>C</i> derived from f<sub>0</sub> and <i>L</i>; RC = marked 15 kΩ × 3.3 nF multiplied out, not independent; <i>L</i> has no bench value.</small></p>
+  <p><small>‘Bench’: f<sub>0</sub> = fitted sweep peak; band ends = direct readings; <i>C</i> derived from f<sub>0</sub> and <i>L</i>; RC = marked 15 kΩ × 3.3 nF multiplied out, not independent; <i>L</i> has no bench value.</small></p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 255" role="img" aria-label="Bar chart comparing predicted and measured values in three pairs, each pair scaled to its predicted value: f0 predicted 819 kilohertz versus measured 623; band low end 557 versus 427; band high end 2.08 megahertz versus 0.671." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 255" role="img" aria-label="Bar chart comparing hand and bench values in three pairs, each pair scaled to its hand value: f0 hand 819 kilohertz versus bench 623; band low end 557 versus 427; band high end 2.08 megahertz versus 0.671." style="width:100%;height:auto;display:block">
       <rect x="0" y="0" width="760" height="255" style="fill:var(--svg-bg)"/>
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
         <rect x="548" y="16" width="14" height="10" style="fill:var(--accent-2)"/>
-        <text x="568" y="26" class="sch-val" style="font-size:12px">Predicted</text>
+        <text x="568" y="26" class="sch-val" style="font-size:12px">Hand</text>
         <rect x="548" y="34" width="14" height="10" style="fill:var(--accent)"/>
-        <text x="568" y="44" class="sch-val" style="font-size:12px">Measured</text>
+        <text x="568" y="44" class="sch-val" style="font-size:12px">Bench</text>
 
         <text x="186" y="93" text-anchor="end" class="sch-lbl" style="font-size:13px">f<sub>0</sub> at half travel</text>
         <rect x="196" y="66" width="300" height="20" style="fill:var(--accent-2)"/>
@@ -814,7 +813,7 @@
       </g>
     </svg>
     <figcaption>
-    Figure 6 — prediction (amber) vs bench (teal), each pair scaled to its prediction; the ×1 probe’s ≈100 pF explains the gap (§8.2).
+    Figure 6 — hand (amber) vs bench (copper), each pair scaled to its hand value; the ×1 probe’s ≈100 pF explains the gap (§8.2).
   </figcaption>
   </figure>
 
@@ -840,7 +839,7 @@
   </div>
 
     <p>
-    One candidate explains the gap alone; the rest are a few percent. Wheeler was right about <i>L</i> and <i>C</i>, wrong about what else sits across <i>C</i>. And <b>L</b> still has no bench value (no LCR meter) — it is checked only through the f<sub>0</sub> it predicts.
+    One candidate explains the gap alone; the rest are a few percent. Wheeler was right about <i>L</i> and <i>C</i>, wrong about what else sits across <i>C</i>. And <b>L</b> still has no bench value (no LCR meter) — it is checked only through the f<sub>0</sub> it gives on paper.
   </p>
 
   <!-- ================= 8. CHALLENGES ================= -->
@@ -848,7 +847,7 @@
     <p class="lead">Three delays — none of them in the schematic.</p>
 
   <h3>8.1 · Wire, turns and enamel</h3>
-  <p>75 turns × 0.3 mm must land tight, side by side, never crossed: a crossing lowers <i>L</i>, a gap raises it, and neither shows until f<sub>0</sub> misses Wheeler. Perfectly tight, <i>l</i> would be 22.5 mm; ours measured ≈25 mm — the value used in §3. Enamel comes off only where solder goes: a half-scraped end looks right and still reads open.</p>
+  <p>75 turns × 0.3 mm must land tight, side by side, never crossed: a crossing lowers <i>L</i>, a gap raises it, and neither shows until f<sub>0</sub> misses Wheeler. Perfectly tight, <i>l</i> would be 22.5 mm; ours came out ≈25 mm — the value used in §3. Enamel comes off only where solder goes: a half-scraped end looks right and still reads open.</p>
 
   <h3>8.2 · The probe moved the resonance</h3>
   <p>A ×1 probe adds ≈100 pF across whatever it touches. Across 130 pF of tuning <i>C</i> that makes 230 pF, so f drops by √(130/230) ≈ 0.76 — 819 kHz becomes ≈<b>620 kHz</b>. That factor, not Wheeler, explains the bench. The same trap split our notebook: two pages read f<sub>0</sub> 620 vs 566 kHz because the probe setting changed between sessions.</p>
@@ -880,7 +879,7 @@
   <div class="grid grid--3 reveal">
     <div class="rule"><b>Probe + channel on ×10</b><span class="rule__txt">Write the setting beside every reading.</span></div>
     <div class="rule"><b>Loop clamped on axis</b><span class="rule__txt">Fixed distance before the sweep — 1 cm off-axis collapses TP1.</span></div>
-    <div class="rule"><b>f<sub>0</sub> is the largest reading</b><span class="rule__txt">Flanked by its −3 dB points; if they disagree, re-measure.</span></div>
+    <div class="rule"><b>f<sub>0</sub> is the largest reading</b><span class="rule__txt">Flanked by its −3 dB points; if they disagree, re-run the sweep.</span></div>
   </div>
 
   <h3>8.3 · The detector’s dead zone</h3>
@@ -917,7 +916,7 @@
     <img class="milestone__img" src="images/m2-board.jpg" width="1280" height="720" alt="Board 1 prime on a breadboard: two transistor stages and a detector wired in a line" loading="lazy">
     <span class="badge badge--done">Next · M2 · Amplifier</span>
     <h3>Two CE stages before the detector</h3>
-    <p>Link coil + two CE stages lift a station roughly <b>1000×</b> before a second detector. Measured gains <b>1293 / 1034 / 769</b>.</p>
+    <p>Link coil + two CE stages lift a station roughly <b>1000×</b> before a second detector. Gains <b>1293 / 1034 / 769</b>.</p>
   </a>
 
   <!-- ================= 10. READING ================= -->

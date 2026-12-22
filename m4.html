@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16110d">
 <title>M4 · The signal meter — Our Medium-Wave Radio</title>
-<meta name="description" content="Milestone 4 of our medium-wave AM radio: board 1′ detector DC (LEVEL) smoothed, zeroed, amplified ×11 and compared against four ladder thresholds, so four LEDs climb as we tune into a station. Predictions, build steps, measurements and challenges.">
+<meta name="description" content="Milestone 4 of our medium-wave AM radio: board 1′ detector DC (LEVEL) smoothed, zeroed, amplified ×11 and compared against four ladder thresholds, so four LEDs climb as we tune into a station. Build steps, bench work and challenges.">
 <meta property="og:title" content="M4 · The signal meter — Our Medium-Wave Radio">
 <meta property="og:description" content="LEVEL rests ~1.06 V; a station lifts it tens–hundreds mV. LM358 gain of 11 above an LED-derived zero, LM339 ×4, thresholds T1..T4.">
 <meta property="og:type" content="article">
@@ -57,7 +57,6 @@
     <div class="bigstat"><span class="bigstat__num">×11</span><span class="bigstat__lbl">LEVEL → <i>v<sub>M</sub></i> gain</span><span class="bigstat__sub">above the zero V<sub>Z</sub></span></div>
     <div class="bigstat bigstat--amber"><span class="bigstat__num">+1.91 V</span><span class="bigstat__lbl"><i>v<sub>M</sub></i> drift if zero came from cells</span><span class="bigstat__sub">the red LED avoids it</span></div>
   </div>
-    <p class="legend"><span><i class="legend__sw legend__sw--meas"></i>Measured</span><span><i class="legend__sw legend__sw--est"></i>Predicted</span></p>
   </header>
   <figure class="hero-visual reveal">
     <svg viewBox="0 0 880 300" role="img" aria-label="LEVEL rising in steps as a station is tuned in, crossing four thresholds that light LEDs 1 to 4 at rises of 18, 55, 136 and 278 millivolts." style="width:100%;height:auto;display:block">
@@ -171,7 +170,7 @@
         <tr><td>Resistors</td><td class="num">1 kΩ ×5</td><td class="num">5</td><td>1 × reference branch (V+ → node A); 4 × meter-LED series resistors</td></tr>
         <tr><td>Capacitor</td><td class="num">1 µF</td><td class="num">1</td><td>LEVEL smoothing with 100 kΩ: τ = 0.1 s</td></tr>
         <tr><td>Capacitors</td><td class="num">0.1 µF ×2</td><td class="num">2</td><td>decoupling, one across each socket’s supply pins</td></tr>
-        <tr><td>Stand-in parts</td><td class="num">39 kΩ + 10 kΩ + 10 kΩ pot</td><td class="num">1 ea</td><td>breadboard LEVEL stand-in for measurement only (§6), not soldered on the meter</td></tr>
+        <tr><td>Stand-in parts</td><td class="num">39 kΩ + 10 kΩ + 10 kΩ pot</td><td class="num">1 ea</td><td>breadboard LEVEL stand-in for bench checks only (§6), not soldered on the meter</td></tr>
         <tr><td>Hook-up wire</td><td class="num">1 m</td><td class="num">1</td><td>links on the meter and the audio-board V+ link (§5)</td></tr>
       </tbody>
     </table>
@@ -263,7 +262,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 4 — the meter at rest (LAB4). Hand row computed above; Measured row to fill from §6.</caption>
+      <caption>Table 4 — the meter at rest (LAB4). Hand row computed above; Bench row to fill from §6.</caption>
       <thead>
         <tr>
           <th scope="col"></th><th scope="col">Red LED (V)</th><th scope="col"><i>V<sub>Z</sub></i> lowest (V)</th><th scope="col"><i>V<sub>Z</sub></i> highest (V)</th>
@@ -272,20 +271,20 @@
       </thead>
       <tbody>
         <tr><td><b>Hand</b></td><td class="num">1.80</td><td class="num">0.85</td><td class="num">1.42</td><td class="num">0.40 (0.403)</td><td class="num">0.81 (0.805)</td><td class="num">1.69</td><td class="num">3.26</td></tr>
-        <tr><td><b>Measured</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><b>Bench</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB4). Hand row from (d); Measured row to fill from §6.</caption>
+      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB4). Hand row from (d); Bench row to fill from §6.</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col">LED<sub>1</sub> (mV)</th><th scope="col">LED<sub>2</sub> (mV)</th><th scope="col">LED<sub>3</sub> (mV)</th><th scope="col">LED<sub>4</sub> (mV)</th></tr>
       </thead>
       <tbody>
         <tr><td><b>Hand</b></td><td class="num">18.4</td><td class="num">55.0</td><td class="num">135.6</td><td class="num">278.3</td></tr>
-        <tr><td><b>Measured</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><b>Bench</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
       </tbody>
     </table>
   </div>
@@ -462,7 +461,7 @@
   </p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 260" role="img" aria-label="Horizontal bar chart of the hand-predicted LEVEL rise that lights each meter LED: LED1 18.4 millivolts, LED2 55.0, LED3 135.6, LED4 278.3 millivolts.">
+    <svg viewBox="0 0 760 260" role="img" aria-label="Horizontal bar chart of the hand LEVEL rise that lights each meter LED: LED1 18.4 millivolts, LED2 55.0, LED3 135.6, LED4 278.3 millivolts.">
       <rect x="1" y="1" width="758" height="258" fill="#fbfcfd" stroke="#dde3ea"/>
       <g stroke="#eef1f5" stroke-width="1">
         <line x1="210" y1="30" x2="210" y2="200"/><line x1="310" y1="30" x2="310" y2="200"/>
@@ -491,7 +490,7 @@
         <text x="495" y="224">150</text>
         <text x="595" y="224">200</text>
         <text x="695" y="224">250</text>
-        <text x="400" y="248" text-anchor="middle">rise of LEVEL above rest (mV) — hand prediction, Table 5</text>
+        <text x="400" y="248" text-anchor="middle">rise of LEVEL above rest (mV) — hand values, Table 5</text>
       </g>
     </svg>
     <figcaption><b>Figure 2 — hand LEVEL rise per LED</b> above the 1.06&nbsp;V rest, with <i>v<sub>M</sub></i> resting at 0.2&nbsp;V: rise = (<i>T<sub>k</sub></i> − 0.2)/11 (§3d).</figcaption>
@@ -588,7 +587,7 @@
   <p>
     On a breadboard, a stand-in for LEVEL: <b>39&nbsp;kΩ from 6&nbsp;V, a 10&nbsp;kΩ potentiometer, then 10&nbsp;kΩ to GND</b>,
     wiper to the meter’s LEVEL pin. Turning the stand-in pot sweeps a DC voltage in as a rising station would
-    — slowly, under our control. These parts are measurement-only (Table P).
+    — slowly, under our control. These parts are bench-only (Table P).
   </p>
   <figure class="reveal">
     <svg viewBox="0 0 760 220" role="img" aria-label="Bench stand-in for LEVEL: 6 volts through 39 kilo-ohms, a 10 kilo-ohm potentiometer and 10 kilo-ohms to ground, with the potentiometer wiper wired to the meter LEVEL pin." style="width:100%;height:auto;display:block">
@@ -620,12 +619,12 @@
 
   <ol class="steps">
     <li>
-      <b>On its own → Table 4 Measured.</b> Feed the meter header V+ and GND at 6&nbsp;V, current limit
-      50&nbsp;mA. Measure the <b>red LED’s drop</b>, <i>V<sub>Z</sub></i> at the zero pot’s <b>two ends</b>, and the
+      <b>On its own → Table 4 Bench.</b> Feed the meter header V+ and GND at 6&nbsp;V, current limit
+      50&nbsp;mA. Read the <b>red LED’s drop</b>, <i>V<sub>Z</sub></i> at the zero pot’s <b>two ends</b>, and the
       four taps <i>T</i><sub>1</sub>..<i>T</i><sub>4</sub>.
     </li>
     <li>
-      <b>The steps → Table 5 Measured.</b> With the stand-in connected, set it to board 1′’s soldered M3 LEVEL
+      <b>The steps → Table 5 Bench.</b> With the stand-in connected, set it to board 1′’s soldered M3 LEVEL
       at rest — or the <b>1.06&nbsp;V</b> design value — then turn the zero pot until <i>v<sub>M</sub></i> at the
       LM358’s <b>pin 7</b> reads <b>0.2&nbsp;V</b>. Raise the stand-in slowly; note the voltage at which each LED
       lights, <b>giving each step a second</b> for the 0.1&nbsp;s smoothing. Each rise is that voltage less the
@@ -665,16 +664,16 @@
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">7 · Results &amp; error</h2>
   <p>Compare hand against bench as in the earlier milestones:</p>
-  <div class="eq">error % = 100 × (prediction − measured) / measured</div>
+  <div class="eq">error % = 100 × (hand − bench) / bench</div>
   <p>
-    Table R holds the hand values from §3 beside the Measured rows, blank until §6.
+    Table R holds the hand values from §3 beside the Bench rows, blank until §6.
   </p>
 
   <div class="table-wrap">
     <table>
-      <caption>Table R — hand vs measured. Measured cells stay <i>to fill</i> until §6 is done.</caption>
+      <caption>Table R — hand vs bench. Bench cells stay <i>to fill</i> until §6 is done.</caption>
       <thead>
-        <tr><th scope="col">Quantity</th><th scope="col">Hand</th><th scope="col">Measured</th><th scope="col">Error</th></tr>
+        <tr><th scope="col">Quantity</th><th scope="col">Hand</th><th scope="col">Bench</th><th scope="col">Error</th></tr>
       </thead>
       <tbody>
         <tr><td>Red LED drop</td><td class="num">1.80 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
@@ -689,11 +688,11 @@
         <tr><td>LED<sub>4</sub> rise</td><td class="num">278.3 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
         <tr class="is-est">
           <td>Cells 6 V → 5 V: Δ<i>v<sub>M</sub></i>, zero divided from cells (counterfactual)</td>
-          <td class="num">+1.91 V</td><td>—</td><td>not measured, design comparison</td>
+          <td class="num">+1.91 V</td><td>—</td><td>not yet benched, design comparison</td>
         </tr>
         <tr class="is-est">
           <td>Cells 6 V → 5 V: Δ<i>v<sub>M</sub></i>, zero from red LED (as built)</td>
-          <td class="num">~+0.06 V</td><td>—</td><td>not measured, design comparison</td>
+          <td class="num">~+0.06 V</td><td>—</td><td>not yet benched, design comparison</td>
         </tr>
       </tbody>
     </table>
@@ -711,7 +710,7 @@
   <div class="callout callout--predict">
     <div class="callout__title">Expected deviation — our M2 bench rest level</div>
     <p>
-      Our M2 bench measured LEVEL at rest as <b>0.77&nbsp;V</b> (TP3, M2), not LAB4’s 1.06&nbsp;V. The
+      Our M2 bench gave LEVEL at rest as <b>0.77&nbsp;V</b> (TP3, M2), not LAB4’s 1.06&nbsp;V. The
       <i>V<sub>Z</sub></i> for <i>v<sub>M</sub></i> = 0.2&nbsp;V would be (11 × 0.77 − 0.2)/10 = <b>0.827&nbsp;V</b> —
       just <b>below the pot’s 0.85&nbsp;V floor</b>. Zeroed as low as the pot goes, <i>v<sub>M</sub></i> at rest is
       11 × 0.77 − 10 × 0.849 ≈ <b>−0.02&nbsp;V</b>, so LED<sub>1</sub>’s rise grows from 18&nbsp;mV to
@@ -722,7 +721,7 @@
   <div class="callout callout--muted">
     <div class="callout__title">What is not here yet</div>
     <p>
-      No M4 bench numbers are in the files yet, so every Measured cell is deliberately blank. Fill them from
+      No M4 bench numbers are in the files yet, so every Bench cell is deliberately blank. Fill them from
       §6 — the meter alone for Table 4, the stand-in for Table 5, the radio for Table 6 — and the error column
       follows from the equation above.
     </p>
@@ -752,7 +751,7 @@
         <tr>
           <td>No LEDs at a strong station</td>
           <td><i>v<sub>M</sub></i> never reaches <i>T</i><sub>1</sub>: A2’s 10&nbsp;kΩ/100&nbsp;kΩ swapped (gain lost), or the smoothing capacitor dry/open</td>
-          <td>Measure <i>v<sub>M</sub></i> at pin 7 while tuning — it should climb past 0.403&nbsp;V at a strong station</td>
+          <td>Read <i>v<sub>M</sub></i> at pin 7 while tuning — it should climb past 0.403&nbsp;V at a strong station</td>
         </tr>
         <tr>
           <td>LEDs flicker with the programme</td>

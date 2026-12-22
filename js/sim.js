@@ -53,7 +53,7 @@
                   window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var BAND = { lo: 530e3, hi: 1700e3 };
   var CH = 9e3;        /* Region 1 medium-wave channel raster */
-  var TARGET = 819e3;  /* Table 4 — what the maths predicted  */
+  var TARGET = 819e3;  /* Table 4 — what the maths gives  */
   var BENCH = 623e3;   /* Table 5 — what the bench fitted     */
   var GHOST_Q = 30;    /* "a good coil" reference curve       */
 
@@ -148,7 +148,7 @@
     } else if (s === 0 && Math.abs(d819) < 1) {
       h = 'Nothing extra counted, so the tank sits at <span class="hi">' + fmtHz(f0) + '</span> — ' +
           '<span class="ok">' + Math.abs(d819).toFixed(1) + ' % off</span> the <b>819 kHz</b> the maths ' +
-          'predicted (Table 4). Put 100 pF on the probe slider and watch it fall.';
+          'gives on paper (Table 4). Put 100 pF on the probe slider and watch it fall.';
     } else if (s > 0) {
       h = 'With <span class="hi">' + s + ' pF</span> joined to the capacitor, f<sub>0</sub> drops to ' +
           '<span class="hi">' + fmtHz(f0) + '</span> (' + sign(d819) + ' % against 819, ' + sign(d623) +
