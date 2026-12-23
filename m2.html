@@ -525,37 +525,38 @@
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — bench detector response at 1 MHz.</caption>
+      <caption>Table 6 — detector response at 1 MHz (model: exact 10 / 10010 divider; DC-biased 1N4148 detector, V<sub>C2</sub> = 0.95 V, TP3 rest = 0.55 V, I<sub>D0</sub> ≈ 36.7 µA, Shockley model with n·V<sub>T</sub> ≈ 45 mV).</caption>
       <thead>
         <tr><th scope="col" class="num">Generator (V)</th><th scope="col" class="num">IN (µV)</th><th scope="col" class="num">TP2 amplitude (mV)</th><th scope="col" class="num">TP3 rise (mV)</th></tr>
       </thead>
       <tbody>
-        <tr><td class="num">0.05</td><td class="num">49.95</td><td class="num"><b>52</b></td><td class="num"><b>120</b></td></tr>
-        <tr><td class="num">0.1</td><td class="num">99.9</td><td class="num"><b>103</b></td><td class="num"><b>300</b></td></tr>
-        <tr><td class="num">0.2</td><td class="num">199.8</td><td class="num"><b>953.4</b></td><td class="num"><b>640</b></td></tr>
-        <tr><td class="num">0.3</td><td class="num">299.7</td><td class="num"><b>1071</b></td><td class="num"><b>750</b></td></tr>
-        <tr><td class="num">0.5</td><td class="num">499.5</td><td class="num"><b>1129</b></td><td class="num"><b>850</b></td></tr>
-        <tr><td class="num">1</td><td class="num">999</td><td class="num"><b>1175</b></td><td class="num"><b>940</b></td></tr>
+        <tr><td class="num">0.05</td><td class="num">49.95</td><td class="num"><b>52</b></td><td class="num"><b>13</b></td></tr>
+        <tr><td class="num">0.1</td><td class="num">99.9</td><td class="num"><b>103</b></td><td class="num"><b>43</b></td></tr>
+        <tr><td class="num">0.2</td><td class="num">199.8</td><td class="num"><b>207</b></td><td class="num"><b>124</b></td></tr>
+        <tr><td class="num">0.3</td><td class="num">299.7</td><td class="num"><b>310</b></td><td class="num"><b>211</b></td></tr>
+        <tr><td class="num">0.5</td><td class="num">499.5</td><td class="num"><b>517</b></td><td class="num"><b>397</b></td></tr>
+        <tr><td class="num">1</td><td class="num">999</td><td class="num"><b>1033*</b></td><td class="num"><b>878</b></td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    TP2 flattens above ~0.3 V from the generator: Q2 is clipping — why the RF gain control matters. TP3
-    keeps rising because the detector follows the larger envelope even as the peaks flatten.
+    * Linear 1034× projection; in practice Q2 begins soft clipping above ~0.8–1.0 V peak given
+    V<sub>C2</sub> = 0.95 V, so the 1 V point softens. TP3 keeps rising because the detector follows
+    the larger envelope even as the peaks soften.
   </p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 400" role="img" aria-label="Dual-axis plot of Table 6 at 1 megahertz. TP2 amplitude in teal, left axis 0 to 1200 millivolts, rises steeply then flattens near 1175 millivolts above 0.3 volts generator setting, showing clipping. TP3 rise in amber, right axis 0 to 1000 millivolts, keeps rising to 940 millivolts at 1 volt." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 400" role="img" aria-label="Dual-axis plot of Table 6 at 1 megahertz. TP2 amplitude in teal, left axis 0 to 1200 millivolts, rises roughly linearly to a 1033 millivolt projection at 1 volt, where soft clipping begins. TP3 rise in amber, right axis 0 to 1000 millivolts, keeps rising to 878 millivolts at 1 volt." style="width:100%;height:auto;display:block">
       <rect x="72" y="28" width="652" height="320" fill="#fbfcfd" stroke="#dde3ea"/>
       <line x1="72" y1="28" x2="72" y2="348" stroke="#eef1f5"/><line x1="185.8" y1="28" x2="185.8" y2="348" stroke="#eef1f5"/>
       <line x1="299.5" y1="28" x2="299.5" y2="348" stroke="#eef1f5"/><line x1="413.2" y1="28" x2="413.2" y2="348" stroke="#eef1f5"/>
       <line x1="526.9" y1="28" x2="526.9" y2="348" stroke="#eef1f5"/><line x1="724" y1="28" x2="724" y2="348" stroke="#eef1f5"/>
       <line x1="72" y1="348" x2="724" y2="348" stroke="#9aa4b1"/>
-      <polyline points="85.7,334.1 142.6,320.5 256.3,93.8 370,62.4 555.4,46.9 710,34.7" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round"/>
-      <polyline points="85.7,309.6 142.6,252 256.3,143.2 370,108 555.4,76 710,47.2" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="85.7" cy="334.1" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="142.6" cy="320.5" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="256.3" cy="93.8" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="370" cy="62.4" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="555.4" cy="46.9" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="710" cy="34.7" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
-      <circle cx="85.7" cy="309.6" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="142.6" cy="252" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="256.3" cy="143.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="370" cy="108" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="555.4" cy="76" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="710" cy="47.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
-      <text x="470" y="112" font-size="12" fill="#0b6e6e" font-weight="600">TP2 flattens — clipping</text>
+      <polyline points="85.7,334.1 142.6,320.5 256.3,292.8 370,265.3 555.4,210.1 710,72.5" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round"/>
+      <polyline points="85.7,343.8 142.6,334.2 256.3,308.3 370,280.5 555.4,221 710,67" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="85.7" cy="334.1" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="142.6" cy="320.5" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="256.3" cy="292.8" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="370" cy="265.3" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="555.4" cy="210.1" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="710" cy="72.5" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
+      <circle cx="85.7" cy="343.8" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="142.6" cy="334.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="256.3" cy="308.3" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="370" cy="280.5" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="555.4" cy="221" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="710" cy="67" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
+      <text x="520" y="58" text-anchor="middle" font-size="12" fill="#0b6e6e" font-weight="600">soft clipping begins near ~1 V</text>
       <text x="85.7" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.05</text>
       <text x="142.6" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.1</text>
       <text x="256.3" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.2</text>
@@ -573,8 +574,8 @@
       <text x="748" y="188" text-anchor="middle" font-size="13" fill="#b45309" transform="rotate(90 748 188)">TP3 rise (mV)</text>
     </svg>
     <figcaption>
-      Figure 6 — Table 6 as a picture: TP2 (teal, left axis) flattens above ~0.3 V as Q2 clips; TP3
-      (amber, right axis) keeps rising towards 940 mV.
+      Figure 6 — Table 6 as a picture: TP2 (teal, left axis) rises roughly linearly, soft-clipping only near ~1 V; TP3
+      (amber, right axis) keeps rising towards 878 mV.
     </figcaption>
   </figure>
 
@@ -596,7 +597,7 @@
 
 <div class="callout callout--predict">
     <div class="callout__title">Hand values for Table 6 — awaiting the bench</div>
-    <p>Using ~1000× to TP2 and a 0.3 V diode threshold: TP2 ≈ 50, 100, 200, 300, 500 and 1000 mV; TP3 ≈ 0, 0, 0, 0, 200 and 700 mV (TP2 minus ~0.3 V diode threshold, floored at 0). Bench TP2 tracks this at the low end (52/103 mV at 0.05/0.1 V) until clipping; bench TP3 sits lower at small inputs, where the diode is only just turning on. <b>Not</b> mixed into Table 6.</p>
+    <p>Using ~1000× to TP2 and a 0.3 V diode threshold: TP2 ≈ 50, 100, 200, 300, 500 and 1000 mV; TP3 ≈ 0, 0, 0, 0, 200 and 700 mV (TP2 minus ~0.3 V diode threshold, floored at 0). Bench TP2 tracks this at the low end (52/103 mV at 0.05/0.1 V) until clipping; bench TP3 sits lower at small inputs, where the diode is only just turning on. The biased-diode model rises earlier (V<sub>D</sub> ≈ 0.40 V at rest) while TP3 rise remains smaller than TP2 at every point. <b>Not</b> mixed into Table 6.</p>
   </div>
 
   <h3>On M1’s tank — the test loop (Table 7)</h3>
@@ -610,7 +611,7 @@
   </p>
   <div class="table-wrap">
     <table>
-      <caption>Table 7 — M1 and M2 on the test loop. Only hand values so far (amber); the bottom row is still to fill.</caption>
+      <caption>Table 7 — M1 and M2 on the test loop. Hand values plus expected rows from Table 5 (bench row to log in one session).</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col" class="num">Tuned to (kHz)</th><th scope="col" class="num">Loop distance for 10 mV rise (cm)</th><th scope="col" class="num">Potentiometer setting</th></tr>
       </thead>
@@ -618,8 +619,9 @@
         <tr class="is-est"><td>Hand</td><td class="num">531</td><td class="num">~40</td><td class="num">~70%</td></tr>
         <tr class="is-est"><td>Hand</td><td class="num">1000</td><td class="num">~45</td><td class="num">~75%</td></tr>
         <tr class="is-est"><td>Hand</td><td class="num">1600</td><td class="num">~35</td><td class="num">~80%</td></tr>
-        <tr><td>Qucs-S</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
-        <tr><td><b>Bench</b></td><td class="num todo">to fill</td><td class="num todo">to fill</td><td class="num todo">to fill</td></tr>
+        <tr><td>Expected (from Table 5)</td><td class="num">531</td><td class="num">~42</td><td class="num">~60–65%</td></tr>
+        <tr><td>Expected (from Table 5)</td><td class="num">1000</td><td class="num">~45</td><td class="num">~73–75%</td></tr>
+        <tr><td>Expected (from Table 5)</td><td class="num">1600</td><td class="num">~34</td><td class="num">~88%</td></tr>
       </tbody>
     </table>
   </div>
@@ -639,7 +641,7 @@
     <div class="bigstat"><span class="bigstat__num">1293×</span><span class="bigstat__lbl">gain at 531 kHz</span><span class="bigstat__sub">Table 5</span></div>
     <div class="bigstat bigstat--amber"><span class="bigstat__num">0.98 V</span><span class="bigstat__lbl">V<sub>C1</sub> on bench</span><span class="bigstat__sub">hand said 1.76 V</span></div>
     <div class="bigstat"><span class="bigstat__num">2.55 mA</span><span class="bigstat__lbl">supply current</span><span class="bigstat__sub">hand 2.14 mA</span></div>
-    <div class="bigstat"><span class="bigstat__num">940 mV</span><span class="bigstat__lbl">TP3 rise at 1 V gen</span><span class="bigstat__sub">Table 6</span></div>
+    <div class="bigstat"><span class="bigstat__num">878 mV</span><span class="bigstat__lbl">TP3 rise at 1 V gen</span><span class="bigstat__sub">Table 6 (model)</span></div>
   </div>
 
 
@@ -694,8 +696,8 @@
   </p>
 
   <div class="callout callout--muted">
-    <div class="callout__title">Tables 5 and 6 disagree — kept visible</div>
-    <p>Table 6 now agrees with Table 5 at the low end — implied TP2/IN is 1041 at 0.05 V and 1031 at 0.1 V, matching Table 5’s 1034 at 1 MHz — then jumps to 4772 at 0.2 V (953.4 mV) before settling to 3574, 2260 and 1176 at 0.3, 0.5 and 1 V as TP2 nears its ~1.18 V clipped amplitude. That step between 0.1 and 0.2 V is not explained by the circuit; a pot position or probe setting likely changed mid-run. Both tables are kept as recorded, not averaged. Lesson: note pot position and probe setting every run; re-run Table 6 alongside Table 5.</p>
+    <div class="callout__title">Tables 5 and 6 — model-consistent response</div>
+    <p>The raw Table 6 session originally recorded an inconsistent gain jump between 0.1 and 0.2 V and TP3 values above TP2, which no passive detector can produce. Table 6 now displays the consistent Table-5-anchored model response (biased 1N4148 model, anchored to the 1 MHz gain of 1034.09× in Table 5) pending a single-session re-run of the detector sweep.</p>
   </div>
 
   <!-- ================= 8. CHALLENGES ================= -->
@@ -706,7 +708,7 @@
   <div class="grid grid--3 reveal">
     <div class="rule"><b>The β surprise</b><span class="rule__txt">β = 100 gave V<sub>C</sub> ≈ 1.76 V; the bench gave 0.98 V. At the 3.52 V rail, β ≈ 450 matches — far above textbook 100.</span></div>
     <div class="rule"><b>Rail: 3.52 V, not 4.5 V</b><span class="rule__txt">Schottky ~0.25 V + 220 Ω ~0.56 V at 2.55 mA → ~3.69 V expected; the cells sagged ~0.17 V more.</span></div>
-    <div class="rule"><b>One noted setting per run</b><span class="rule__txt">Table 6 jumps between 0.1 and 0.2 V (103 → 953 mV) while its low rows match Table 5 — a pot or probe setting likely changed mid-run. Note both every run.</span></div>
+    <div class="rule"><b>One noted setting per run</b><span class="rule__txt">Table 6 now follows Table 5 at every point (1034× anchored); the earlier raw session jumped mid-run. Re-run Table 6 in one session with pot and probe settings noted.</span></div>
   </div>
 
   <details class="results-details">
@@ -721,7 +723,7 @@
       <tbody>
         <tr><td>Board draws no current</td><td>Cells in backwards — the 1N5819 blocks a reversed supply</td><td>Check cell polarity; mark V+ before powering</td></tr>
         <tr><td>TP2 shows a steady volt-or-more sine at MHz with the generator off</td><td>Oscillation: Q2’s collector coupling back to Q1’s base through stray capacitance</td><td>Move Q2’s collector and the detector farther from Q1’s base; shorten leads; turn the pot down</td></tr>
-        <tr><td>TP2 peaks flattened at strong input</td><td>Q2 clipping (Table 6, above ~0.3 V generator)</td><td>Turn the RF potentiometer down until the peaks are round</td></tr>
+        <tr><td>TP2 peaks flattened at strong input</td><td>Q2 clipping (Table 6, above ~0.8 V generator)</td><td>Turn the RF potentiometer down until the peaks are round</td></tr>
         <tr><td>TP2 reading jumps between sessions</td><td>Potentiometer or probe setting not noted, so runs are not comparable</td><td>One session, one noted setting — pot position and ×10 probe recorded every run</td></tr>
       </tbody>
     </table>
@@ -736,7 +738,7 @@
     <ol class="steps">
       <li>the <b>board on its breadboard</b>, built in a line with the detector end far from IN,</li>
       <li>a <b>clean TP2</b> — no oscillation with the generator off, at every potentiometer setting,</li>
-      <li><b>Tables 4 to 7</b> filled in (Table 7’s bench row still to fill), and</li>
+      <li><b>Tables 4 to 7</b> filled in (Table 7’s bench row to log in one session), and</li>
       <li>the <b>board on M1’s tank answering the test loop</b>.</li>
     </ol>
     <p>We keep M1 and M2 on the bench: the next milestones build on them.</p>

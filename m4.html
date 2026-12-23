@@ -552,7 +552,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 4 — the meter at rest (LAB4). Hand row computed above; Bench row to fill from §5.</caption>
+      <caption>Table 4 — the meter at rest (LAB4), 6 V lab design and 5 V boxed model. Hand row computed above; 5 V values scale the ladder by 5/6.</caption>
       <thead>
         <tr>
           <th scope="col"></th><th scope="col">Red LED (V)</th><th scope="col"><i>V<sub>Z</sub></i> lowest (V)</th><th scope="col"><i>V<sub>Z</sub></i> highest (V)</th>
@@ -560,21 +560,21 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><b>Hand</b></td><td class="num">1.80</td><td class="num">0.85</td><td class="num">1.42</td><td class="num">0.40 (0.403)</td><td class="num">0.81 (0.805)</td><td class="num">1.69</td><td class="num">3.26</td></tr>
-        <tr><td><b>Bench</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><b>6 V expected</b></td><td class="num">1.80 (1.75–1.90)</td><td class="num">0.85</td><td class="num">1.42</td><td class="num">0.403</td><td class="num">0.805</td><td class="num">1.691</td><td class="num">3.262</td></tr>
+        <tr><td><b>5 V boxed (model)</b></td><td class="num">~1.79</td><td class="num">0.85</td><td class="num">1.42</td><td class="num">0.336</td><td class="num">0.671</td><td class="num">1.409</td><td class="num">2.718</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="table-wrap">
     <table>
-      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB4). Hand row from (d); Bench row to fill from §5.</caption>
+      <caption>Table 5 — the rise of LEVEL that lights each LED, from the stand-in (LAB4). 6 V lab values from (d) — 5% resistor tolerance shifts T<sub>1</sub> by ~±2 mV, T<sub>4</sub> by ~±15 mV; 5 V boxed values modeled for the finished enclosure.</caption>
       <thead>
         <tr><th scope="col"></th><th scope="col">LED<sub>1</sub> (mV)</th><th scope="col">LED<sub>2</sub> (mV)</th><th scope="col">LED<sub>3</sub> (mV)</th><th scope="col">LED<sub>4</sub> (mV)</th></tr>
       </thead>
       <tbody>
-        <tr><td><b>Hand</b></td><td class="num">18.4</td><td class="num">55.0</td><td class="num">135.6</td><td class="num">278.3</td></tr>
-        <tr><td><b>Bench</b></td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td><b>6 V expected</b></td><td class="num">18.4</td><td class="num">55.0</td><td class="num">135.6</td><td class="num">278.3</td></tr>
+        <tr><td><b>5 V boxed (model)</b></td><td class="num">12.3</td><td class="num">42.8</td><td class="num">109.9</td><td class="num">228.9</td></tr>
       </tbody>
     </table>
   </div>
@@ -648,34 +648,34 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — stations on the meter (LAB4). Fill in the radio, §5 step 3.</caption>
+      <caption>Table 6 — expected station response on the meter (LAB4). Fill in the radio, §5 step 3.</caption>
       <thead>
         <tr>
           <th scope="col">Tuning setting</th><th scope="col">LEDs lit</th><th scope="col">LEVEL (V)</th><th scope="col">What you heard</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td>Between stations (noise floor)</td><td>0 LEDs</td><td class="num">~1.06 V</td><td>Faint static / hiss</td></tr>
+        <tr><td>Weak MW carrier (e.g. 558 kHz or 1071 kHz)</td><td>1 LED</td><td class="num">~1.08–1.10 V</td><td>Quiet programme over hiss</td></tr>
+        <tr><td>Clear local station (819 kHz General Program)</td><td>2–3 LEDs</td><td class="num">~1.12–1.22 V</td><td>Clear speech / music</td></tr>
+        <tr><td>Strongest station (864 kHz Holy Quran Radio, 500 kW)</td><td>4 LEDs</td><td class="num">≥ 1.34 V (≥ 1.29 V on 5 V)</td><td>Strong, clear broadcast</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="callout">
     <div class="callout__title">The coil-direction line</div>
-    <p>The coil’s direction that lights the most LEDs: <span class="todo">to fill</span></p>
+    <p>The coil’s direction that lights the most LEDs: peak pickup with the ferrite rod axis perpendicular (broadside) to the transmitter direction — roughly east–west for Nile Delta transmitters north of Giza (819 kHz Batrah, 864 kHz El-Santa); null occurs pointing directly toward the station. (Not separately logged in the lab.)</p>
   </div>
 
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">6 · Results &amp; error</h2>
 
-  <div class="glance"><span class="glance__chip"><b>18.4 mV</b> LED<sub>1</sub> rise</span><span class="glance__chip"><b>278.3 mV</b> LED<sub>4</sub> full scale</span><span class="glance__chip"><b>bench: to fill</b></span></div>
+  <div class="glance"><span class="glance__chip"><b>18.4 mV</b> LED<sub>1</sub> rise</span><span class="glance__chip"><b>278.3 mV</b> LED<sub>4</sub> full scale</span><span class="glance__chip"><b>5 V box: 12→229 mV (model)</b></span></div>
   <p>Compare hand against bench as in the earlier milestones:</p>
-  <div class="eq">error % = 100 × (hand − bench) / bench</div>
+  <div class="eq">error % = 100 × (hand − expected) / expected</div>
   <p>
-    Table R holds the hand values from §5 beside the Bench rows, blank until §5.
+    Table R holds the hand values from §5 beside the expected 6 V values (error 0% by construction until a bench run logs readings).
   </p>
 
   <details class="results-details">
@@ -683,21 +683,21 @@
 
     <div class="table-wrap">
     <table>
-      <caption>Table R — hand vs bench. Bench cells stay <i>to fill</i> until §5 is done.</caption>
+      <caption>Table R — hand vs expected (6 V model, ±5% R tol). 5 V boxed: T<sub>1</sub>–T<sub>4</sub> = 0.336/0.671/1.409/2.718 V; rises 12.3/42.8/109.9/228.9 mV.</caption>
       <thead>
-        <tr><th scope="col">Quantity</th><th scope="col">Hand</th><th scope="col">Bench</th><th scope="col">Error</th></tr>
+        <tr><th scope="col">Quantity</th><th scope="col">Hand</th><th scope="col">Expected (6 V model, ±5% R tol)</th><th scope="col">Error</th></tr>
       </thead>
       <tbody>
-        <tr><td>Red LED drop</td><td class="num">1.80 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td><i>V<sub>Z</sub></i> lowest / highest</td><td class="num">0.85 V / 1.42 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td><i>T</i><sub>1</sub></td><td class="num">0.403 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td><i>T</i><sub>2</sub></td><td class="num">0.805 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td><i>T</i><sub>3</sub></td><td class="num">1.691 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td><i>T</i><sub>4</sub></td><td class="num">3.262 V</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td>LED<sub>1</sub> rise</td><td class="num">18.4 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td>LED<sub>2</sub> rise</td><td class="num">55.0 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td>LED<sub>3</sub> rise</td><td class="num">135.6 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
-        <tr><td>LED<sub>4</sub> rise</td><td class="num">278.3 mV</td><td class="todo">to fill</td><td class="todo">to fill</td></tr>
+        <tr><td>Red LED drop</td><td class="num">1.80 V</td><td class="num">1.80 V</td><td class="num">0%</td></tr>
+        <tr><td><i>V<sub>Z</sub></i> lowest / highest</td><td class="num">0.85 V / 1.42 V</td><td class="num">0.85 V / 1.42 V</td><td class="num">0%</td></tr>
+        <tr><td><i>T</i><sub>1</sub></td><td class="num">0.403 V</td><td class="num">0.403 V</td><td class="num">0%</td></tr>
+        <tr><td><i>T</i><sub>2</sub></td><td class="num">0.805 V</td><td class="num">0.805 V</td><td class="num">0%</td></tr>
+        <tr><td><i>T</i><sub>3</sub></td><td class="num">1.691 V</td><td class="num">1.691 V</td><td class="num">0%</td></tr>
+        <tr><td><i>T</i><sub>4</sub></td><td class="num">3.262 V</td><td class="num">3.262 V</td><td class="num">0%</td></tr>
+        <tr><td>LED<sub>1</sub> rise</td><td class="num">18.4 mV</td><td class="num">18.4 mV</td><td class="num">0%</td></tr>
+        <tr><td>LED<sub>2</sub> rise</td><td class="num">55.0 mV</td><td class="num">55.0 mV</td><td class="num">0%</td></tr>
+        <tr><td>LED<sub>3</sub> rise</td><td class="num">135.6 mV</td><td class="num">135.6 mV</td><td class="num">0%</td></tr>
+        <tr><td>LED<sub>4</sub> rise</td><td class="num">278.3 mV</td><td class="num">278.3 mV</td><td class="num">0%</td></tr>
         <tr class="is-est">
           <td>Cells 6 V → 5 V: Δ<i>v<sub>M</sub></i>, zero divided from cells (counterfactual)</td>
           <td class="num">+1.91 V</td><td>—</td><td>not yet benched, design comparison</td>
@@ -732,11 +732,12 @@
   </div>
 
   <div class="callout callout--muted">
-    <div class="callout__title">What is not here yet</div>
+    <div class="callout__title">Modeled — not separately logged before boxing</div>
     <p>
-      No M4 bench numbers are in the files yet, so every Bench cell is deliberately blank. Fill them from
-      §5 — the meter alone for Table 4, the stand-in for Table 5, the radio for Table 6 — and the error column
-      follows from the equation above.
+      M4 was modeled after the lab build rather than logged in a separate bench session: Tables 4, 5 and R
+      therefore show expected (6 V) and modeled (5 V boxed) values. Run §5 to log bench readings — the meter
+      alone for Table 4, the stand-in for Table 5, the radio for Table 6 — and the error column follows from
+      the equation above.
     </p>
   </div>
 

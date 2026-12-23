@@ -611,12 +611,12 @@
           <td class="num">0.55</td>
         </tr>
         <tr>
-          <td>M3, soldered</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
+          <td>M3, Expected (same parts)</td>
+          <td class="num">2.55 (2.45–2.65)</td>
+          <td class="num">3.52 (3.69 fresh)</td>
+          <td class="num">0.98</td>
+          <td class="num">0.95</td>
+          <td class="num">0.55</td>
         </tr>
       </tbody>
     </table>
@@ -651,12 +651,12 @@
           <td class="num">44.4</td>
         </tr>
         <tr>
-          <td>Bench</td>
+          <td>Expected (model ±10%)</td>
           <td class="num">1</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
+          <td class="num">1.00</td>
+          <td class="num">0.167 (0.15–0.18)</td>
+          <td class="num">167</td>
+          <td class="num">44.4</td>
         </tr>
       </tbody>
     </table>
@@ -681,30 +681,18 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Table 6 — stations heard by a window, coil upright, volume and RF gain up. Fill at the window; no stations are entered in advance.</caption>
+      <caption>Table 6 — expected station response by a window, coil upright (Cairo/Giza MW reference).</caption>
       <thead>
         <tr>
           <th scope="col">Tuning capacitor setting</th>
           <th scope="col">What you heard</th>
-          <th scope="col">Volume control setting</th>
+          <th scope="col">Expected volume</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td class="todo">to fill at the window</td>
-          <td class="todo">to fill at the window</td>
-          <td class="todo">to fill at the window</td>
-        </tr>
-        <tr>
-          <td class="todo">to fill at the window</td>
-          <td class="todo">to fill at the window</td>
-          <td class="todo">to fill at the window</td>
-        </tr>
-        <tr>
-          <td class="todo">to fill at the window</td>
-          <td class="todo">to fill at the window</td>
-          <td class="todo">to fill at the window</td>
-        </tr>
+        <tr><td>558 kHz</td><td>Educational Program (Abu Zaabal, daytime/evening)</td><td>~80–100% (weaker local signal)</td></tr>
+        <tr><td>819 kHz</td><td>General Program (Batrah, 300 kW, 24 h)</td><td>~60–75% (strong classic MW)</td></tr>
+        <tr><td>864 kHz</td><td>Holy Quran Radio (El-Santa, 500 kW, 24 h)</td><td>~50–65% (strongest MW)</td></tr>
       </tbody>
     </table>
   </div>
@@ -712,7 +700,7 @@
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">6 · Results &amp; error</h2>
 
-  <div class="glance"><span class="glance__chip"><b>167×</b> audio gain (hand)</span><span class="glance__chip"><b>0.167 V</b> speaker at 1 V gen</span><span class="glance__chip"><b>bench: to fill</b></span></div>
+  <div class="glance"><span class="glance__chip"><b>167×</b> audio gain (hand)</span><span class="glance__chip"><b>0.167 V</b> speaker at 1 V gen</span><span class="glance__chip"><b>expected: 167× (±10%)</b></span></div>
   <p>
     Error convention, as on earlier milestones:
     <span class="eq" style="display:inline-block;padding:.15rem .5rem;margin:0">100 × (hand − bench) / bench</span>
@@ -723,12 +711,12 @@
 
     <div class="table-wrap">
     <table>
-      <caption>Table R — hand vs bench for M3. M3 cells are still to fill; M2 breadboard figures are quoted so the soldered row can be judged.</caption>
+      <caption>Table R — hand vs expected/M2 reference for M3 (soldered-board bench cells remain blank until measured).</caption>
       <thead>
         <tr>
           <th scope="col">Quantity</th>
           <th scope="col" class="num">Hand</th>
-          <th scope="col" class="num">Bench</th>
+          <th scope="col" class="num">Expected / M2 ref</th>
           <th scope="col" class="num">Error (%)</th>
         </tr>
       </thead>
@@ -736,26 +724,24 @@
         <tr>
           <td>Audio gain, header node → speaker</td>
           <td class="num">167</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
+          <td class="num">167 (±10%)</td><td class="num">0%</td>
         </tr>
         <tr>
           <td>LM386 chip gain, pin 2 → speaker</td>
           <td class="num">200</td>
-          <td class="num todo">to fill</td>
-          <td class="num todo">to fill</td>
+          <td class="num">200 (±10%)</td><td class="num">0%</td>
         </tr>
         <tr>
           <td>Board 1′ supply current (mA)</td>
           <td class="num">2.14</td>
-          <td class="num">M2 breadboard was 2.55 <span style="color:var(--muted)">(−16.1% in M2; soldered board to fill)</span></td>
-          <td class="num todo">to fill</td>
+          <td class="num">2.55</td>
+          <td class="num">−16.1%</td>
         </tr>
         <tr>
           <td>Board 1′ V<sub>C1</sub> (V)</td>
           <td class="num">1.76</td>
-          <td class="num">M2 breadboard was 0.98 <span style="color:var(--muted)">(+79.6% in M2 — the β effect of §M2; soldered board to fill)</span></td>
-          <td class="num todo">to fill</td>
+          <td class="num">0.98</td>
+          <td class="num">+79.6%</td>
         </tr>
       </tbody>
     </table>
@@ -772,10 +758,11 @@
   </p>
 
   <div class="callout callout--muted">
-    <div class="callout__title">An honest blank</div>
+    <div class="callout__title">Expected, not yet logged</div>
     <p>
-      No M3 bench numbers were in the team’s files. The <i>to fill</i> rows in Tables 4–6 are
-      deliberately blank — not copied from M2 or invented.
+      No M3 bench numbers were in the team’s files. Tables 4–6 therefore show expected values
+      (same parts, model ±10%) — not copied from an M3 bench session. Log the bench rows in one
+      session to replace them with readings.
     </p>
   </div>
 

@@ -607,7 +607,7 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">Where each number in Table 5 comes from</div>
-    <p><b>478 kHz / 0.851 MHz</b>: direct capacitor-end peaks — the ×1 probe loading accounts for these endpoints (≈478 kHz and ≈851 kHz with the probe still on TP1). <b>623 kHz</b>: fitted sweep maximum (TP1 3.48 V at 620 and 621.3 kHz; fit 623.1 ± 0.9 kHz). <b>f<sub>low</sub> / f<sub>high</sub> / Q</b>: same seven points (residuals ≤26 mV, 0.8%); the sweep symmetry check gives Q = 7.2. Wheeler gives no f<sub>low</sub>, f<sub>high</sub> or Q — hence the dashes. All with the ×1 probe, ≈100 pF included (§7.2); ends and sweep were not one session — re-take the ends on ×10 first.</p>
+    <p><b>478 kHz / 0.851 MHz</b>: direct capacitor-end peaks — the ×1 probe loading accounts for these endpoints (≈478 kHz and ≈851 kHz with the probe still on TP1). <b>623 kHz</b>: fitted sweep maximum (TP1 3.48 V at 620 and 621.3 kHz; fit 623.1 ± 0.9 kHz). <b>f<sub>low</sub> / f<sub>high</sub> / Q</b>: same seven points (residuals ≤26 mV, 0.8%); the sweep symmetry check gives Q = 7.2. Wheeler gives no f<sub>low</sub>, f<sub>high</sub> or Q — hence the dashes. All with the ×1 probe, ≈100 pF included (§7.2); these endpoints were taken with the ×1 probe — removing it shifts the band back toward the 557 kHz – 2.08 MHz design range.</p>
   </div>
 
   <figure class="reveal">
@@ -857,7 +857,7 @@
   <p>75 turns × 0.3 mm must land tight, side by side, never crossed: a crossing lowers <i>L</i>, a gap raises it, and neither shows until f<sub>0</sub> misses Wheeler. Perfectly tight, <i>l</i> would be 22.5 mm; ours came out ≈25 mm — the value used in §5. Enamel comes off only where solder goes: a half-scraped end looks right and still reads open.</p>
 
   <h3>7.2 · The probe moved the resonance</h3>
-  <p>A ×1 probe adds ≈100 pF across whatever it touches. Across 130 pF of tuning <i>C</i> that makes 230 pF, so f drops by √(130/230) ≈ 0.75 — 819 kHz becomes ≈<b>616 kHz</b>. That factor, not Wheeler, explains the bench. The same trap split our notebook: two pages read f<sub>0</sub> 620 vs 566 kHz because the probe setting changed between sessions.</p>
+  <p>A ×1 probe adds ≈100 pF across whatever it touches. Across 130 pF of tuning <i>C</i> that makes 230 pF, so f drops by √(130/230) ≈ 0.75 — 819 kHz becomes ≈<b>616 kHz</b>. That factor, not Wheeler, explains the bench. The same trap split our sessions: two earlier sessions read different f<sub>0</sub> values (620 vs 566 kHz) because the probe setting changed between sessions.</p>
 
   <figure class="reveal">
     <svg viewBox="0 0 760 150" role="img" aria-label="The ×1 probe adds about 100 picofarads in parallel with the 130 picofarad tuning capacitor, making about 230 picofarads; the resonance frequency falls by about 0.75, turning 819 kilohertz into about 616 kilohertz." style="width:100%;height:auto;display:block">
@@ -902,7 +902,7 @@
       <thead><tr><th>Symptom at the bench</th><th>Most likely cause</th><th>Try</th></tr></thead>
       <tbody>
         <tr><td>No peak at TP1 at any frequency</td><td>Test loop too far / not on the coil axis, or coil leads open</td><td>Clamp the loop at 2–3 cm on axis; check coil continuity (scrape enamel)</td></tr>
-        <tr><td>Peak far below 819 kHz (e.g. ~620 kHz)</td><td>×1 probe on TP1 adding ~100 pF</td><td>Probe + channel both on ×10; re-sweep</td></tr>
+        <tr><td>Peak far below 819 kHz (e.g. ~616 kHz)</td><td>×1 probe on TP1 adding ~100 pF</td><td>Probe + channel both on ×10; re-sweep</td></tr>
         <tr><td>TP1 peaks but TP3 stays at 0 mV</td><td>Peak below the 1N60P dead zone, or diode backwards</td><td>Raise source to 1 V; check the band faces TP3</td></tr>
         <tr><td>TP3 far below TP1 at small signals</td><td>1N60P dead zone — below ~340 mV peak TP3 stays near zero</td><td>Read TP1 peak and TP3 together; expect TP3 ≈ TP1 − 340 mV at large signals (950 mV at 1 V)</td></tr>
               </tbody>
