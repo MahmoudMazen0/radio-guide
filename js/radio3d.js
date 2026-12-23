@@ -156,8 +156,8 @@ el.addEventListener('pointerup',()=>{if(!drag)return;const u=drag.t.userData;
 el.addEventListener('pointercancel',()=>{drag=null;controls.enabled=true});
 
 function resize(){const w=stage.clientWidth||960,h=stage.clientHeight||560;renderer.setSize(w,h,false);camera.aspect=w/h;
-  const d=Math.max(68,27/(Math.tan(THREE.MathUtils.degToRad(16))*camera.aspect));
-  camera.position.set(.38,.5,.78).normalize().multiplyScalar(d);controls.maxDistance=Math.max(190,d*1.5);
+  const d=Math.max(42,21/(Math.tan(THREE.MathUtils.degToRad(16))*camera.aspect));
+  camera.position.set(.21,.34,.92).normalize().multiplyScalar(d);controls.maxDistance=Math.max(120,d*2.2);
   camera.setViewOffset(w,h,0,45,w,h);camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 let visible=false;new IntersectionObserver(en=>{visible=en[0].isIntersecting;},{threshold:0.05}).observe(stage);
