@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16110d">
 <title>Finale · The boxed radio — Our Medium-Wave Radio</title>
-<meta name="description" content="Finale of our medium-wave AM radio: the four boards and coil fitted into a compressed-foam box (30 by 20 by 15 cm) with speaker, five LEDs, switch, two potentiometers and the tuning capacitor on the front panel, and a Type-C socket in the side.">
+<meta name="description" content="Finale of our medium-wave AM radio: the three boards and coil fitted into a compressed-foam box (30 by 20 by 15 cm) with speaker, five LEDs, switch, two potentiometers and the tuning capacitor on the front panel, and a Type-C socket in the side.">
 <meta property="og:title" content="Finale · The boxed radio — Our Medium-Wave Radio">
 <meta property="og:description" content="From loose boards to a finished radio: a foam box, stickered, with every control on the front panel.">
 <meta property="og:type" content="article">
@@ -148,7 +148,7 @@
     <div class="callout__title">Why a foam box</div>
     <p>
       Compressed foam cuts with a blade, joins edge to edge and takes glued-on posters — light,
-      cheap, and big enough (30 × 20 cm footprint) for all four boards, the coil and the batteries.
+      cheap, and big enough (30 × 20 cm footprint) for all three boards, the coil and the batteries.
     </p>
   </div>
 
@@ -195,7 +195,7 @@
   </figure>
 
       <figure class="reveal">
-    <svg viewBox="0 0 760 380" role="img" aria-label="Front panel drawn to match its printed poster: a black panel with a large round speaker on the left, a horizontal row of four coloured meter LEDs plus a small red POWER LED at the top right, three knobs along the bottom labelled VOL, TUNING and TONE, and a small rocker switch at the far right." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 380" role="img" aria-label="Front panel drawn to match its printed poster: a black panel with a large round speaker on the left, a horizontal row of four coloured meter LEDs plus a small red POWER LED at the top right, three knobs along the bottom labelled VOL, TUNING and RF GAIN, and a small rocker switch at the far right." style="width:100%;height:auto;display:block">
       <rect x="0" y="0" width="760" height="380" style="fill:var(--svg-bg)"/>
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
         <!-- black panel, as printed on the poster (fixed colours: panel is black in both themes) -->
@@ -237,7 +237,7 @@
         <path d="M600,232 L600,212" stroke="#d7dee8" stroke-width="3.5" stroke-linecap="round"/>
         <circle cx="572" cy="256" r="2.5" fill="#8a97a8"/>
         <circle cx="628" cy="256" r="2.5" fill="#8a97a8"/>
-        <text x="600" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#e8edf4" letter-spacing="1">TONE</text>
+        <text x="600" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#e8edf4" letter-spacing="1">RF GAIN</text>
 
         <!-- rocker switch -->
         <rect x="662" y="205" width="28" height="50" rx="5" fill="#0d1015" stroke="#4a5566" stroke-width="2"/>
@@ -245,7 +245,7 @@
         <path d="M676,236 L676,248" stroke="#d7dee8" stroke-width="3" stroke-linecap="round"/>
       </g>
     </svg>
-    <figcaption>Figure 2 — the front panel as printed: speaker, LED row + POWER, knobs VOL · TUNING · TONE (volume, tuning varicap, RF gain) and the rocker switch at the right.</figcaption>
+    <figcaption>Figure 2 — the front panel as printed: speaker, LED row + POWER, knobs VOL · TUNING · RF GAIN (volume, tuning varicap, RF gain) and the rocker switch at the right.</figcaption>
   </figure>
 
     <h3>The printed faces</h3>
@@ -256,7 +256,7 @@
   <div class="grid grid--2">
     <figure class="reveal">
       <img src="images/stickers-front.jpg" width="1100" height="558" alt="Printed front poster artwork: black panel with a large speaker left, four coloured LEDs plus a POWER light, VOL TUNING TONE knobs and a switch" loading="lazy">
-      <figcaption>Figure 3 — the front poster (30 × 15 cm, actual size); the real parts mount through it.</figcaption>
+      <figcaption>Figure 3 — the front poster (30 × 15 cm, actual size); the real parts mount through it; the knob printed TONE actually controls RF gain.</figcaption>
     </figure>
     <figure class="reveal">
       <img src="images/stickers-top.jpg" width="1100" height="726" alt="Printed roof poster artwork: black panel with vent slots and a neon RADIO sign with Arabic lettering" loading="lazy">
@@ -268,7 +268,7 @@
     </figure>
     <figure class="reveal">
       <img src="images/stickers-side2.jpg" width="1100" height="820" alt="Printed side poster artwork: vent slots above a USB-C cut-out labelled DC 5V / AUX" loading="lazy">
-      <figcaption>Figure 6 — side 2 poster (20 × 15 cm): vents and the USB-C cut-out, “DC 5V / AUX”.</figcaption>
+      <figcaption>Figure 6 — side 2 poster (20 × 15 cm): vents and the USB-C cut-out, “DC 5V / AUX”. There is no AUX input on this build — only the USB-C charging port is wired.</figcaption>
     </figure>
   </div>
 
@@ -317,18 +317,19 @@
   <!-- ================= 6. POWER ================= -->
   <h2 id="power">6 · Power, reworked</h2>
   <p>
-    Every AA pack is gone. Two 3.7&nbsp;V lithium cells sit in parallel inside the box, with the
-    Type-C charging module wired straight across them — they charge from the side socket whatever
-    the front switch does. The rocker sits <i>after</i> the charger, on the load side: from the
-    switched rail the audio board (M3) runs directly. Board 1′ (M2) and the meter (M4) are fed
-    through an L7805CV from that same 3.7 V rail — below the ~7 V a 7805 needs to hold 5 V, so
-    it sits in dropout and passes most of the battery rail (minus its dropout) rather than a
-    stiff regulated 5 V. Both boards run from that rail as built, and the meter is re-zeroed
-    in the radio (M4, §5 step 3).
+    Every AA pack is gone. Two 3.7&nbsp;V lithium cells are connected in series (7.4&nbsp;V nominal).
+    The Type-C charging module is connected in parallel with the pack, ahead of the rocker switch,
+    so the cells charge even with the radio off. The audio board (M3) runs directly from the
+    switched pack, while an L7805CV supplies a regulated 5&nbsp;V to board 1′ (M2) and the meter (M4).
+  </p>
+  <p>
+    Practical note: verify the charging module supports a 2S / 8.4 V pack with protection and
+    balancing before using it this way. On that 5&nbsp;V rail the meter’s LED rises become
+    ≈12/43/110/229 mV (M4 §5).
   </p>
 
     <figure class="reveal">
-    <svg viewBox="0 0 760 360" role="img" aria-label="Power diagram: a Type-C charger wired across two parallel 3.7 volt lithium cells, then a front rocker switch, then a split to the M3 audio board directly and through an L7805CV in dropout on the 3.7 volt rail to board 1 prime and the meter." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 360" role="img" aria-label="Power diagram: a Type-C charger wired across two 3.7 volt lithium cells in series (7.4 volts), ahead of a front rocker switch, then a split to the M3 audio board directly and through an L7805CV supplying regulated 5 volts to board 1 prime and the meter." style="width:100%;height:auto;display:block">
       <rect x="0" y="0" width="760" height="360" style="fill:var(--svg-bg)"/>
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
         <rect x="24" y="70" width="150" height="84" rx="12" style="fill:var(--accent-2-soft);stroke:var(--accent-2)" stroke-width="2.5"/>
@@ -337,7 +338,7 @@
 
         <rect x="204" y="70" width="150" height="84" rx="12" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2.5"/>
         <text x="279" y="104" text-anchor="middle" class="sch-lbl" style="font-size:15px">2 × 3.7 V lithium</text>
-        <text x="279" y="126" text-anchor="middle" class="sch-val" style="font-size:12px">cells in parallel</text>
+        <text x="279" y="126" text-anchor="middle" class="sch-val" style="font-size:12px">cells in series (7.4 V)</text>
 
         <rect x="384" y="70" width="140" height="84" rx="12" style="fill:var(--svg-bg);stroke:var(--svg-ink)" stroke-width="2.5"/>
         <text x="454" y="104" text-anchor="middle" class="sch-lbl" style="font-size:15px">Rocker switch</text>
@@ -354,7 +355,7 @@
         <rect x="584" y="220" width="152" height="76" rx="12" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2.5"/>
         <text x="660" y="250" text-anchor="middle" class="sch-lbl" style="font-size:15px">M2 + M4</text>
         <text x="660" y="270" text-anchor="middle" class="sch-val" style="font-size:12px">board 1′ + meter</text>
-        <text x="660" y="287" text-anchor="middle" class="sch-val" style="font-size:12px">dropout — battery rail</text>
+        <text x="660" y="287" text-anchor="middle" class="sch-val" style="font-size:12px">5 V regulated</text>
 
         <path class="flowdash" d="M174,112 L204,112"/>
         <path class="flowdash" d="M354,112 L384,112"/>
@@ -365,13 +366,13 @@
         <text x="189" y="340" text-anchor="middle" class="sch-lbl" style="font-size:13px;fill:var(--accent-2)">charger across the cells — charges with the switch OFF</text>
       </g>
     </svg>
-    <figcaption>Figure 9 — the final power topology: charger across the cells, switch after it, audio direct, 7805 in dropout feeding M2 + M4.</figcaption>
+    <figcaption>Figure 9 — the final power topology: charger in parallel with the series pack, switch after it, audio direct, 7805 supplying regulated 5 V to M2 + M4.</figcaption>
   </figure>
 
   <div class="grid grid--2">
     <figure class="gallery reveal">
       <img src="images/power-cells.jpg" width="619" height="1100" alt="Two purple lithium cells side by side in a black two-cell holder" loading="lazy">
-      <figcaption>Figure 10 — the only batteries now: two 3.7 V lithium cells in parallel.</figcaption>
+      <figcaption>Figure 10 — the only batteries now: two 3.7 V lithium cells in series (7.4 V nominal).</figcaption>
     </figure>
     <figure class="gallery reveal">
       <img src="images/power-charger.jpg" width="825" height="1100" alt="Green Type-C charging module with USB-C socket at the top, inductor and ICs, BAT and GND pads with wires soldered at the bottom" loading="lazy">
@@ -379,7 +380,7 @@
     </figure>
     <figure class="gallery reveal">
       <img src="images/power-regulator.jpg" width="619" height="1100" alt="Close-up of an L7805CV voltage regulator in a TO-220 package standing on a green board, held between fingers" loading="lazy">
-      <figcaption>Figure 12 — the L7805CV regulator; fed from the 3.7 V pack it sits in dropout, and its output feeds board 1′ (M2) and the meter (M4).</figcaption>
+      <figcaption>Figure 12 — the L7805CV regulator; fed from the 7.4 V series pack it outputs regulated 5 V to board 1′ (M2) and the meter (M4).</figcaption>
     </figure>
     <figure class="reveal">
       <img src="images/power-switch.jpg" width="1100" height="733" alt="Black rocker switch marked I and O held between fingers" loading="lazy">
@@ -407,7 +408,7 @@
   <div class="grid grid--3 reveal">
     <div class="rule"><b>Cutting the panel</b><span class="rule__txt">A big speaker opening and five small LED holes, cut cleanly in one foam panel.</span></div>
     <div class="rule"><b>Three shafts, three holes</b><span class="rule__txt">The pots and the varicap must meet their panel holes while their bodies wire up inside.</span></div>
-    <div class="rule"><b>Everything fits</b><span class="rule__txt">Four boards, the coil and the batteries into a 30 × 20 cm footprint — with the lid on.</span></div>
+    <div class="rule"><b>Everything fits</b><span class="rule__txt">Three boards, the coil and the batteries into a 30 × 20 cm footprint — with the lid on.</span></div>
   </div>
 
   <!-- ================= 8. READING ================= -->
@@ -419,10 +420,10 @@
     lined up.
   </p>
   <div class="chips">
-    <span class="badge badge--done">M1 · tuner · 623 kHz</span>
+    <span class="badge badge--done">M1 · tuner · 623 kHz (PVC coil, ×1 probe)</span>
     <span class="badge badge--done">M2 · amplifier · 1293×</span>
-    <span class="badge badge--done">M3 · speaker · 167×</span>
-    <span class="badge badge--done">M4 · meter · 18→278 mV</span>
+    <span class="badge badge--done">M3 · speaker · 167× (calculated)</span>
+    <span class="badge badge--done">M4 · meter · 18→278 mV (6 V lab; 12→229 mV at 5 V)</span>
     <span class="badge badge--done">Finale · 30 × 20 × 15 cm</span>
   </div>
   <p>

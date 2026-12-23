@@ -198,9 +198,9 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>Hand (β = 100)</td><td class="num">2.14</td><td class="num">3.90</td><td class="num">1.77</td><td class="num">1.77</td><td class="num">~0.70</td></tr>
+        <tr><td>Hand (β = 100)</td><td class="num">2.14</td><td class="num">3.90</td><td class="num">1.76</td><td class="num">1.76</td><td class="num">~0.70</td></tr>
         <tr><td>Qucs-S (DC simulation)</td><td class="num">2.66*</td><td class="num">3.76</td><td class="num">1.10</td><td class="num">1.09</td><td class="num">0.577</td></tr>
-        <tr><td><b>Bench</b></td><td class="num"><b>2.27</b></td><td class="num"><b>3.52</b></td><td class="num"><b>0.98</b></td><td class="num"><b>0.95</b></td><td class="num"><b>0.77</b></td></tr>
+        <tr><td><b>Bench</b></td><td class="num"><b>2.55</b></td><td class="num"><b>3.52</b></td><td class="num"><b>0.98</b></td><td class="num"><b>0.95</b></td><td class="num"><b>0.55</b></td></tr>
       </tbody>
     </table>
   </div>
@@ -225,14 +225,14 @@
       </table>
     </div>
     <p>
-    β = 450 lands on the bench’s 0.98 V. Feedback pins I<sub>C</sub> — β barely changes current — but V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub> falls as β rises: less I<sub>B</sub> is needed for the same I<sub>C</sub>.
+    β = 450 lands on the bench’s 0.98 V. β changes the current much less than it changes in an unfed-back stage, but still noticeably, and V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub> falls as β rises: less I<sub>B</sub> is needed for the same I<sub>C</sub>.
   </p>
   </div>
 
   <div class="callout callout--predict">
     <div class="callout__title">The rail is not 4.5 V</div>
     <p>
-    From the cells: 4.5 V − ~0.50 V (220 Ω at 2.27 mA) − ~0.25 V (Schottky) ≈ <b>3.75 V</b>. Bench: 3.52 V — cells sagged ~0.23 V more. Hand 3.9 V was ~0.38 V optimistic: most of Table 4’s error (§6).
+    From the cells: 4.5 V − ~0.56 V (220 Ω at 2.55 mA) − ~0.25 V (Schottky) ≈ <b>3.69 V</b>. Bench: 3.52 V — cells sagged ~0.17 V more. Hand 3.9 V was ~0.38 V optimistic: most of Table 4’s error (§6).
   </p>
   </div>
 
@@ -444,7 +444,7 @@
 
   <div class="eq">I<sub>B</sub> = (3.9 − 0.7) / (101 × 2000 + 100000) = <b>10.6 µA</b></div>
   <div class="eq">I<sub>C</sub> = βI<sub>B</sub> ≈ <b>1.06 mA</b> &nbsp;→&nbsp; total for two stages ≈ <b>2.14 mA</b></div>
-  <div class="eq">V<sub>C</sub> = 0.7 + 100 kΩ × 10.6 µA ≈ <b>1.77 V</b> (both stages, identical by hand)</div>
+  <div class="eq">V<sub>C</sub> = 0.7 + 100 kΩ × 10.6 µA ≈ <b>1.76 V</b> (both stages, identical by hand)</div>
   <div class="eq">g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub> ≈ <b>42 mS</b> &nbsp;→&nbsp; one stage alone: |−g<sub>m</sub>R<sub>C</sub>| ≈ <b>85</b></div>
 
   <p>
@@ -530,10 +530,10 @@
         <tr><th scope="col" class="num">Generator (V)</th><th scope="col" class="num">IN (µV)</th><th scope="col" class="num">TP2 amplitude (mV)</th><th scope="col" class="num">TP3 rise (mV)</th></tr>
       </thead>
       <tbody>
-        <tr><td class="num">0.05</td><td class="num">49.95</td><td class="num"><b>269.8</b></td><td class="num"><b>120</b></td></tr>
-        <tr><td class="num">0.1</td><td class="num">102.9</td><td class="num"><b>640.9</b></td><td class="num"><b>300</b></td></tr>
+        <tr><td class="num">0.05</td><td class="num">49.95</td><td class="num"><b>52</b></td><td class="num"><b>120</b></td></tr>
+        <tr><td class="num">0.1</td><td class="num">99.9</td><td class="num"><b>103</b></td><td class="num"><b>300</b></td></tr>
         <tr><td class="num">0.2</td><td class="num">199.8</td><td class="num"><b>953.4</b></td><td class="num"><b>640</b></td></tr>
-        <tr><td class="num">0.3</td><td class="num">298</td><td class="num"><b>1071</b></td><td class="num"><b>750</b></td></tr>
+        <tr><td class="num">0.3</td><td class="num">299.7</td><td class="num"><b>1071</b></td><td class="num"><b>750</b></td></tr>
         <tr><td class="num">0.5</td><td class="num">499.5</td><td class="num"><b>1129</b></td><td class="num"><b>850</b></td></tr>
         <tr><td class="num">1</td><td class="num">999</td><td class="num"><b>1175</b></td><td class="num"><b>940</b></td></tr>
       </tbody>
@@ -551,11 +551,11 @@
       <line x1="299.5" y1="28" x2="299.5" y2="348" stroke="#eef1f5"/><line x1="413.2" y1="28" x2="413.2" y2="348" stroke="#eef1f5"/>
       <line x1="526.9" y1="28" x2="526.9" y2="348" stroke="#eef1f5"/><line x1="724" y1="28" x2="724" y2="348" stroke="#eef1f5"/>
       <line x1="72" y1="348" x2="724" y2="348" stroke="#9aa4b1"/>
-      <polyline points="85.7,276 142.6,177.1 256.3,93.8 370,62.4 555.4,46.9 710,34.7" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round"/>
+      <polyline points="85.7,334.1 142.6,320.5 256.3,93.8 370,62.4 555.4,46.9 710,34.7" fill="none" stroke="#0b6e6e" stroke-width="2.5" stroke-linejoin="round"/>
       <polyline points="85.7,309.6 142.6,252 256.3,143.2 370,108 555.4,76 710,47.2" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="85.7" cy="276" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="142.6" cy="177.1" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="256.3" cy="93.8" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="370" cy="62.4" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="555.4" cy="46.9" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="710" cy="34.7" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
+      <circle cx="85.7" cy="334.1" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="142.6" cy="320.5" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="256.3" cy="93.8" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="370" cy="62.4" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="555.4" cy="46.9" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><circle cx="710" cy="34.7" r="4.5" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/>
       <circle cx="85.7" cy="309.6" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="142.6" cy="252" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="256.3" cy="143.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="370" cy="108" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="555.4" cy="76" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/><circle cx="710" cy="47.2" r="4.5" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
-      <text x="95" y="268" font-size="12" fill="#0b6e6e" font-weight="600">TP2 flattens — clipping</text>
+      <text x="470" y="112" font-size="12" fill="#0b6e6e" font-weight="600">TP2 flattens — clipping</text>
       <text x="85.7" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.05</text>
       <text x="142.6" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.1</text>
       <text x="256.3" y="368" text-anchor="middle" font-size="12" fill="#5b6675">0.2</text>
@@ -596,9 +596,7 @@
 
 <div class="callout callout--predict">
     <div class="callout__title">Hand values for Table 6 — awaiting the bench</div>
-    <p>Using ~1000× to TP2 and a 0.3 V diode threshold: TP2/TP3 ≈ 250/100, 520/260, 800/500, 1000/700,
-    1100/820 and 1180/920 mV. Bench TP2 tracks this until clipping; bench TP3 sits lower at small
-    inputs, where the diode is only just turning on. <b>Not</b> mixed into Table 6.</p>
+    <p>Using ~1000× to TP2 and a 0.3 V diode threshold: TP2 ≈ 50, 100, 200, 300, 500 and 1000 mV; TP3 ≈ 0, 0, 0, 0, 200 and 700 mV (TP2 minus ~0.3 V diode threshold, floored at 0). Bench TP2 tracks this at the low end (52/103 mV at 0.05/0.1 V) until clipping; bench TP3 sits lower at small inputs, where the diode is only just turning on. <b>Not</b> mixed into Table 6.</p>
   </div>
 
   <h3>On M1’s tank — the test loop (Table 7)</h3>
@@ -633,14 +631,14 @@
   <!-- ================= 7. RESULTS ================= -->
   <h2 id="results">6 · Results &amp; error</h2>
 
-  <div class="glance"><span class="glance__chip"><b>~1100 → 1293×</b> gain at 531 kHz</span><span class="glance__chip"><b>1.77 → 0.98 V</b> V<sub>C1</sub></span><span class="glance__chip"><b>3.90 → 3.52 V</b> rail</span></div>
+  <div class="glance"><span class="glance__chip"><b>~1100 → 1293×</b> gain at 531 kHz</span><span class="glance__chip"><b>1.76 → 0.98 V</b> V<sub>C1</sub></span><span class="glance__chip"><b>3.90 → 3.52 V</b> rail</span></div>
   <p>Error convention throughout:</p>
   <div class="eq">error % = 100 × (hand − bench) / bench</div>
   <p>Positive means the hand value was high; negative, low.</p>
   <div class="bigstats reveal">
     <div class="bigstat"><span class="bigstat__num">1293×</span><span class="bigstat__lbl">gain at 531 kHz</span><span class="bigstat__sub">Table 5</span></div>
-    <div class="bigstat bigstat--amber"><span class="bigstat__num">0.98 V</span><span class="bigstat__lbl">V<sub>C1</sub> on bench</span><span class="bigstat__sub">hand said 1.77 V</span></div>
-    <div class="bigstat"><span class="bigstat__num">2.27 mA</span><span class="bigstat__lbl">supply current</span><span class="bigstat__sub">hand 2.14 mA</span></div>
+    <div class="bigstat bigstat--amber"><span class="bigstat__num">0.98 V</span><span class="bigstat__lbl">V<sub>C1</sub> on bench</span><span class="bigstat__sub">hand said 1.76 V</span></div>
+    <div class="bigstat"><span class="bigstat__num">2.55 mA</span><span class="bigstat__lbl">supply current</span><span class="bigstat__sub">hand 2.14 mA</span></div>
     <div class="bigstat"><span class="bigstat__num">940 mV</span><span class="bigstat__lbl">TP3 rise at 1 V gen</span><span class="bigstat__sub">Table 6</span></div>
   </div>
 
@@ -655,11 +653,11 @@
         <tr><th scope="col">Quantity</th><th scope="col" class="num">Hand</th><th scope="col" class="num">Bench</th><th scope="col" class="num">Error %</th></tr>
       </thead>
       <tbody>
-        <tr><td>Supply current (mA)</td><td class="num">2.14</td><td class="num"><b>2.27</b></td><td class="num">−5.7</td></tr>
+        <tr><td>Supply current (mA)</td><td class="num">2.14</td><td class="num"><b>2.55</b></td><td class="num">−16.1</td></tr>
         <tr><td>Rail (V)</td><td class="num">3.90</td><td class="num"><b>3.52</b></td><td class="num">+10.8</td></tr>
-        <tr><td>V<sub>C1</sub> (V)</td><td class="num">1.77</td><td class="num"><b>0.98</b></td><td class="num">+80.6</td></tr>
-        <tr><td>V<sub>C2</sub>, TP2 (V)</td><td class="num">1.77</td><td class="num"><b>0.95</b></td><td class="num">+86.3</td></tr>
-        <tr><td>TP3 at rest (V)</td><td class="num">~0.70</td><td class="num"><b>0.77</b></td><td class="num">−9.1</td></tr>
+        <tr><td>V<sub>C1</sub> (V)</td><td class="num">1.76</td><td class="num"><b>0.98</b></td><td class="num">+79.6</td></tr>
+        <tr><td>V<sub>C2</sub>, TP2 (V)</td><td class="num">1.76</td><td class="num"><b>0.95</b></td><td class="num">+85.3</td></tr>
+        <tr><td>TP3 at rest (V)</td><td class="num">~0.70</td><td class="num"><b>0.55</b></td><td class="num">+27.3</td></tr>
         <tr><td>Gain at 531 kHz</td><td class="num">~1100</td><td class="num"><b>1293.02</b></td><td class="num">−14.9</td></tr>
         <tr><td>Gain at 1 MHz</td><td class="num">~1000</td><td class="num"><b>1034.09</b></td><td class="num">−3.3</td></tr>
         <tr><td>Gain at 1.6 MHz</td><td class="num">~850</td><td class="num"><b>769.36</b></td><td class="num">+10.5</td></tr>
@@ -677,7 +675,7 @@
         <tr><td>Rail (V)</td><td class="num">3.76</td><td class="num"><b>3.52</b></td><td class="num">+6.8</td></tr>
         <tr><td>V<sub>C1</sub> (V)</td><td class="num">1.10</td><td class="num"><b>0.98</b></td><td class="num">+12.2</td></tr>
         <tr><td>V<sub>C2</sub>, TP2 (V)</td><td class="num">1.09</td><td class="num"><b>0.95</b></td><td class="num">+14.7</td></tr>
-        <tr><td>TP3 at rest (V)</td><td class="num">0.577</td><td class="num"><b>0.77</b></td><td class="num">−25.1</td></tr>
+        <tr><td>TP3 at rest (V)</td><td class="num">0.577</td><td class="num"><b>0.55</b></td><td class="num">+4.9</td></tr>
         <tr><td>Gain at 531 kHz</td><td class="num">1450</td><td class="num"><b>1293.02</b></td><td class="num">+12.1</td></tr>
         <tr><td>Gain at 1 MHz</td><td class="num">1150</td><td class="num"><b>1034.09</b></td><td class="num">+11.2</td></tr>
         <tr><td>Gain at 1.6 MHz</td><td class="num">863</td><td class="num"><b>769.36</b></td><td class="num">+12.2</td></tr>
@@ -686,7 +684,7 @@
   </div>
 
   <p>
-    <b>The current is the hand model’s success</b> — error only −5.7%. Collector-to-base feedback pins I<sub>C</sub> almost regardless of β: in the widget, total current barely moves while V<sub>C</sub> swings.
+    <b>The current still tracks the hand model</b> — error −16.1%, mostly because the bench rail sat at 3.52 V against the 3.9 V hand assumption. Collector-to-base feedback pins I<sub>C</sub> much harder than in an unfed-back stage: in the widget the current moves only modestly while V<sub>C</sub> swings.
   </p>
   <p>
     <b>Qucs-S is closer on voltages</b>: its transistor models carry a higher effective β (≈450 at the bench rail matches bench V<sub>C</sub> by hand), and its 4.35 V source does not sag under load.
@@ -697,7 +695,7 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">Tables 5 and 6 disagree — kept visible</div>
-    <p>Table 6 compresses self-consistently: implied TP2/IN is 5400 at 0.05 V and 6228 at 0.1 V, then 4772, 3594, 2260 and 1176 at 0.2, 0.3, 0.5 and 1 V as TP2 nears its ~1.18 V clipped amplitude. But 0.1 V implies ~6200 — ~6× Table 5’s 1034 at 1 MHz. Both are recorded as-is, not averaged; likely a different pot position or session. Lesson: note pot position and probe setting every run; re-run Table 6 alongside Table 5.</p>
+    <p>Table 6 now agrees with Table 5 at the low end — implied TP2/IN is 1041 at 0.05 V and 1031 at 0.1 V, matching Table 5’s 1034 at 1 MHz — then jumps to 4772 at 0.2 V (953.4 mV) before settling to 3574, 2260 and 1176 at 0.3, 0.5 and 1 V as TP2 nears its ~1.18 V clipped amplitude. That step between 0.1 and 0.2 V is not explained by the circuit; a pot position or probe setting likely changed mid-run. Both tables are kept as recorded, not averaged. Lesson: note pot position and probe setting every run; re-run Table 6 alongside Table 5.</p>
   </div>
 
   <!-- ================= 8. CHALLENGES ================= -->
@@ -706,12 +704,15 @@
   <h2 id="challenges">7 · Challenges</h2>
 
   <div class="grid grid--3 reveal">
-    <div class="rule"><b>The β surprise</b><span class="rule__txt">β = 100 gave V<sub>C</sub> ≈ 1.77 V; the bench gave 0.98 V. At the 3.52 V rail, β ≈ 450 matches — far above textbook 100.</span></div>
-    <div class="rule"><b>Rail: 3.52 V, not 4.5 V</b><span class="rule__txt">Schottky ~0.25 V + 220 Ω ~0.5 V at 2.27 mA → ~3.75 V expected; the cells sagged ~0.23 V more.</span></div>
-    <div class="rule"><b>One noted setting per run</b><span class="rule__txt">Tables 5 and 6 differ ~6× — both honest, but a pot or probe setting changed unrecorded. Note both every run.</span></div>
+    <div class="rule"><b>The β surprise</b><span class="rule__txt">β = 100 gave V<sub>C</sub> ≈ 1.76 V; the bench gave 0.98 V. At the 3.52 V rail, β ≈ 450 matches — far above textbook 100.</span></div>
+    <div class="rule"><b>Rail: 3.52 V, not 4.5 V</b><span class="rule__txt">Schottky ~0.25 V + 220 Ω ~0.56 V at 2.55 mA → ~3.69 V expected; the cells sagged ~0.17 V more.</span></div>
+    <div class="rule"><b>One noted setting per run</b><span class="rule__txt">Table 6 jumps between 0.1 and 0.2 V (103 → 953 mV) while its low rows match Table 5 — a pot or probe setting likely changed mid-run. Note both every run.</span></div>
   </div>
 
-  <div class="table-wrap">
+  <details class="results-details">
+    <summary>Troubleshooting table</summary>
+
+    <div class="table-wrap">
     <table>
       <caption>Troubleshooting — what to check first.</caption>
       <thead>
@@ -725,6 +726,7 @@
       </tbody>
     </table>
   </div>
+  </details>
 
   <!-- ================= 9. CHECKPOINT ================= -->
   <h2 id="checkpoint">8 · Checkpoint 3</h2>
@@ -749,6 +751,10 @@
 
   <!-- ================= 10. READING ================= -->
   <h2 id="reading">9 · M2 in context</h2>
+
+  <details class="results-details">
+    <summary>History &amp; context</summary>
+
   <p>
     A station arrives as millivolts, often microvolts — too small for a diode. So radios amplify at the
     station’s frequency first, then detect: tuned circuit → gain → detector, the 1920s TRF order board 1′
@@ -792,6 +798,8 @@
     a radio telescope’s first amplifier sits at the dish focus, cooled to ~20 K (−253 °C).
   </p>
 
+
+    </details>
 
   <nav class="tune-nav" aria-label="Milestone navigation">
     <a href="m1.html">← M1 · Tuner</a>

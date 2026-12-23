@@ -1092,6 +1092,9 @@ details.results-details > summary { margin-left: 0; margin-right: 0; }
 .radio3d:not(.is-played) #r3d-play { animation: r3d-pulse 1.6s ease-out infinite; border-color: var(--neon); }
 @media (prefers-reduced-motion: reduce) { .radio3d:not(.is-played) #r3d-play { animation: none; } }
 
+.nav__links { scroll-padding-inline-end: 1.5rem; }
+.nav__links.nav-overflow { -webkit-mask-image: linear-gradient(to right, black 88%, transparent 100%); mask-image: linear-gradient(to right, black 88%, transparent 100%); }
+
 /* ---------- print (proper PDF output) ---------- */
 @media print {
   .nav, .footer, .toc, .progress, .theme-toggle { display: none !important; }

@@ -63,7 +63,7 @@
       <rect x="4" y="4" width="872" height="272" fill="#fbfcfd" stroke="#dde3ea"/>
       <rect x="320" y="18" width="240" height="34" rx="17" fill="none" stroke="#b45309" stroke-width="2"/>
       <text x="440" y="40" text-anchor="middle" fill="#b45309" font-size="17" font-weight="700">mV → loud enough</text>
-      <!-- Board 1' -->
+      <!-- Board 1′ -->
       <rect x="16" y="96" width="156" height="88" fill="#fbfcfd" stroke="#1a2029" stroke-width="2.5"/>
       <text x="94" y="128" text-anchor="middle" fill="#1a2029" font-size="15" font-weight="700">Board 1′ OUT</text>
       <text x="94" y="152" text-anchor="middle" fill="#5b6675" font-size="13">mV, kΩ source</text>
@@ -241,7 +241,7 @@
   <p>
     <small>
       Board 1′’s hand values are unchanged: the M2 hand values — supply current 2.14 mA, rail 3.9 V,
-      V<sub>C1</sub> = V<sub>C2</sub> = 1.77 V at β = 100, LEVEL at rest ≈ 0.7 V. Soldering should not move
+      V<sub>C1</sub> = V<sub>C2</sub> = 1.76 V at β = 100, LEVEL at rest ≈ 0.7 V. Soldering should not move
       the operating point; shorter leads only cut stray capacitance.
     </small>
   </p>
@@ -598,17 +598,17 @@
           <td>Hand (β = 100, from M2)</td>
           <td class="num">2.14</td>
           <td class="num">3.90</td>
-          <td class="num">1.77</td>
-          <td class="num">1.77</td>
+          <td class="num">1.76</td>
+          <td class="num">1.76</td>
           <td class="num">~0.70</td>
         </tr>
         <tr>
           <td>M2, on the breadboard (bench)</td>
-          <td class="num">2.27</td>
+          <td class="num">2.55</td>
           <td class="num">3.52</td>
           <td class="num">0.98</td>
           <td class="num">0.95</td>
-          <td class="num">0.77</td>
+          <td class="num">0.55</td>
         </tr>
         <tr>
           <td>M3, soldered</td>
@@ -748,13 +748,13 @@
         <tr>
           <td>Board 1′ supply current (mA)</td>
           <td class="num">2.14</td>
-          <td class="num">M2 breadboard was 2.27 <span style="color:var(--muted)">(−5.7% in M2; soldered board to fill)</span></td>
+          <td class="num">M2 breadboard was 2.55 <span style="color:var(--muted)">(−16.1% in M2; soldered board to fill)</span></td>
           <td class="num todo">to fill</td>
         </tr>
         <tr>
           <td>Board 1′ V<sub>C1</sub> (V)</td>
-          <td class="num">1.77</td>
-          <td class="num">M2 breadboard was 0.98 <span style="color:var(--muted)">(+80.6% in M2 — the β effect of §M2; soldered board to fill)</span></td>
+          <td class="num">1.76</td>
+          <td class="num">M2 breadboard was 0.98 <span style="color:var(--muted)">(+79.6% in M2 — the β effect of §M2; soldered board to fill)</span></td>
           <td class="num todo">to fill</td>
         </tr>
       </tbody>
@@ -790,7 +790,10 @@
     <div class="rule"><b>Leads and supplies</b><span class="rule__txt">Speaker leads near the coil feed sound back at RF — move them away or cut RF gain. Keep separate cells; joining V+ is M4’s job.</span></div>
   </div>
 
-  <div class="table-wrap">
+  <details class="results-details">
+    <summary>Troubleshooting table</summary>
+
+    <div class="table-wrap">
     <table>
       <caption>Troubleshooting — what to check first.</caption>
       <thead>
@@ -820,6 +823,7 @@
       </tbody>
     </table>
   </div>
+  </details>
 
   <div class="callout callout--muted">
     <div class="callout__title">What we would do differently</div>
@@ -853,6 +857,10 @@
 
   <!-- ================= 10. READING ================= -->
   <h2 id="reading">9 · M3 in context</h2>
+
+  <details class="results-details">
+    <summary>History &amp; context</summary>
+
   <p>
     M3 completes the tuned-RF receiver — tuned circuit (M1), RF gain and detector (M2), audio amp and speaker
     (M3): millivolts from kilohms at the detector, volts into 8 Ω. Every radio since the 1920s ends this way.
@@ -886,6 +894,8 @@
       hearing threshold, frequency by frequency.</li>
   </ul>
 
+
+    </details>
 
   <nav class="tune-nav" aria-label="Milestone navigation">
     <a href="m2.html">← M2 · Amplifier</a>

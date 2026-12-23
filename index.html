@@ -49,18 +49,18 @@
         <a class="btn-neon" href="m1.html">Start at M1</a>
         <a class="btn-ghost" href="finale.html#overview">&#9654; Watch it work — 10 s video</a>
       </p>
-      <p class="hero2__stats"><b>623 kHz</b> resonance · <b>1293×</b> RF gain · <b>167×</b> audio · <b>18→278 mV</b> meter range</p>
+      <p class="hero2__stats"><b>623 kHz</b> resonance (PVC coil, ×1 probe) · <b>1293×</b> RF gain · <b>167×</b> audio (calculated) · <b>18→278 mV</b> meter range (hand, 6 V lab)</p>
     </div>
     <div id="radio3d" class="hero2__stage radio3d reveal" aria-label="Interactive 3D model of the finished radio">
       <div class="stage-wrap">
         <div id="r3d-stage">
-          <img class="radio3d__poster" src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished boxed radio straight-on: speaker left, five lit LEDs, three knobs and the rocker switch (photo)" loading="lazy">
+          <img class="radio3d__poster" src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished boxed radio straight-on: speaker left, five lit LEDs (4 meter + 1 power/reference), three knobs and the rocker switch (photo)" loading="lazy">
           <div class="stage-hint" id="r3d-hint" aria-hidden="true">⟲ Drag to spin · Scroll to zoom · Click the switch</div>
         </div>
-        <div class="stage-card sc1"><b>Tank · M1</b><span>623 kHz</span></div>
+        <div class="stage-card sc1"><b>Tank · M1</b><span>623 kHz · PVC coil, ×1 probe</span></div>
         <div class="stage-card sc2"><b>RF gain · M2</b><span>1293× at 531 kHz</span></div>
-        <div class="stage-card sc3"><b>Speaker · M3</b><span>167× audio gain</span></div>
-        <div class="stage-card sc4"><b>Signal meter · M4</b><span>4 LEDs · 18→278 mV</span></div>
+        <div class="stage-card sc3"><b>Speaker · M3</b><span>167× audio gain (calculated)</span></div>
+        <div class="stage-card sc4"><b>Signal meter · M4</b><span>4 LEDs · 18→278 mV (hand, 6 V lab)</span></div>
       </div>
       <div class="radio3d__bar">
         <span id="r3d-name" class="radio3d__name" dir="auto" style="margin-right:auto;font-weight:700">Radio</span>
@@ -83,58 +83,14 @@
   <!-- ================= 3D RADIO ================= -->
   
 
-  <!-- ================= DIAL ROADMAP ================= -->
-  <section class="roadmap" aria-label="Milestones along the tuning band">
-    <div class="roadmap__ruler">
-      <span>531 kHz</span><span>800</span><span>1000</span><span>1300</span><span>1.6 MHz</span>
-      <i class="roadmap__needle" id="dial-needle" aria-hidden="true"></i>
-    </div>
-    <div class="roadmap__cards">
-      <a class="roadmap__card" href="m1.html"><b>M1 · Tuner</b><span>623 kHz</span></a>
-      <a class="roadmap__card" href="m2.html"><b>M2 · Amplifier</b><span>1293× at 531 kHz</span></a>
-      <a class="roadmap__card" href="m3.html"><b>M3 · Speaker</b><span>167× audio gain</span></a>
-      <a class="roadmap__card" href="m4.html"><b>M4 · Meter</b><span>18→278 mV · 4 LEDs</span></a>
-      <a class="roadmap__card" href="finale.html"><b>Finale · Box</b><span>30×20×15 cm foam box</span></a>
-    </div>
-  </section>
-
-  <!-- ================= STAGES ================= -->
-  <div class="stage-cards">
-    <a class="stage-card2 reveal" href="m1.html">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12v24M16 12v24M24 12v24M32 12v24M8 24h24M40 18v12"/></svg>
-      <h3>Select</h3>
-      <p>A coil and tuning capacitor pick one station; a 1N60P peak rectifier follows its peaks.</p>
-      <span class="stage-link">M1 · 623 kHz →</span>
-    </a>
-    <a class="stage-card2 reveal" href="m3.html">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h8M14 12v24l20-12zM34 24h8"/></svg>
-      <h3>Amplify</h3>
-      <p>Two CE stages lift the station before detection; an LM386 then drives the speaker.</p>
-      <span class="stage-link">M2 · 1293× → M3 · 167×</span>
-    </a>
-    <a class="stage-card2 reveal" href="m4.html">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36M12 38V26M22 38V18M32 38V30M42 38V22"/></svg>
-      <h3>Show</h3>
-      <p>LEVEL’s rise, amplified ×11 above an LED-referenced zero, climbs four threshold LEDs.</p>
-      <span class="stage-link">M4 · 18→278 mV →</span>
-    </a>
-  </div>
-
   <!-- ================= CASE PANEL ================= -->
   <section class="case-panel reveal">
-    <img src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished radio in its black foam box: front panel with five lit LEDs and control knobs" loading="lazy">
+    <img src="images/radio-hero.jpg" width="1400" height="1050" alt="The finished radio in its black foam box: front panel with five lit LEDs (4 meter + 1 power/reference) and control knobs" loading="lazy">
     <div>
       <span class="case-kicker">Finished build</span>
       <h2 style="margin:.4rem 0 .6rem">From loose boards to one boxed radio</h2>
-      <p>Speaker, five LEDs, switch, both potentiometers and the tuning shaft come out through the front panel — and a Type-C socket in the side replaced every AA pack.</p>
-      <div class="chips">
-        <span class="badge badge--done">M1 · tuner · 623 kHz</span>
-        <span class="badge badge--done">M2 · amplifier · 1293×</span>
-        <span class="badge badge--done">M3 · speaker · 167×</span>
-        <span class="badge badge--done">M4 · meter · 18→278 mV</span>
-        <span class="badge badge--done">Finale · 30 × 20 × 15 cm</span>
-      </div>
-      <p><a class="btn-neon" href="finale.html">See the finished build</a></p>
+      <p>Speaker, five LEDs (4 meter + 1 power/reference), switch, both potentiometers and the tuning shaft come out through the front panel — and a Type-C socket in the side replaced every AA pack.</p>
+            <p><a class="btn-neon" href="finale.html">See the finished build</a></p>
     </div>
   </section>
 
@@ -147,7 +103,7 @@
     <h3>A coil, a tuning capacitor and a peak rectifier</h3>
     <p>
       A 75-turn coil and tuning capacitor pick one station; a 1N60P follows its peaks.
-      Bench <b>f<sub>0</sub> 623 kHz</b> vs 819 on paper — stray capacitance explains it.
+      Bench <b>f<sub>0</sub> 623 kHz</b> (PVC coil, ×1 probe) vs 819 on paper — stray capacitance explains it.
     </p>
     <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB2 · Checkpoint 3 sign-off</p>
   </a>
@@ -164,25 +120,25 @@
   </a>
 
   <a class="milestone reveal" href="m3.html">
-    <img class="milestone__img" src="images/m3-audio.jpg" width="787" height="1400" alt="The soldered audio board on green dot board: volume potentiometer at the top, eight-pin socket in the centre and electrolytic capacitors" loading="lazy">
+    <img class="milestone__img" src="images/m3-audio.jpg" width="787" height="1400" style="object-position:top" alt="The soldered audio board on green dot board: volume potentiometer at the top, eight-pin socket in the centre and electrolytic capacitors" loading="lazy">
     <span class="badge badge--done">M3 · Speaker &amp; soldering</span>
     <h3>The radio speaks</h3>
     <p>
       Board 1′ soldered + LM386 audio board drive an 8 Ω speaker:
       hiss on a bare carrier, stations by the window.
     </p>
-    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB4 · Checkpoint 2 · by 2 Dec · Dr Asem Alaa</p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB4 · Checkpoint 2 · by 2 Dec · Dr. Asem Alaa</p>
   </a>
 
   <a class="milestone reveal" href="m4.html">
-    <img class="milestone__img" src="images/m4-meter.jpg" width="787" height="1400" alt="The soldered signal meter board with its four coloured LEDs, two chips and zero potentiometer" loading="lazy">
+    <img class="milestone__img" src="images/m4-meter.jpg" width="787" height="1400" style="object-position:top" alt="The soldered signal meter board with its four coloured LEDs, two chips and zero potentiometer" loading="lazy">
     <span class="badge badge--done">M4 · Signal meter</span>
     <h3>Four LEDs that climb into a station</h3>
     <p>
       LEVEL’s rise amplified ×11 above an LED-referenced zero:
       <b>LED<sub>1</sub> at +18 mV, LED<sub>4</sub> at +278 mV</b>.
     </p>
-    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB4 · Checkpoint 2 · 16 Dec · Dr Asem Alaa</p>
+    <p class="num" style="font-size:.82rem;color:var(--muted);margin:.35rem 0 0">LAB4 · Checkpoint 2 · 16 Dec · Dr. Asem Alaa</p>
   </a>
 
   <a class="milestone reveal" href="finale.html">
@@ -201,9 +157,9 @@
   <div class="card reveal">
     <span class="badge">Team 11</span>
     <p style="margin:.45rem 0 0">
-      <b>Mahmoud Mazen Fathy Hefnawy</b> · 91250705 &nbsp;&nbsp;
-      <b>Kareem Fareed Abderhman Fahmi</b> · 91240575 &nbsp;&nbsp;
-      <b>Jana Gamal Abdelzaher Mohammed</b> · 91240240
+      <b>Mahmoud Mazen Fathy Hefnawy</b> &nbsp;&nbsp;
+      <b>Kareem Fareed Abderhman Fahmi</b> &nbsp;&nbsp;
+      <b>Jana Gamal Abdelzaher Mohammed</b>
     </p>
     <p style="margin:.35rem 0 0;color:var(--muted)">
       Supervised by <b>Dr. Asem Alaa</b> · TAs <b>Sara Habo</b> · <b>Mikhail Nady Daoud</b>
@@ -225,6 +181,5 @@
 <script src="js/reveal.js" defer></script>
 <script src="js/theme.js" defer></script>
 <script src="js/radio3d-loader.js" defer></script>
-<script src="js/dial.js" defer></script>
 </body>
 </html>

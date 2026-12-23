@@ -61,7 +61,7 @@
 
     if (out.status) {
       out.status.textContent = isLab
-        ? 'Lab point: VR = 3.90 V, β = 100 → VC = 1.77 V.'
+        ? 'Lab point: VR = 3.90 V, β = 100 → VC = 1.76 V.'
         : 'VR = ' + VR.toFixed(2) + ' V, β = ' + Math.round(beta) + ' → VC = ' + VC.toFixed(2) + ' V.';
     }
 
@@ -70,12 +70,12 @@
         out.story.innerHTML = '<b>Lab hand point.</b> Each stage draws <span class="hi">' +
           (IC * 1e3).toFixed(2) + ' mA</span> (board total <span class="hi">' + (Itot * 1e3).toFixed(2) +
           ' mA</span>) and sits at <span class="hi">' + VC.toFixed(2) + ' V</span>. ' +
-          'The bench instead read 2.27 mA total but VC1 = 0.98 V — almost the same current, ' +
+          'The bench instead read 2.55 mA total but V<sub>C1</sub> = 0.98 V — a higher current at a much lower collector voltage. ' +
           'very different voltage. That is the β story in §6.';
       } else if (isBenchLike) {
         out.story.innerHTML = '<b>Bench-like region.</b> At the bench rail of 3.52 V, ' +
-          'β ≈ 450 lands on VC = <span class="hi">' + VC.toFixed(2) + ' V</span>, the bench VC1. ' +
-          'Notice the current barely moved: the feedback resistor holds IC while β moves VC. ' +
+          'β ≈ 450 lands on VC = <span class="hi">' + VC.toFixed(2) + ' V</span>, the bench V<sub>C1</sub>. ' +
+          'Notice the current moves much less than it would in an unfed-back stage, but still noticeably: the feedback resistor holds IC while β moves VC. ' +
           '<span class="ok">This is an inference from the hand model, not a transistor bench reading.</span>';
       } else {
         out.story.innerHTML = 'At VR = <span class="hi">' + VR.toFixed(2) + ' V</span> and β = <span class="hi">' +

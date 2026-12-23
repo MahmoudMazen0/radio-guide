@@ -1,8 +1,8 @@
 /* ============================================================
    M4 · signal-meter calculator (hand model)
    Plain JS, no dependencies. No-op without the widget.
-   vM = 11*LEVEL - 10*VZ ; thresholds T1..T4 from the 149k ladder
-   on 6 V: 0.403, 0.805, 1.691, 3.262 V. LEDk lit when vM > Tk.
+   v<sub>M</sub> = 11*LEVEL - 10*V<sub>Z</sub> ; thresholds T1..T4 from the 149k ladder
+   on 6 V: 0.403, 0.805, 1.691, 3.262 V. LEDk lit when v<sub>M</sub> > Tk.
    ============================================================ */
 (function () {
   'use strict';
@@ -53,30 +53,30 @@
     var isRest = Math.abs(level - REST) < 0.006 && Math.abs(vz - 1.146) < 0.01;
     if (out.status) {
       out.status.textContent = isRest
-        ? 'Rest: LEVEL = 1.06 V, VZ = 1.146 V → vM = 0.20 V, no LED.'
-        : 'LEVEL = ' + level.toFixed(2) + ' V, VZ = ' + vz.toFixed(3) + ' V → vM = ' + vm.toFixed(2) + ' V.';
+        ? 'Rest: LEVEL = 1.06 V, V<sub>Z</sub> = 1.146 V → v<sub>M</sub> = 0.20 V, no LED.'
+        : 'LEVEL = ' + level.toFixed(2) + ' V, V<sub>Z</sub> = ' + vz.toFixed(3) + ' V → v<sub>M</sub> = ' + vm.toFixed(2) + ' V.';
     }
 
     if (out.story) {
       if (isRest) {
-        out.story.innerHTML = '<b>Design rest point.</b> vM = <span class="hi">0.20 V</span> sits below T1 = 0.403 V, ' +
-          'so all four LEDs are out. A LEVEL rise of <span class="hi">18 mV</span> lights LED1, 55 mV LED2, ' +
-          '136 mV LED3 and 278 mV LED4 (Table 5, hand).';
+        out.story.innerHTML = '<b>Design rest point.</b> v<sub>M</sub> = <span class="hi">0.20 V</span> sits below T1 = 0.403 V, ' +
+          'so all four LEDs are out. A LEVEL rise of <span class="hi">18 mV</span> lights LED<sub>1</sub>, 55 mV LED<sub>2</sub>, ' +
+          '136 mV LED<sub>3</sub> and 278 mV LED<sub>4</sub> (Table 5, hand).';
       } else if (level <= 0.85 && vz <= 0.86) {
-        out.story.innerHTML = '<b>Our M2 bench rest was 0.77 V, not the 1.06 V design value.</b> ' +
-          'The zero pot stops at VZ = 0.849 V, so vM cannot reach 0.20 V at that rest — it sits near ' +
-          '<span class="hi">' + vm.toFixed(2) + ' V</span>. In the radio, zero between stations until LED1 ' +
-          'just goes out (§6) instead of chasing 0.20 V exactly.';
+        out.story.innerHTML = '<b>Our M2 bench rest was 0.55 V, not the 1.06 V design value.</b> ' +
+          'The zero pot stops at V<sub>Z</sub> = 0.849 V, so v<sub>M</sub> cannot reach 0.20 V at that rest — it sits near ' +
+          '<span class="hi">' + vm.toFixed(2) + ' V</span>. In the radio, zero between stations until LED<sub>1</sub> ' +
+          'just goes out (§5) instead of chasing 0.20 V exactly.';
       } else if (lit === 0) {
-        out.story.innerHTML = '<b>No LED yet.</b> vM = <span class="hi">' + vm.toFixed(2) + ' V</span> is below T1; ' +
-          'LED1 needs a further LEVEL rise of about <span class="hi">' + Math.round((T[0] - vm) / 11 * 1000) +
+        out.story.innerHTML = '<b>No LED yet.</b> v<sub>M</sub> = <span class="hi">' + vm.toFixed(2) + ' V</span> is below T1; ' +
+          'LED<sub>1</sub> needs a further LEVEL rise of about <span class="hi">' + Math.round((T[0] - vm) / 11 * 1000) +
           ' mV</span>. Equivalent rest rise from 1.06 V: <span class="hi">' + Math.round(riseMv) + ' mV</span>.';
       } else if (lit === 4) {
-        out.story.innerHTML = '<b>Full scale: all four LEDs.</b> vM = <span class="hi">' + vm.toFixed(2) +
+        out.story.innerHTML = '<b>Full scale: all four LEDs.</b> v<sub>M</sub> = <span class="hi">' + vm.toFixed(2) +
           ' V</span> is above T4 = 3.262 V. Turning the coil for the most LEDs (Measure step 3) is ' +
           'searching for the LEVEL maximum — the ferrite/coil direction matters as much as tuning.';
       } else {
-        out.story.innerHTML = '<b>' + lit + ' LED' + (lit === 1 ? '' : 's') + ' lit.</b> vM = <span class="hi">' +
+        out.story.innerHTML = '<b>' + lit + ' LED' + (lit === 1 ? '' : 's') + ' lit.</b> v<sub>M</sub> = <span class="hi">' +
           vm.toFixed(2) + ' V</span>; LED' + (lit + 1) + ' lights after roughly another <span class="hi">' +
           Math.round((T[lit] - vm) / 11 * 1000) + ' mV</span> of LEVEL. Give the 100 kΩ·1 µF smoothing ' +
           '(τ = 0.1 s) a second to settle before reading.';

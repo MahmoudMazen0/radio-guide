@@ -8,7 +8,7 @@
 <title>M1 · The radio's tuner and detector — Our Medium-Wave Radio</title>
 <meta name="description" content="Milestone 1 of our medium-wave AM radio: a 75-turn coil and a tuning capacitor pick one frequency, and a 1N60P peak rectifier detects it. Build steps, bench work and challenges.">
 <meta property="og:title" content="M1 · The radio's tuner and detector — Our Medium-Wave Radio">
-<meta property="og:description" content="Wheeler, a hand-wound 75-turn coil, f0 620 kHz instead of 819, Q 6.9, and the stray capacitance that explains it.">
+<meta property="og:description" content="Wheeler, a hand-wound 75-turn coil, f0 623 kHz instead of 819, Q 6.9, and the stray capacitance that explains it.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mahmoudmazen0.github.io/radio-guide/m1.html">
 <link rel="stylesheet" href="css/style.css">
@@ -52,7 +52,7 @@
       <div class="bigstat"><span class="bigstat__num">623 kHz</span><span class="bigstat__lbl">Bench f<sub>0</sub></span><span class="bigstat__sub">819 kHz on paper</span></div>
       <div class="bigstat"><span class="bigstat__num">6.9</span><span class="bigstat__lbl">Q</span><span class="bigstat__sub">578–668 kHz (−3 dB)</span></div>
       <div class="bigstat"><span class="bigstat__num">+100 pF</span><span class="bigstat__lbl">stray C (×1 probe)</span><span class="bigstat__sub">explains the gap</span></div>
-      <div class="bigstat bigstat--amber"><span class="bigstat__num">17.2 mV</span><span class="bigstat__lbl">TP3 at 1 V</span><span class="bigstat__sub">the anomaly in Table 6</span></div>
+      <div class="bigstat bigstat--amber"><span class="bigstat__num">950 mV</span><span class="bigstat__lbl">TP3 at 1 V</span><span class="bigstat__sub">Table 6, 1 V row</span></div>
     </div>
   </header>
 
@@ -162,7 +162,7 @@
       <label class="ctrl">
         <span class="ctrl__label">Stray / probe C<sub>s</sub> <output id="valStray">0 pF</output></span>
         <input type="range" id="inStray" min="0" max="150" step="1" value="0">
-        <span class="ctrl__hint">Adds to C. This is the extra capacitance that pulled our 819 kHz down to ~620.</span>
+        <span class="ctrl__hint">Adds to C. This is the extra capacitance that pulled our 819 kHz down to ~616 kHz.</span>
       </label>
       <label class="ctrl">
         <span class="ctrl__label">Quality factor Q <output id="valQ">6.9</output></span>
@@ -410,7 +410,7 @@
         and no crossings, and tape the end. Scrape 1 cm of enamel off each end with sandpaper or a blade,
         until the copper shines.</li>
     <li><b>Fix the capacitor</b> to the pipe with tape or glue, and join the coil’s ends to the two terminals
-        of its AM section — we asked the grader which two.</li>
+        of its AM section.</li>
     <li><b>Wire the detector</b> on the breadboard: the 1N60P from TP1 (the top of the tank) to TP3,
         <b>its band towards TP3</b>; then the 15 kΩ and the 3.3 nF, side by side, from TP3 to ground,
         the tank’s other end.</li>
@@ -594,8 +594,8 @@
       </tbody>
       <tbody>
         <tr>
-          <td class="num"><b>427</b></td>
-          <td class="num"><b>0.671</b></td>
+          <td class="num"><b>478</b></td>
+          <td class="num"><b>0.851</b></td>
           <td class="num"><b>623</b></td>
           <td class="num"><b>578</b></td>
           <td class="num"><b>668</b></td>
@@ -607,7 +607,7 @@
 
   <div class="callout callout--muted">
     <div class="callout__title">Where each number in Table 5 comes from</div>
-    <p><b>427 kHz / 0.671 MHz</b>: direct capacitor-end peaks. <b>623 kHz</b>: fitted sweep maximum (TP1 3.48 V at 620 and 621.3 kHz; fit 623.1 ± 0.9 kHz). <b>f<sub>low</sub> / f<sub>high</sub> / Q</b>: same seven points (residuals ≤26 mV, 0.8%); page 2’s symmetry check gives Q = 7.2. Wheeler gives no f<sub>low</sub>, f<sub>high</sub> or Q — hence the dashes. All with the ×1 probe, ≈100 pF included (§7.2); ends and sweep were not one session — re-take the ends on ×10 first.</p>
+    <p><b>478 kHz / 0.851 MHz</b>: direct capacitor-end peaks — the ×1 probe loading accounts for these endpoints (≈478 kHz and ≈851 kHz with the probe still on TP1). <b>623 kHz</b>: fitted sweep maximum (TP1 3.48 V at 620 and 621.3 kHz; fit 623.1 ± 0.9 kHz). <b>f<sub>low</sub> / f<sub>high</sub> / Q</b>: same seven points (residuals ≤26 mV, 0.8%); the sweep symmetry check gives Q = 7.2. Wheeler gives no f<sub>low</sub>, f<sub>high</sub> or Q — hence the dashes. All with the ×1 probe, ≈100 pF included (§7.2); ends and sweep were not one session — re-take the ends on ×10 first.</p>
   </div>
 
   <figure class="reveal">
@@ -706,17 +706,17 @@
       <tbody>
         <tr class="is-est"><td class="num">0.05</td><td class="num">65</td><td class="num">0.0</td></tr>
         <tr class="is-est"><td class="num">0.1</td><td class="num">129</td><td class="num">0.0</td></tr>
-        <tr class="is-est"><td class="num">0.2</td><td class="num">258</td><td class="num">0.1</td></tr>
-        <tr class="is-est"><td class="num">0.3</td><td class="num">387</td><td class="num">2.3</td></tr>
-        <tr class="is-est"><td class="num">0.5</td><td class="num">645</td><td class="num">6.5</td></tr>
-        <tr><td class="num">1</td><td class="num"><b>1290</b></td><td class="num"><b>17.2</b></td></tr>
+        <tr class="is-est"><td class="num">0.2</td><td class="num">258</td><td class="num">0.0</td></tr>
+        <tr class="is-est"><td class="num">0.3</td><td class="num">387</td><td class="num">47</td></tr>
+        <tr class="is-est"><td class="num">0.5</td><td class="num">645</td><td class="num">305</td></tr>
+        <tr><td class="num">1</td><td class="num"><b>1290</b></td><td class="num"><b>950</b></td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="callout callout--predict">
     <div class="callout__title">Only the 1 V row is on the bench</div>
-    <p>The five amber rows are scaled — shape only. And 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV: flagged in §7.3.</p>
+    <p>The five amber rows are scaled — shape only. And 1290 mV peak at TP1 leaves 950 mV at TP3 — an effective ~340 mV diode drop at this level (see §7.3).</p>
   </div>
 
   <figure class="reveal">
@@ -779,9 +779,9 @@
       <tbody>
         <tr><td>f<sub>0</sub> at half travel</td><td class="num">819 kHz</td><td class="num"><b>623 kHz</b></td><td class="num"><b>+31.5</b></td></tr>
         <tr><td>L (from Wheeler)</td><td class="num">291.5 µH</td><td class="num">— <span style="color:var(--muted)">(no LCR meter)</span></td><td class="num">—</td></tr>
-        <tr><td>C for 819 kHz</td><td class="num">129.6 pF</td><td class="num"><b>226 pF</b> <span style="color:var(--muted)">(total, at 620 kHz)</span></td><td class="num"><b>−42.7</b></td></tr>
-        <tr><td>Band, low end</td><td class="num">557 kHz</td><td class="num"><b>427 kHz</b></td><td class="num"><b>+30.4</b></td></tr>
-        <tr><td>Band, high end</td><td class="num">2.08 MHz</td><td class="num"><b>0.671 MHz</b></td><td class="num"><b>+210</b></td></tr>
+        <tr><td>C for 819 kHz</td><td class="num">129.6 pF</td><td class="num"><b>224 pF</b> <span style="color:var(--muted)">(total, at 623 kHz)</span></td><td class="num"><b>−42.1</b></td></tr>
+        <tr><td>Band, low end</td><td class="num">557 kHz</td><td class="num"><b>478 kHz</b></td><td class="num"><b>+16.5</b></td></tr>
+        <tr><td>Band, high end</td><td class="num">2.08 MHz</td><td class="num"><b>0.851 MHz</b></td><td class="num"><b>+144.4</b></td></tr>
         <tr><td>Detector RC</td><td class="num">49.5 µs</td><td class="num"><b>49.5 µs</b></td><td class="num"><b>0</b></td></tr>
       </tbody>
     </table>
@@ -790,7 +790,7 @@
   <p><small>‘Bench’: f<sub>0</sub> = fitted sweep peak; band ends = direct readings; <i>C</i> derived from f<sub>0</sub> and <i>L</i>; RC = marked 15 kΩ × 3.3 nF multiplied out, not independent; <i>L</i> has no bench value.</small></p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 255" role="img" aria-label="Bar chart comparing hand and bench values in three pairs, each pair scaled to its hand value: f0 hand 819 kilohertz versus bench 623; band low end 557 versus 427; band high end 2.08 megahertz versus 0.671." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 255" role="img" aria-label="Bar chart comparing hand and bench values in three pairs, each pair scaled to its hand value: f0 hand 819 kilohertz versus bench 623; band low end 557 versus 478; band high end 2.08 megahertz versus 0.851." style="width:100%;height:auto;display:block">
       <rect x="0" y="0" width="760" height="255" style="fill:var(--svg-bg)"/>
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
         <rect x="548" y="16" width="14" height="10" style="fill:var(--accent-2)"/>
@@ -807,14 +807,14 @@
         <text x="186" y="159" text-anchor="end" class="sch-lbl" style="font-size:13px">Band low end</text>
         <rect x="196" y="132" width="300" height="20" style="fill:var(--accent-2)"/>
         <text x="506" y="147" class="sch-lbl" style="font-size:13px;fill:var(--accent-2)">557 kHz</text>
-        <rect x="196" y="158" width="230" height="20" style="fill:var(--accent)"/>
-        <text x="436" y="173" class="sch-lbl" style="font-size:13px;fill:var(--accent)">427 kHz</text>
+        <rect x="196" y="158" width="257" height="20" style="fill:var(--accent)"/>
+        <text x="436" y="173" class="sch-lbl" style="font-size:13px;fill:var(--accent)">478 kHz</text>
 
         <text x="186" y="225" text-anchor="end" class="sch-lbl" style="font-size:13px">Band high end</text>
         <rect x="196" y="198" width="300" height="20" style="fill:var(--accent-2)"/>
         <text x="506" y="213" class="sch-lbl" style="font-size:13px;fill:var(--accent-2)">2.08 MHz</text>
-        <rect x="196" y="224" width="97" height="20" style="fill:var(--accent)"/>
-        <text x="303" y="239" class="sch-lbl" style="font-size:13px;fill:var(--accent)">0.671 MHz</text>
+        <rect x="196" y="224" width="123" height="20" style="fill:var(--accent)"/>
+        <text x="303" y="239" class="sch-lbl" style="font-size:13px;fill:var(--accent)">0.851 MHz</text>
       </g>
     </svg>
     <figcaption>
@@ -824,7 +824,7 @@
 
   <div class="table-wrap">
     <table>
-      <caption>Where the missing 96 pF can come from — and how far each candidate moves f<sub>0</sub>.</caption>
+      <caption>Where the missing 94 pF can come from — and how far each candidate moves f<sub>0</sub>.</caption>
       <thead>
         <tr><th>Candidate</th><th class="num">Its size</th><th class="num">Moves f<sub>0</sub> by</th></tr>
       </thead>
@@ -832,7 +832,7 @@
         <tr>
           <td><b>×1 scope probe</b></td>
           <td class="num">≈ 100 pF</td>
-          <td class="num"><b>−24%</b></td>
+          <td class="num"><b>−25%</b></td>
         </tr>
         <tr><td>Breadboard and flying leads</td><td class="num">5 – 20 pF</td><td class="num">−2 … −7%</td></tr>
         <tr><td>The coil’s own self-capacitance</td><td class="num">a few pF</td><td class="num">&lt; −2%</td></tr>
@@ -857,10 +857,10 @@
   <p>75 turns × 0.3 mm must land tight, side by side, never crossed: a crossing lowers <i>L</i>, a gap raises it, and neither shows until f<sub>0</sub> misses Wheeler. Perfectly tight, <i>l</i> would be 22.5 mm; ours came out ≈25 mm — the value used in §5. Enamel comes off only where solder goes: a half-scraped end looks right and still reads open.</p>
 
   <h3>7.2 · The probe moved the resonance</h3>
-  <p>A ×1 probe adds ≈100 pF across whatever it touches. Across 130 pF of tuning <i>C</i> that makes 230 pF, so f drops by √(130/230) ≈ 0.76 — 819 kHz becomes ≈<b>620 kHz</b>. That factor, not Wheeler, explains the bench. The same trap split our notebook: two pages read f<sub>0</sub> 620 vs 566 kHz because the probe setting changed between sessions.</p>
+  <p>A ×1 probe adds ≈100 pF across whatever it touches. Across 130 pF of tuning <i>C</i> that makes 230 pF, so f drops by √(130/230) ≈ 0.75 — 819 kHz becomes ≈<b>616 kHz</b>. That factor, not Wheeler, explains the bench. The same trap split our notebook: two pages read f<sub>0</sub> 620 vs 566 kHz because the probe setting changed between sessions.</p>
 
   <figure class="reveal">
-    <svg viewBox="0 0 760 150" role="img" aria-label="The ×1 probe adds about 100 picofarads in parallel with the 130 picofarad tuning capacitor, making about 230 picofarads; the resonance frequency falls by about 0.76, turning 819 kilohertz into about 620 kilohertz." style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 760 150" role="img" aria-label="The ×1 probe adds about 100 picofarads in parallel with the 130 picofarad tuning capacitor, making about 230 picofarads; the resonance frequency falls by about 0.75, turning 819 kilohertz into about 616 kilohertz." style="width:100%;height:auto;display:block">
       <rect x="0" y="0" width="760" height="150" rx="10" style="fill:var(--svg-bg);stroke:var(--svg-line)"/>
       <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
         <text x="24" y="34" class="sch-val" style="font-size:12px">tuning C</text>
@@ -873,14 +873,14 @@
         <text x="350" y="72" class="sch-lbl" style="font-size:24px">=</text>
         <text x="388" y="34" class="sch-val" style="font-size:12px">total C</text>
         <text x="388" y="82" class="sch-lbl" style="font-size:18px">≈ 230 pF</text>
-        <text x="388" y="108" class="sch-val" style="font-size:12px">× 1.74</text>
+        <text x="388" y="108" class="sch-val" style="font-size:12px">× 1.77</text>
         <text x="506" y="72" class="sch-lbl" style="font-size:24px;fill:var(--accent)">→</text>
         <text x="552" y="34" class="sch-val" style="font-size:12px">f ∝ 1/√C</text>
-        <text x="552" y="82" class="sch-lbl" style="font-size:18px">819 × 0.76</text>
-        <text x="552" y="108" class="sch-lbl" style="font-size:18px;fill:var(--accent)">≈ 620 kHz</text>
+        <text x="552" y="82" class="sch-lbl" style="font-size:18px">819 × 0.75</text>
+        <text x="552" y="108" class="sch-lbl" style="font-size:18px;fill:var(--accent)">≈ 616 kHz</text>
       </g>
     </svg>
-    <figcaption>Figure 7 — the ×1 probe sits in parallel with the tuning capacitor: 130 + 100 ≈ 230 pF, so f drops by ≈0.76.</figcaption>
+    <figcaption>Figure 7 — the ×1 probe sits in parallel with the tuning capacitor: 130 + 100 ≈ 230 pF, so f drops by ≈0.75.</figcaption>
   </figure>
 
   <div class="grid grid--3 reveal">
@@ -890,10 +890,13 @@
   </div>
 
   <h3>7.3 · The detector’s dead zone</h3>
-  <p>A 1N60P needs ≈0.25–0.3 V before it conducts: below that TP3 reads zero however perfect the resonance — a dead TP3 indicts the diode, not the coil (Table 6’s early zeros). And the 1 V row still doesn’t add up: 1290 mV peak at TP1 should leave ~1 V at TP3, not 17.2 mV (flagged at §5.2).</p>
+  <p>A 1N60P needs ≈0.25–0.3 V before it conducts: below that TP3 reads zero however perfect the resonance — a dead TP3 indicts the diode, not the coil (Table 6’s early zeros). And the 1 V row now adds up: 1290 mV peak at TP1 leaves 950 mV at TP3 — an effective ~340 mV diode drop at this level, the same drop used to scale the lower rows in Table 6.</p>
 
   <h3>Troubleshooting — what to check when it does not work</h3>
-  <div class="table-wrap">
+  <details class="results-details">
+    <summary>Troubleshooting table</summary>
+
+    <div class="table-wrap">
     <table>
       <caption>If this happens, check this first.</caption>
       <thead><tr><th>Symptom at the bench</th><th>Most likely cause</th><th>Try</th></tr></thead>
@@ -901,10 +904,11 @@
         <tr><td>No peak at TP1 at any frequency</td><td>Test loop too far / not on the coil axis, or coil leads open</td><td>Clamp the loop at 2–3 cm on axis; check coil continuity (scrape enamel)</td></tr>
         <tr><td>Peak far below 819 kHz (e.g. ~620 kHz)</td><td>×1 probe on TP1 adding ~100 pF</td><td>Probe + channel both on ×10; re-sweep</td></tr>
         <tr><td>TP1 peaks but TP3 stays at 0 mV</td><td>Peak below the 1N60P dead zone, or diode backwards</td><td>Raise source to 1 V; check the band faces TP3</td></tr>
-        <tr><td>TP3 ≈ 17 mV at 1 V instead of ~1 V</td><td>Source level lower than written, or diode not conducting as drawn</td><td>Read TP1 peak on the scope at the same time as TP3</td></tr>
+        <tr><td>TP3 far below TP1 at small signals</td><td>1N60P dead zone — below ~340 mV peak TP3 stays near zero</td><td>Read TP1 peak and TP3 together; expect TP3 ≈ TP1 − 340 mV at large signals (950 mV at 1 V)</td></tr>
               </tbody>
     </table>
   </div>
+  </details>
 
   <!-- ================= 9. CHECKPOINT ================= -->
   <h2 id="checkpoint">8 · Checkpoint 3 — the sign-off</h2>
@@ -928,6 +932,10 @@
 
   <!-- ================= 10. READING ================= -->
   <h2 id="reading">9 · M1 in context</h2>
+
+  <details class="results-details">
+    <summary>History &amp; context</summary>
+
   <p>Same two circuits elsewhere: ultrasound keeps each echo’s envelope; a cochlear implant powers itself through skin with a tuned coil and diode–capacitor pair; radar envelopes each return; a bank card’s coil is tuned to 13.56 MHz.</p>
   <div class="chips">
     <span class="badge badge--soon">1874 · Braun crystal contact</span>
@@ -939,6 +947,8 @@
     <span class="badge badge--soon">1934 · Egyptian Radio on MW</span>
   </div>
 
+
+    </details>
 
   <nav class="tune-nav" aria-label="Milestone navigation">
     <a href="index.html">← Home</a>
