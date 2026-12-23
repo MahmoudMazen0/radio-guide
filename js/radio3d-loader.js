@@ -7,6 +7,12 @@
   var btn = root.querySelector('#r3d-load');
   var status = root.querySelector('#r3d-status');
   var started = false;
+  var hint = root.querySelector('#r3d-hint');
+  var play = root.querySelector('#r3d-play');
+  function dismiss() {
+    root.classList.add('is-played');
+    if (hint) hint.classList.add('is-hidden');
+  }
 
   function start() {
     if (started) return;
@@ -25,6 +31,9 @@
   }
 
   if (btn) btn.addEventListener('click', start);
+  if (play) play.addEventListener('click', function () { setTimeout(dismiss, 0); });
+  root.addEventListener('pointerdown', function () { dismiss(); }, { passive: true });
+  setTimeout(function () { if (hint) hint.classList.add('is-hidden'); }, 10000);
   if ('IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (en) {
       if (en[0].isIntersecting) { start(); obs.disconnect(); }
