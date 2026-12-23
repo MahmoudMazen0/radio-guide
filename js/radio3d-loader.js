@@ -25,6 +25,7 @@
     }).catch(function () {
       started = false;
       root.classList.remove('is-ready');
+      root.classList.add('is-fallback');
       if (status) status.textContent = '3D could not load here — the photo above is the radio.';
       if (btn) { btn.hidden = false; btn.textContent = 'Try loading the 3D radio again'; }
     });
