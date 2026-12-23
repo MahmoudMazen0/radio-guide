@@ -19,7 +19,7 @@ stage.appendChild(renderer.domElement);renderer.domElement.className='radio3d__c
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,1,1000);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.enablePan=false;renderer.domElement.style.touchAction='pan-y';controls.minDistance=35;controls.maxDistance=190;
-let introStart=null,introDone=false;const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;controls.addEventListener('start',()=>{introDone=true;radio.rotation.y=0;});
+let introStart=null,introDone=false,introSph=null,introRestTheta=0;const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;controls.addEventListener('start',()=>{introDone=true;});
 scene.add(new THREE.HemisphereLight(0xffffff,0x665544,2.2));
 for(const [x,y,z,i] of [[20,40,35,1.6],[-35,15,-20,1.0],[10,-30,-10,.5]]){const l=new THREE.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l);}
 
@@ -141,7 +141,7 @@ const ray=new THREE.Raycaster(),m=new THREE.Vector2();let drag=null;
 function pick(e){const r=renderer.domElement.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,camera);
   const h=ray.intersectObjects(radio.children,true)[0];if(!h)return null;const u=h.object.userData;const t=u.owner||h.object;return click.includes(t)?t:null}
 const el=renderer.domElement;
-el.addEventListener('pointerdown',e=>{const t=pick(e);if(!t)return;controls.enabled=false;drag={t,y:e.clientY,x:e.clientX,v:audio.volume,moved:false,step:0};el.setPointerCapture(e.pointerId)},true);
+el.addEventListener('pointerdown',e=>{const t=pick(e);if(!t)return;introDone=true;controls.enabled=false;drag={t,y:e.clientY,x:e.clientX,v:audio.volume,moved:false,step:0};el.setPointerCapture(e.pointerId)},true);
 el.addEventListener('pointermove',e=>{
   if(!drag){el.style.cursor=pick(e)?'pointer':'grab';return}
   const d=(drag.y-e.clientY)+(e.clientX-drag.x);if(Math.abs(d)>6)drag.moved=true;
@@ -155,11 +155,12 @@ el.addEventListener('pointerup',()=>{if(!drag)return;const u=drag.t.userData;
   drag=null;controls.enabled=true});
 el.addEventListener('pointercancel',()=>{drag=null;controls.enabled=true});
 
+let framed=false;
 function resize(){const w=stage.clientWidth||960,h=stage.clientHeight||560;renderer.setSize(w,h,false);camera.aspect=w/h;
-  const d=Math.max(42,21/(Math.tan(THREE.MathUtils.degToRad(16))*camera.aspect));
-  camera.position.set(.21,.34,.92).normalize().multiplyScalar(d);controls.maxDistance=Math.max(120,d*2.2);
+  if(!framed){const d=Math.max(42,21/(Math.tan(THREE.MathUtils.degToRad(16))*camera.aspect));
+  camera.position.set(.21,.34,.92).normalize().multiplyScalar(d);controls.maxDistance=Math.max(120,d*2.2);framed=true;}
   camera.setViewOffset(w,h,0,45,w,h);camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 let visible=false;new IntersectionObserver(en=>{visible=en[0].isIntersecting;},{threshold:0.05}).observe(stage);
-renderer.setAnimationLoop(t=>{if(!visible)return;if(!reduceMotion&&!introDone){if(introStart===null)introStart=t;const p=Math.min(1,(t-introStart)/2800);radio.rotation.y=0.38*Math.sin(p*Math.PI*2)*(1-p);if(p>=1){introDone=true;radio.rotation.y=0;}}speaker.position.z=playing&&audio.volume>0?Math.abs(Math.sin(t*.021)*Math.sin(t*.0073))*.12*audio.volume:0;controls.update();renderer.render(scene,camera)});
+renderer.setAnimationLoop(t=>{if(!visible)return;if(!reduceMotion&&!introDone){if(introStart===null){introStart=t;introSph=new THREE.Spherical().setFromVector3(camera.position);introRestTheta=introSph.theta;}const p=Math.min(1,(t-introStart)/1800);const e=1-Math.pow(1-p,3);introSph.theta=introRestTheta-0.34*(1-e);camera.position.setFromSpherical(introSph);if(p>=1)introDone=true;}speaker.position.z=playing&&audio.volume>0?Math.abs(Math.sin(t*.021)*Math.sin(t*.0073))*.12*audio.volume:0;controls.update();renderer.render(scene,camera)});
 }
